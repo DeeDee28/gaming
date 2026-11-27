@@ -69,6 +69,14 @@
 .report-community p,.report-reasons p { line-height: 1.65; }
 .history-report-button { color: #f5a2aa; padding: .35rem 0; font-size: .875rem; }
 .history-report-button:hover { text-decoration: underline; }
+.round-votes .vote-actions { min-width: min(275px,100%); }
+.round-votes .vote-actions small { display: block; max-width: 290px; color: #ccbdce; font-size: .8125rem; line-height: 1.4; }
+.round-votes .arena-vote { color: #ffe2ae; }
+.round-votes .arena-vote svg { flex: 0 0 auto; }
+@media (max-width: 800px) {
+  .round-votes .vote-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .round-votes .arena-vote,.round-votes .vote-actions small { grid-column: 1/-1; max-width: none; }
+}
 @media (max-width: 650px) {
   .report-fighters { grid-template-columns: 1fr; }
   .round-report .verdict-kicker b { white-space: normal; font-size: .75rem; }

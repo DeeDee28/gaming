@@ -1,12 +1,14 @@
 import { allCards, universes, type UniverseId } from '../data/universes';
-import { openingById, openingIds } from '../data/openings';
+import { compareOpenings, openingById, openingComparisonReasons, openingIds } from '../data/openings';
 import { playbackPosition, type ListenCommand, type Playback } from './opening-playback';
+import { communityVerdict } from './verdict';
 export type Mode = 'chaos' | 'universe' | 'openings';
 export type Phase = 'waiting' | 'choose' | 'draw' | 'debate' | 'reveal' | 'finished';
 export type Player = { name: string; universe: UniverseId | null; discarded: boolean };
-export type Round = { cards: [string, string]; winner: number };
-export type Game = { mode: Mode; phase: Phase; players: [Player, Player | null]; round: number; turn: number; cards: [string | null, string | null]; scores: [number,number]; votes: [number | null,number | null]; ready: [boolean,boolean]; history: Round[]; used: [string[],string[]]; options: [UniverseId[],UniverseId[]]; playback?:Playback|null };
-export type Action = { type: 'join' | 'start' | 'choose' | 'draw' | 'discard' | 'vote' | 'ready' | 'rematch' | 'listen'; name?: string; universe?: UniverseId; winner?: number; card?:string; command?:ListenCommand };
+type Vote = 0 | 1 | 'both';
+export type Round = { cards: [string, string]; winner: 0|1; decision?:'analysis'|'draw'; decisionNote?:string };
+export type Game = { mode: Mode; phase: Phase; players: [Player, Player | null]; round: number; turn: number; cards: [string | null, string | null]; scores: [number,number]; votes: [Vote | null,Vote | null]; ready: [boolean,boolean]; history: Round[]; used: [string[],string[]]; options: [UniverseId[],UniverseId[]]; playback?:Playback|null };
+export type Action = { type: 'join' | 'start' | 'choose' | 'draw' | 'discard' | 'vote' | 'ready' | 'rematch' | 'listen'; name?: string; universe?: UniverseId; winner?: number | 'both'; card?:string; command?:ListenCommand; position?:number };
 export function shuffle<T>(input: readonly T[]): T[] {
   const a = [...input];
   for (let i=a.length-1; i>0; i--) { const n = crypto.getRandomValues(new Uint32Array(1))[0]; const j = n % (i+1); [a[i],a[j]]=[a[j],a[i]]; }
@@ -30,6 +32,20 @@ function draw(g: Game, actor: number): string {
   if (!available.length) throw new Error('В колоде закончились карты.');
   const card = shuffle(available)[0]; g.used[actor].push(card); return card;
 }
+
+function decideFromAnalysis(mode:Mode,cards:[string,string]):Round {
+  if(mode==='openings') {
+    const result=compareOpenings(openingById.get(cards[0])!,openingById.get(cards[1])!);
+    if(result) return {cards,winner:result.winner,decision:'analysis',decisionNote:openingComparisonReasons[result.reason]};
+  } else {
+    const favorite=communityVerdict(...cards).winner;
+    const index=cards.indexOf(favorite??'');
+    if(index===0||index===1) return {cards,winner:index,decision:'analysis',decisionNote:'Арена присудила очко фавориту из разбора бойцов.'};
+  }
+  const winner=crypto.getRandomValues(new Uint8Array(1))[0]%2===0?0:1;
+  return {cards,winner,decision:'draw',decisionNote:'Разбор не выделил фаворита. Очко определил жребий.'};
+}
+
 export function transition(state: Game, actor: number, action: Action, now = Date.now()): Game {
   if (actor !== 0 && actor !== 1) throw new Error('Это действие доступно только игрокам.');
   const g = structuredClone(state);
@@ -45,6 +61,11 @@ export function transition(state: Game, actor: number, action: Action, now = Dat
     if(action.command==='pause') {
       if(!current || current.startsAt===null) throw new Error('Этот опенинг сейчас не проигрывается.');
       g.playback={...current,position:Math.min(opening.durationSeconds,playbackPosition(current,now)),startsAt:null,by:actor};
+    } else if(action.command==='seek') {
+      if(!current||typeof action.position!=='number'||!Number.isFinite(action.position)) throw new Error('Нельзя перемотать этот опенинг.');
+      const position=Math.max(0,Math.min(opening.durationSeconds,action.position));
+      const playing=current.startsAt!==null&&playbackPosition(current,now)<opening.durationSeconds&&position<opening.durationSeconds;
+      g.playback={...current,position,startsAt:playing?now+1200:null,by:actor};
     } else if(action.command==='play' || action.command==='restart') {
       const position=current ? playbackPosition(current,now) : 0;
       if(action.command==='play' && current?.startsAt!=null && position<opening.durationSeconds) return g;
@@ -68,15 +89,17 @@ export function transition(state: Game, actor: number, action: Action, now = Dat
     if(g.cards.every(Boolean)) g.phase='debate'; return g;
   }
   if(action.type==='discard') {
-    if(!['draw','debate'].includes(g.phase) || !g.cards[actor] || g.players[actor]!.discarded || g.votes.some(v=>v!==null)) throw new Error('Заменить карту можно один раз за матч, до голосования.');
+    if(!['draw','debate'].includes(g.phase) || !g.cards[actor] || g.players[actor]!.discarded) throw new Error('Заменить карту можно один раз за матч, до присуждения очка.');
     if(g.playback?.card===g.cards[actor]) g.playback=null;
-    g.cards[actor]=draw(g,actor); g.players[actor]!.discarded=true; return g;
+    g.cards[actor]=draw(g,actor); g.players[actor]!.discarded=true; g.votes=[null,null]; return g;
   }
   if(action.type==='vote') {
-    if(g.phase!=='debate' || (action.winner!==0 && action.winner!==1)) throw new Error('Сначала вытяните обе карты.');
+    if(g.phase!=='debate' || (action.winner!==0 && action.winner!==1 && action.winner!=='both')) throw new Error('Сначала вытяните обе карты.');
     g.votes[actor]=action.winner;
     if(g.votes[0]!==null && g.votes[0]===g.votes[1]) {
-      g.scores[action.winner]++; g.history.push({cards:g.cards as [string,string],winner:action.winner});
+      const cards=g.cards as [string,string];
+      const round:Round=action.winner==='both'?decideFromAnalysis(g.mode,cards):{cards,winner:action.winner};
+      g.scores[round.winner]++; g.history.push(round);
       g.phase='reveal'; g.ready=[false,false];
     } return g;
   }

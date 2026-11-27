@@ -7,7 +7,7 @@ import {communityVerdict} from '../lib/verdict';
 import {buildRequest,parseAnalysis,type ModelResponse} from '../lib/openai-analysis';
 import {techniques} from '../data/techniques';
 import {levelLabels,powerLevels} from '../data/power-levels';
-import {openings,openingIds} from '../data/openings';
+import {compareOpenings,openingById,openings,openingIds} from '../data/openings';
 import {playbackPosition} from '../lib/opening-playback';
 function readyGame(mode:'chaos'|'universe'|'openings') {let g=createGame('Хост',mode);g=transition(g,1,{type:'join',name:'Гость'});g=transition(g,0,{type:'start'});if(mode==='universe'){g=transition(g,0,{type:'choose',universe:g.options[0][0]});g=transition(g,1,{type:'choose',universe:g.options[1][0]});}return g;}
 test('roster is complete and all universe decks support five rounds plus a replacement',()=>{assert.equal(universes.length,12);assert.equal(characters.length,72);assert.deepEqual([...allCards].sort(),characters.map(c=>c.id).sort());for(const u of universes)assert.equal(u.cards.length,6);for(const c of characters){assert.ok(c.sources.length>=2);assert.ok(c.form);assert.ok(c.summary);}});
@@ -47,8 +47,14 @@ test('opening players share a timed start, pause, switch and replacement',()=>{
   assert.deepEqual(game.playback,{card:left,position:0,startsAt:11200,by:0});
   game=transition(game,1,{type:'listen',card:left,command:'pause'},14200);
   assert.equal(playbackPosition(game.playback!,18000),3);
+  game=transition(game,0,{type:'listen',card:left,command:'seek',position:21},18500);
+  assert.equal(playbackPosition(game.playback!,18900),21);
+  assert.equal(game.playback!.startsAt,null);
   game=transition(game,1,{type:'listen',card:left,command:'play'},19000);
-  assert.equal(playbackPosition(game.playback!,21200),4);
+  assert.equal(playbackPosition(game.playback!,21200),22);
+  game=transition(game,1,{type:'listen',card:left,command:'seek',position:40},21500);
+  assert.equal(game.playback!.startsAt,22700);
+  assert.equal(playbackPosition(game.playback!,21700),40);
   game=transition(game,1,{type:'listen',card:right,command:'play'},22000);
   assert.deepEqual(game.playback,{card:right,position:0,startsAt:23200,by:1});
   assert.throws(()=>transition(game,0,{type:'listen',card:left,command:'pause'},22500));
@@ -58,7 +64,47 @@ test('opening players share a timed start, pause, switch and replacement',()=>{
 });
 test('same universe is valid with independent full decks',()=>{let g=createGame('A','universe');g=transition(g,1,{type:'join',name:'B'});g.options=[['naruto'],['naruto']];g=transition(g,0,{type:'start'});g=transition(g,0,{type:'choose',universe:'naruto'});g=transition(g,1,{type:'choose',universe:'naruto'});assert.equal(g.phase,'draw');assert.deepEqual(g.used,[[],[]]);});
 test('actions are rejected before legal phase and room seats cannot be stolen',()=>{let g=createGame('A','chaos');assert.throws(()=>transition(g,0,{type:'start'}));assert.throws(()=>transition(g,0,{type:'draw'}));g=transition(g,1,{type:'join',name:'B'});assert.throws(()=>transition(g,1,{type:'join',name:'C'}));assert.throws(()=>transition(g,1,{type:'start'}));g=transition(g,0,{type:'start'});assert.throws(()=>transition(g,2,{type:'draw'}));assert.throws(()=>transition(g,0,{type:'choose',universe:'naruto'}));});
-test('discard locks after first vote; state is immutable',()=>{const g=readyGame('chaos');const original=JSON.stringify(g);let n=transition(g,0,{type:'draw'});assert.equal(JSON.stringify(g),original);n=transition(n,1,{type:'draw'});n=transition(n,0,{type:'vote',winner:0});assert.throws(()=>transition(n,1,{type:'discard'}));});
+test('a replacement clears votes for the previous pair and ends at scoring',()=>{
+  const initial=readyGame('chaos');
+  const original=JSON.stringify(initial);
+  let game=transition(initial,0,{type:'draw'});
+  assert.equal(JSON.stringify(initial),original);
+  game=transition(game,1,{type:'draw'});
+  game=transition(game,0,{type:'vote',winner:0});
+  game=transition(game,1,{type:'vote',winner:1});
+  game=transition(game,0,{type:'discard'});
+  assert.deepEqual(game.votes,[null,null]);
+  assert.deepEqual(game.scores,[0,0]);
+  assert.throws(()=>transition(game,0,{type:'discard'}));
+  game=transition(game,0,{type:'vote',winner:1});
+  game=transition(game,1,{type:'vote',winner:1});
+  assert.throws(()=>transition(game,1,{type:'discard'}));
+});
+
+test('both players can delegate a round to the same favorite shown in the review',()=>{
+  function delegate(mode:'openings'|'chaos',cards:[string,string]) {
+    let game=readyGame(mode);
+    game={...game,phase:'debate',cards};
+    game=transition(game,0,{type:'vote',winner:'both'});
+    assert.equal(game.phase,'debate');
+    game=transition(game,1,{type:'vote',winner:0});
+    assert.equal(game.phase,'debate');
+    game=transition(game,1,{type:'vote',winner:'both'});
+    assert.equal(game.phase,'reveal');
+    return game;
+  }
+  const left=openingById.get('inferno')!,right=openingById.get('mob-999')!;
+  assert.deepEqual(compareOpenings(left,right),{winner:1,reason:'aura'});
+  const music=delegate('openings',[left.id,right.id]);
+  assert.deepEqual(music.scores,[0,1]);
+  assert.equal(music.history[0].decision,'analysis');
+  const duel=delegate('chaos',['boros','saitama']);
+  assert.deepEqual(duel.scores,[0,1]);
+  assert.equal(duel.history[0].decision,'analysis');
+  const tie=delegate('chaos',['saitama','saitama']);
+  assert.equal(tie.history[0].decision,'draw');
+  assert.equal(tie.scores[0]+tie.scores[1],1);
+});
 test('every roster matchup has a symmetric, sourced, non-voting verdict',()=>{for(const a of characters)for(const b of characters){const v=communityVerdict(a.id,b.id);const reversed=communityVerdict(b.id,a.id);assert.equal(v.winner,reversed.winner);assert.ok(v.sources.length);assert.ok(v.title);assert.ok(!/\d+%/.test(v.summary));}});
 
 test('all fighters have a rank and two explained technique levels',()=>{

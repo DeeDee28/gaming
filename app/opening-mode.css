@@ -17,6 +17,14 @@
 .shared-video-frame > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .shared-video-note { padding: .35rem .7rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem; color: #d7c4d8; font-size: .875rem; border-bottom: 1px solid #49364b; }
 .shared-video-note .text-button,.opening-controls .text-button { color: #f4c99d; text-decoration: none; }
+.personal-volume { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; }
+.personal-volume label { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; }
+.personal-volume input { width: clamp(76px,12vw,124px); }
+.shared-seek { display: block; margin-top: .8rem; font-size: .875rem; color: #d7c4d8; }
+.shared-seek > span { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; }
+.shared-seek input { width: 100%; }
+.shared-seek input,.personal-volume input { accent-color: #efb478; cursor: pointer; }
+.shared-seek output,.personal-volume output { font-variant-numeric: tabular-nums; }
 .opening-card-copy { padding: 1rem; }
 .opening-card-copy h2 { font: 600 clamp(1.35rem,3vw,2.15rem)/1.15 Oswald,sans-serif; margin: .25rem 0; overflow-wrap: anywhere; }
 .opening-anime,.opening-artist { color: #d6c5d6; font-size: .875rem; line-height: 1.55; }

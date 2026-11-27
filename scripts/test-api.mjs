@@ -23,10 +23,17 @@ for(const mode of ['chaos','universe','openings']){
         assert.deepEqual((await request(path,undefined,tokens[1])).data.game.playback,state.game.playback);
         await act(1,{type:'listen',card:left,command:'pause'});
         assert.equal(state.game.playback.startsAt,null);
+        await act(0,{type:'listen',card:left,command:'seek',position:33});
+        assert.equal(state.game.playback.position,33);
+        assert.equal(state.game.playback.startsAt,null);
+        assert.deepEqual((await request(path,undefined,tokens[1])).data.game.playback,state.game.playback);
         await act(1,{type:'listen',card:right,command:'play'});
         assert.equal(state.game.playback.card,right);
       }
-      await act(0,{type:'discard'});await act(0,{type:'discard'},400);await act(1,{type:'discard'});
+      await act(1,{type:'vote',winner:'both'});
+      await act(0,{type:'discard'});
+      assert.deepEqual(state.game.votes,[null,null]);
+      await act(0,{type:'discard'},400);await act(1,{type:'discard'});
       if(mode==='openings')assert.equal(state.game.playback,null);
     }
     const agreed=round%2;await act(0,{type:'vote',winner:agreed});assert.equal(state.game.phase,'debate');assert.equal(state.verdict,null);

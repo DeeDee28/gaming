@@ -11,9 +11,9 @@ type YouTubePlayer = {
   seekTo(seconds:number,allowSeekAhead:boolean):void;
   getCurrentTime():number;
   getPlayerState():number;
+  setVolume(volume:number):void;
   mute():void;
   unMute():void;
-  isMuted():boolean;
   destroy():void;
 };
 type YouTubeApi = {
@@ -56,15 +56,17 @@ function snapshot(playback:Playback,clockOffset:number,duration:number) {
   return {position,running};
 }
 
-export function SharedVideo({opening,playback,clockOffset}:{opening:Opening;playback:Playback;clockOffset:number}) {
+export function SharedVideo({opening,playback,clockOffset,volume,onVolumeChange}:{
+  opening:Opening;playback:Playback;clockOffset:number;volume:number;onVolumeChange:(value:number)=>void;
+}) {
   const host=useRef<HTMLDivElement>(null);
   const player=useRef<YouTubePlayer|null>(null);
   const playerReady=useRef(false);
   const lastCommand=useRef('');
   const current=useRef({playback,clockOffset});
-  const soundPreference=useRef(false);
+  const localVolume=useRef(volume);
+  const lastAudible=useRef(volume||70);
   const [status,setStatus]=useState<'loading'|'ready'|'blocked'|'error'>('loading');
-  const [sound,setSound]=useState(false);
   const [retry,setRetry]=useState(0);
   const {videoId,title,durationSeconds}=opening;
 
@@ -115,13 +117,22 @@ export function SharedVideo({opening,playback,clockOffset}:{opening:Opening;play
           clearTimeout(readyTimeout);
           player.current=target;
           playerReady.current=true;
-          if(soundPreference.current) target.unMute(); else target.mute();
+          target.setVolume(localVolume.current);
+          if(localVolume.current>0) target.unMute(); else target.mute();
           setStatus('ready');
           synchronize(true);
           syncTimer=setInterval(()=>synchronize(),450);
         },
         onError:()=>{if(!disposed){playerReady.current=false;clearTimeout(readyTimeout);setStatus('error');}},
-        onAutoplayBlocked:()=>{if(!disposed) setStatus('blocked');},
+        onAutoplayBlocked:()=>{
+          if(disposed) return;
+          if(player.current&&localVolume.current>0) {
+            localVolume.current=0;
+            onVolumeChange(0);
+            player.current.mute();
+            synchronize(true);
+          } else setStatus('blocked');
+        },
       }});
     }).catch(()=>{if(!disposed)setStatus('error');});
     return ()=>{
@@ -136,13 +147,13 @@ export function SharedVideo({opening,playback,clockOffset}:{opening:Opening;play
     };
   },[videoId,title,durationSeconds,retry]);
 
-  function toggleSound() {
+  function changeVolume(value:number) {
     const video=player.current;
     if(!video) return;
-    const turnOn=status==='blocked'||video.isMuted();
-    soundPreference.current=turnOn;
-    if(turnOn) video.unMute(); else video.mute();
-    setSound(turnOn);
+    localVolume.current=value;
+    onVolumeChange(value);
+    video.setVolume(value);
+    if(value>0) {lastAudible.current=value;video.unMute();} else video.mute();
     if(status==='blocked') {setStatus('ready');synchronize(true);}
   }
   return <div className="shared-video">
@@ -150,9 +161,13 @@ export function SharedVideo({opening,playback,clockOffset}:{opening:Opening;play
     <div className="shared-video-note">
       {status==='loading'&&<span role="status">Загружается плеер…</span>}
       {status==='error'&&<><span role="status">Видео не открылось в плеере.</span><button className="text-button" onClick={()=>{setStatus('loading');setRetry(k=>k+1);}}>Повторить</button></>}
-      {(status==='ready'||status==='blocked')&&<button className="text-button" onClick={toggleSound}>
-        {sound&&status!=='blocked'?<VolumeX size={16}/>:<Volume2 size={16}/>} {status==='blocked'?'Смотреть со звуком':sound?'Выключить звук':'Включить звук'}
-      </button>}
+      {(status==='ready'||status==='blocked')&&<div className="personal-volume">
+        <button className="text-button" onClick={()=>changeVolume(volume>0?0:lastAudible.current)}>
+          {volume>0?<VolumeX size={16}/>:<Volume2 size={16}/>} {volume>0?'Выключить звук':'Включить звук'}
+        </button>
+        <label>Громкость у тебя <input type="range" min={0} max={100} step={1} value={volume} onChange={event=>changeVolume(Number(event.currentTarget.value))}/></label>
+        <output>{volume}%</output>
+      </div>}
       <a className="text-button" href={watchUrl(videoId)} target="_blank" rel="noreferrer"><ExternalLink size={15}/> YouTube</a>
     </div>
   </div>;

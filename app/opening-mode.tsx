@@ -1,18 +1,57 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Clapperboard, ExternalLink, Headphones, Music2, Pause, Play, Radio, RotateCcw, Sparkles } from 'lucide-react';
-import { openingById, thumbnailUrl, viewSnapshotDate, watchUrl } from '../data/openings';
+import { compareOpenings, openingById, openingComparisonReasons, thumbnailUrl, viewSnapshotDate, watchUrl } from '../data/openings';
 import type { Action, Game } from '../lib/game';
 import { playbackPosition } from '../lib/opening-playback';
 import { SourceLinks } from './round-report';
 import { SharedVideo } from './shared-video';
 import './opening-mode.css';
 
+function clockText(seconds:number) {
+  const whole=Math.floor(seconds);
+  return `${Math.floor(whole/60)}:${String(whole%60).padStart(2,'0')}`;
+}
+
+function SharedSeek({position,duration,disabled,onSeek}:{position:number;duration:number;disabled:boolean;onSeek:(value:number)=>void}) {
+  const [draft,setDraft]=useState<number|null>(null);
+  const drag=useRef(false);
+  const pending=useRef<number|null>(null);
+  const timer=useRef<ReturnType<typeof setTimeout>|null>(null);
+  useEffect(()=>()=>{if(timer.current)clearTimeout(timer.current);},[]);
+
+  function finish() {
+    if(timer.current)clearTimeout(timer.current);
+    timer.current=null;
+    drag.current=false;
+    if(pending.current!==null) onSeek(pending.current);
+    pending.current=null;
+    setDraft(null);
+  }
+
+  const value=draft??Math.min(duration,Math.floor(position));
+  return <label className="shared-seek">
+    <span>Перемотка для обоих <output>{clockText(value)} / {clockText(duration)}</output></span>
+    <input type="range" min={0} max={duration} step={1} value={value} disabled={disabled}
+      onPointerDown={()=>{drag.current=true;if(timer.current)clearTimeout(timer.current);}}
+      onPointerUp={finish} onBlur={finish}
+      onPointerCancel={()=>{drag.current=false;pending.current=null;setDraft(null);}}
+      onChange={event=>{
+        const next=Number(event.currentTarget.value);
+        pending.current=next;
+        setDraft(next);
+        if(timer.current)clearTimeout(timer.current);
+        if(!drag.current)timer.current=setTimeout(finish,200);
+      }} aria-label="Перемотка для обоих" aria-valuetext={clockText(value)}/>
+  </label>;
+}
+
 export function OpeningBoard({game,actor,clockOffset,disabled,act,onDiscard}:{
   game:Omit<Game,'used'>;actor:number;clockOffset:number;disabled:boolean;act:(action:Action)=>void;onDiscard:()=>void;
 }) {
   const [tick,setTick]=useState(()=>Date.now());
+  const [volume,setVolume]=useState(0);
   const playback=game.playback;
   const start=playback?.startsAt;
   useEffect(()=>{
@@ -26,7 +65,7 @@ export function OpeningBoard({game,actor,clockOffset,disabled,act,onDiscard}:{
   const timeline=playback?playbackPosition(playback,tick+clockOffset):0;
   const playing=start!=null && !!active && timeline<active.durationSeconds;
   const completed=!!active && timeline>=active.durationSeconds;
-  const mayDiscard=['draw','debate'].includes(game.phase)&&game.votes.every(vote=>vote===null);
+  const mayDiscard=['draw','debate'].includes(game.phase);
 
   const heading=game.phase==='draw'?'Вытяните опенинги':game.phase==='debate'?'Какой опенинг сильнее?':'Раунд решён';
   const hint=game.phase==='draw'?`Опенинг тянет ${game.players[game.turn]!.name}.`:game.phase==='debate'?'Послушайте оба клипа. Чтобы засчитать очко, проголосуйте за одного победителя.':'Можно переслушать клипы и прочитать разбор ниже.';
@@ -44,10 +83,12 @@ export function OpeningBoard({game,actor,clockOffset,disabled,act,onDiscard}:{
         return <article className={`opening-card${selected?' listening':''}`} key={seat}>
           <div className="opening-card-seat"><strong>{participant.name}</strong><span>{participant.discarded?'Замена использована':'Одна замена'}</span></div>
           {opening?<>
-            {selected&&playback?<SharedVideo key={opening.id} opening={opening} playback={playback} clockOffset={clockOffset}/>:<div className="opening-thumbnail"><img src={thumbnailUrl(opening.videoId)} alt=""/><Play size={38}/></div>}
+            {selected&&playback?<SharedVideo key={opening.id} opening={opening} playback={playback} clockOffset={clockOffset} volume={volume} onVolumeChange={setVolume}/>:<div className="opening-thumbnail"><img src={thumbnailUrl(opening.videoId)} alt=""/><Play size={38}/></div>}
             <div className="opening-card-copy">
               <p className="opening-anime">{opening.anime} · {opening.season}</p>
               <h2>{opening.title}</h2><p className="opening-artist">{opening.artist}</p>
+              {selected&&<SharedSeek key={opening.id} position={timeline} duration={opening.durationSeconds} disabled={disabled}
+                onSeek={position=>act({type:'listen',card:opening.id,command:'seek',position})}/>}
               <div className="opening-controls">
                 <button className={`button ${selected&&playing?'secondary':'primary'}`} disabled={disabled} onClick={()=>act({type:'listen',card:opening.id,command:selected&&playing?'pause':'play'})} aria-label={`${actionText}: ${opening.title}`}>
                   {selected&&playing?<Pause size={17}/>:<Play size={17}/>} {actionText}
@@ -67,17 +108,16 @@ export function OpeningBoard({game,actor,clockOffset,disabled,act,onDiscard}:{
   </section>;
 }
 
-const grades=['S','A','B','C','D','F'] as const;
 const formatViews=new Intl.NumberFormat('ru-RU',{notation:'compact',maximumFractionDigits:1});
 
 export function OpeningReport({cards}:{cards:[string,string]}) {
   const pair=cards.map(id=>openingById.get(id)!);
-  const [left,right]=pair;
-  const order=grades.indexOf(left.rank)-grades.indexOf(right.rank);
-  const favorite=order<0?left:order>0?right:null;
+  const comparison=compareOpenings(pair[0],pair[1]);
+  const favorite=comparison?pair[comparison.winner]:null;
   return <div className="community-result opening-report">
     <div className="verdict-kicker"><Clapperboard size={18}/><span>РАЗБОР ОПЕНИНГОВ</span><b>Редакционная оценка</b></div>
-    <h2>{favorite?`Выше по оценке арены — ${favorite.title}`:`Оба опенинга в ранге ${left.rank}`}</h2>
+    <h2>{favorite?`Выше по оценке арены — ${favorite.title}`:'Равные оценки'}</h2>
+    {comparison&&<p>{openingComparisonReasons[comparison.reason]}</p>}
     <div className="report-fighters">
       {pair.map(opening=><article key={opening.id}>
         <header className="fighter-power-heading"><h3>{opening.title}</h3><div className={`power-rank rank-${opening.rank.toLowerCase()}`}><span>Общий ранг</span><strong>{opening.rank}</strong></div></header>
@@ -92,6 +132,6 @@ export function OpeningReport({cards}:{cards:[string,string]}) {
         <details><summary>Источники <ChevronDown size={15}/></summary><SourceLinks sources={opening.sources}/></details>
       </article>)}
     </div>
-    <details><summary>Как мы оцениваем опенинги <ChevronDown size={15}/></summary><p className="verdict-note">Общий ранг от S до F учитывает известность, приём аудитории и то, как музыка и монтаж работают вместе. Аура — субъективная оценка характера клипа по этим наблюдениям. Очко в матче присуждают игроки.</p></details>
+    <details><summary>Как мы оцениваем опенинги <ChevronDown size={15}/></summary><p className="verdict-note">Общий ранг от S до F учитывает известность, приём аудитории и то, как музыка и монтаж работают вместе. При равном ранге сравниваем субъективную оценку ауры, затем просмотры клипа. Арена присуждает очко по этому разбору, когда оба игрока выбирают «Оба хороши».</p></details>
   </div>;
 }
