@@ -1,0 +1,578 @@
+{
+  "naruto": {
+    "src": "/characters/naruto.jpg",
+    "sourceUrl": "https://myanimelist.net/character/17/Naruto_Uzumaki",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/2/284121.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 41726,
+    "mime": "image/jpeg"
+  },
+  "sasuke": {
+    "src": "/characters/sasuke.jpg",
+    "sourceUrl": "https://myanimelist.net/character/13/Sasuke_Uchiha",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/9/131317.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 31260,
+    "mime": "image/jpeg"
+  },
+  "kakashi": {
+    "src": "/characters/kakashi.jpg",
+    "sourceUrl": "https://myanimelist.net/character/85/Kakashi_Hatake",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/7/284129.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 33083,
+    "mime": "image/jpeg"
+  },
+  "sakura": {
+    "src": "/characters/sakura.jpg",
+    "sourceUrl": "https://myanimelist.net/character/145/Sakura_Haruno",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/9/69275.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 32847,
+    "mime": "image/jpeg"
+  },
+  "madara": {
+    "src": "/characters/madara.jpg",
+    "sourceUrl": "https://myanimelist.net/character/53901/Madara_Uchiha",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/12/450359.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 26291,
+    "mime": "image/jpeg"
+  },
+  "itachi": {
+    "src": "/characters/itachi.jpg",
+    "sourceUrl": "https://myanimelist.net/character/14/Itachi_Uchiha",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/9/284122.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 34584,
+    "mime": "image/jpeg"
+  },
+  "luffy": {
+    "src": "/characters/luffy.jpg",
+    "sourceUrl": "https://myanimelist.net/character/40/Luffy_Monkey_D",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/9/310307.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 38688,
+    "mime": "image/jpeg"
+  },
+  "zoro": {
+    "src": "/characters/zoro.jpg",
+    "sourceUrl": "https://myanimelist.net/character/62/Zoro_Roronoa",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/3/100534.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 46884,
+    "mime": "image/jpeg"
+  },
+  "sanji": {
+    "src": "/characters/sanji.jpg",
+    "sourceUrl": "https://myanimelist.net/character/305/Sanji",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/5/136769.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 43939,
+    "mime": "image/jpeg"
+  },
+  "kaido": {
+    "src": "/characters/kaido.jpg",
+    "sourceUrl": "https://myanimelist.net/character/46109/Kaidou",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/4/492819.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 85511,
+    "mime": "image/jpeg"
+  },
+  "bigmom": {
+    "src": "/characters/bigmom.jpg",
+    "sourceUrl": "https://myanimelist.net/character/54495/Linlin_Charlotte",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/14/337166.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 44749,
+    "mime": "image/jpeg"
+  },
+  "shanks": {
+    "src": "/characters/shanks.jpg",
+    "sourceUrl": "https://myanimelist.net/character/727/Shanks",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/9/307639.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 38435,
+    "mime": "image/jpeg"
+  },
+  "ichigo": {
+    "src": "/characters/ichigo.jpg",
+    "sourceUrl": "https://myanimelist.net/character/5/Ichigo_Kurosaki",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/3/512788.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 176247,
+    "mime": "image/jpeg"
+  },
+  "aizen": {
+    "src": "/characters/aizen.jpg",
+    "sourceUrl": "https://myanimelist.net/character/1086/Sousuke_Aizen",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/16/73909.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 33119,
+    "mime": "image/jpeg"
+  },
+  "kenpachi": {
+    "src": "/characters/kenpachi.jpg",
+    "sourceUrl": "https://myanimelist.net/character/909/Kenpachi_Zaraki",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/8/150265.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 38965,
+    "mime": "image/jpeg"
+  },
+  "rukia": {
+    "src": "/characters/rukia.jpg",
+    "sourceUrl": "https://myanimelist.net/character/6/Rukia_Kuchiki",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/2/78215.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 37348,
+    "mime": "image/jpeg"
+  },
+  "byakuya": {
+    "src": "/characters/byakuya.jpg",
+    "sourceUrl": "https://myanimelist.net/character/907/Byakuya_Kuchiki",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/7/100098.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 32811,
+    "mime": "image/jpeg"
+  },
+  "yhwach": {
+    "src": "/characters/yhwach.jpg",
+    "sourceUrl": "https://myanimelist.net/character/68537/Yhwach",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/8/396645.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 31859,
+    "mime": "image/jpeg"
+  },
+  "gojo": {
+    "src": "/characters/gojo.jpg",
+    "sourceUrl": "https://myanimelist.net/character/164471/Satoru_Gojou",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/15/422168.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 27505,
+    "mime": "image/jpeg"
+  },
+  "sukuna": {
+    "src": "/characters/sukuna.jpg",
+    "sourceUrl": "https://myanimelist.net/character/175198/Sukuna_Ryoumen",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/6/431152.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 38316,
+    "mime": "image/jpeg"
+  },
+  "yuji": {
+    "src": "/characters/yuji.jpg",
+    "sourceUrl": "https://myanimelist.net/character/163847/Yuuji_Itadori",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/6/467646.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 48372,
+    "mime": "image/jpeg"
+  },
+  "yuta": {
+    "src": "/characters/yuta.jpg",
+    "sourceUrl": "https://myanimelist.net/character/168067/Yuuta_Okkotsu",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/10/461503.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 48515,
+    "mime": "image/jpeg"
+  },
+  "maki": {
+    "src": "/characters/maki.jpg",
+    "sourceUrl": "https://myanimelist.net/character/164482/Maki_Zenin",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/15/423949.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 36715,
+    "mime": "image/jpeg"
+  },
+  "toji": {
+    "src": "/characters/toji.jpg",
+    "sourceUrl": "https://myanimelist.net/character/175543/Touji_Fushiguro",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/2/517123.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 63935,
+    "mime": "image/jpeg"
+  },
+  "vegeta": {
+    "src": "/characters/vegeta.jpg",
+    "sourceUrl": "https://myanimelist.net/character/913/Vegeta",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/14/86185.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 40905,
+    "mime": "image/jpeg"
+  },
+  "cell": {
+    "src": "/characters/cell.jpg",
+    "sourceUrl": "https://myanimelist.net/character/3908/Cell",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/9/108594.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 48080,
+    "mime": "image/jpeg"
+  },
+  "buu": {
+    "src": "/characters/buu.jpg",
+    "sourceUrl": "https://www.espinof.com/anime/anime-dragon-ball-z-regresa-a-tele-su-ultima-saga-tenemos-fecha-estreno-para-saga-majin-buu-censura-hd",
+    "imageUrl": "https://i.blogs.es/06e537/dragon-ball/1200_900.jpeg",
+    "credit": "Toei Animation / Espinof",
+    "bytes": 145878,
+    "mime": "image/jpeg"
+  },
+  "piccolo": {
+    "src": "/characters/piccolo.jpg",
+    "sourceUrl": "https://myanimelist.net/character/914/Piccolo",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/8/45628.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 45765,
+    "mime": "image/jpeg"
+  },
+  "goku": {
+    "src": "/characters/goku.jpg",
+    "sourceUrl": "https://myanimelist.net/character/246/Gokuu_Son",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/15/72546.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 37132,
+    "mime": "image/jpeg"
+  },
+  "frieza": {
+    "src": "/characters/frieza.jpg",
+    "sourceUrl": "https://myanimelist.net/character/3694/Freeza",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/7/359258.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 25793,
+    "mime": "image/jpeg"
+  },
+  "gon": {
+    "src": "/characters/gon.jpg",
+    "sourceUrl": "https://myanimelist.net/character/30/Gon_Freecss",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/11/174517.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 39819,
+    "mime": "image/jpeg"
+  },
+  "killua": {
+    "src": "/characters/killua.jpg",
+    "sourceUrl": "https://myanimelist.net/character/27/Killua_Zoldyck",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/2/327920.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 38360,
+    "mime": "image/jpeg"
+  },
+  "kurapika": {
+    "src": "/characters/kurapika.jpg",
+    "sourceUrl": "https://myanimelist.net/character/28/Kurapika",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/3/549312.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 56897,
+    "mime": "image/jpeg"
+  },
+  "hisoka": {
+    "src": "/characters/hisoka.jpg",
+    "sourceUrl": "https://myanimelist.net/character/31/Hisoka_Morow",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/3/174561.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 42884,
+    "mime": "image/jpeg"
+  },
+  "chrollo": {
+    "src": "/characters/chrollo.jpg",
+    "sourceUrl": "https://myanimelist.net/character/58/Chrollo_Lucilfer",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/4/182387.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 44972,
+    "mime": "image/jpeg"
+  },
+  "meruem": {
+    "src": "/characters/meruem.jpg",
+    "sourceUrl": "https://myanimelist.net/character/23277/Meruem",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/6/243861.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 36283,
+    "mime": "image/jpeg"
+  },
+  "saitama": {
+    "src": "/characters/saitama.jpg",
+    "sourceUrl": "https://myanimelist.net/character/73935/Saitama",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/11/294388.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 41410,
+    "mime": "image/jpeg"
+  },
+  "genos": {
+    "src": "/characters/genos.jpg",
+    "sourceUrl": "https://myanimelist.net/character/73979/Genos",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/9/297329.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 39754,
+    "mime": "image/jpeg"
+  },
+  "garou": {
+    "src": "/characters/garou.jpg",
+    "sourceUrl": "https://myanimelist.net/character/112889/Garou",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/9/381817.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 41492,
+    "mime": "image/jpeg"
+  },
+  "tatsumaki": {
+    "src": "/characters/tatsumaki.jpg",
+    "sourceUrl": "https://myanimelist.net/character/81929/Tatsumaki",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/3/543830.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 179306,
+    "mime": "image/jpeg"
+  },
+  "bang": {
+    "src": "/characters/bang.jpg",
+    "sourceUrl": "https://myanimelist.net/character/81141/Bang",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/2/492973.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 117118,
+    "mime": "image/jpeg"
+  },
+  "tanjiro": {
+    "src": "/characters/tanjiro.jpg",
+    "sourceUrl": "https://myanimelist.net/character/146156/Tanjirou_Kamado",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/6/386735.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 30742,
+    "mime": "image/jpeg"
+  },
+  "nezuko": {
+    "src": "/characters/nezuko.jpg",
+    "sourceUrl": "https://myanimelist.net/character/146157/Nezuko_Kamado",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/2/378254.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 24650,
+    "mime": "image/jpeg"
+  },
+  "zenitsu": {
+    "src": "/characters/zenitsu.jpg",
+    "sourceUrl": "https://myanimelist.net/character/146158/Zenitsu_Agatsuma",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/10/459689.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 57834,
+    "mime": "image/jpeg"
+  },
+  "inosuke": {
+    "src": "/characters/inosuke.jpg",
+    "sourceUrl": "https://myanimelist.net/character/146159/Inosuke_Hashibira",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/3/329560.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 47682,
+    "mime": "image/jpeg"
+  },
+  "giyu": {
+    "src": "/characters/giyu.jpg",
+    "sourceUrl": "https://myanimelist.net/character/146735/Giyuu_Tomioka",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/3/423445.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 58470,
+    "mime": "image/jpeg"
+  },
+  "muzan": {
+    "src": "/characters/muzan.jpg",
+    "sourceUrl": "https://myanimelist.net/character/151156/Muzan_Kibutsuji",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/4/384669.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 29410,
+    "mime": "image/jpeg"
+  },
+  "deku": {
+    "src": "/characters/deku.jpg",
+    "sourceUrl": "https://myanimelist.net/character/117909/Izuku_Midoriya",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/7/299404.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 35909,
+    "mime": "image/jpeg"
+  },
+  "bakugo": {
+    "src": "/characters/bakugo.jpg",
+    "sourceUrl": "https://myanimelist.net/character/117911/Katsuki_Bakugou",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/12/299406.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 39724,
+    "mime": "image/jpeg"
+  },
+  "todoroki": {
+    "src": "/characters/todoroki.jpg",
+    "sourceUrl": "https://myanimelist.net/character/118489/Shouto_Todoroki",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/12/332527.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 25321,
+    "mime": "image/jpeg"
+  },
+  "allmight": {
+    "src": "/characters/allmight.jpg",
+    "sourceUrl": "https://myanimelist.net/character/117921/All_Might",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/14/310613.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 41361,
+    "mime": "image/jpeg"
+  },
+  "shigaraki": {
+    "src": "/characters/shigaraki.jpg",
+    "sourceUrl": "https://myanimelist.net/character/122103/Tomura_Shigaraki",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/14/272139.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 37258,
+    "mime": "image/jpeg"
+  },
+  "allforone": {
+    "src": "/characters/allforone.jpg",
+    "sourceUrl": "https://myanimelist.net/character/141358/All_For_One",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/4/370136.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 18313,
+    "mime": "image/jpeg"
+  },
+  "asta": {
+    "src": "/characters/asta.jpg",
+    "sourceUrl": "https://myanimelist.net/character/124731/Asta",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/8/312836.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 45506,
+    "mime": "image/jpeg"
+  },
+  "yuno": {
+    "src": "/characters/yuno.jpg",
+    "sourceUrl": "https://myanimelist.net/character/124732/Yuno",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/6/318765.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 40740,
+    "mime": "image/jpeg"
+  },
+  "yami": {
+    "src": "/characters/yami.jpg",
+    "sourceUrl": "https://myanimelist.net/character/127764/Yami_Sukehiro",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/10/599705.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 66647,
+    "mime": "image/jpeg"
+  },
+  "noelle": {
+    "src": "/characters/noelle.jpg",
+    "sourceUrl": "https://myanimelist.net/character/127141/Noelle_Silva",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/14/338844.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 47275,
+    "mime": "image/jpeg"
+  },
+  "mereoleona": {
+    "src": "/characters/mereoleona.jpg",
+    "sourceUrl": "https://myanimelist.net/character/151247/Mereoleona_Vermillion",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/8/476316.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 47049,
+    "mime": "image/jpeg"
+  },
+  "natsu": {
+    "src": "/characters/natsu.jpg",
+    "sourceUrl": "https://myanimelist.net/character/5187/Natsu_Dragneel",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/15/594274.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 113222,
+    "mime": "image/jpeg"
+  },
+  "lucy": {
+    "src": "/characters/lucy.jpg",
+    "sourceUrl": "https://myanimelist.net/character/5186/Lucy_Heartfilia",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/7/67774.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 45075,
+    "mime": "image/jpeg"
+  },
+  "erza": {
+    "src": "/characters/erza.jpg",
+    "sourceUrl": "https://myanimelist.net/character/5189/Erza_Scarlet",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/12/492254.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 126055,
+    "mime": "image/jpeg"
+  },
+  "gray": {
+    "src": "/characters/gray.jpg",
+    "sourceUrl": "https://myanimelist.net/character/4839/Gray_Fullbuster",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/11/278602.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 36424,
+    "mime": "image/jpeg"
+  },
+  "gildarts": {
+    "src": "/characters/gildarts.jpg",
+    "sourceUrl": "https://myanimelist.net/character/29502/Gildarts_Clive",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/13/196483.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 36924,
+    "mime": "image/jpeg"
+  },
+  "acnologia": {
+    "src": "/characters/acnologia.jpg",
+    "sourceUrl": "https://myanimelist.net/character/49003/Acnologia",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/12/255391.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 27518,
+    "mime": "image/jpeg"
+  },
+  "edward": {
+    "src": "/characters/edward.jpg",
+    "sourceUrl": "https://myanimelist.net/character/11/Edward_Elric",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/9/72533.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 49883,
+    "mime": "image/jpeg"
+  },
+  "alphonse": {
+    "src": "/characters/alphonse.jpg",
+    "sourceUrl": "https://myanimelist.net/character/12/Alphonse_Elric",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/5/54265.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 26677,
+    "mime": "image/jpeg"
+  },
+  "mustang": {
+    "src": "/characters/mustang.jpg",
+    "sourceUrl": "https://myanimelist.net/character/68/Roy_Mustang",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/11/510227.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 219380,
+    "mime": "image/jpeg"
+  },
+  "scar": {
+    "src": "/characters/scar.jpg",
+    "sourceUrl": "https://myanimelist.net/character/66/Scar",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/3/31591.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 34575,
+    "mime": "image/jpeg"
+  },
+  "kingbradley": {
+    "src": "/characters/kingbradley.jpg",
+    "sourceUrl": "https://myanimelist.net/character/5103/King_Bradley",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/11/62053.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 31963,
+    "mime": "image/jpeg"
+  },
+  "boros": {
+    "src": "/characters/boros.jpg",
+    "sourceUrl": "https://myanimelist.net/character/108235/Boros",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/13/296541.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 29626,
+    "mime": "image/jpeg"
+  },
+  "julius": {
+    "src": "/characters/julius.jpg",
+    "sourceUrl": "https://myanimelist.net/character/136804/Julius_Novachrono",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/15/474453.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 50238,
+    "mime": "image/jpeg"
+  },
+  "father": {
+    "src": "/characters/father.jpg",
+    "sourceUrl": "https://myanimelist.net/character/15542/Homunculus",
+    "imageUrl": "https://cdn.myanimelist.net/images/characters/13/80675.jpg",
+    "credit": "MyAnimeList / соответствующие правообладатели аниме",
+    "bytes": 35281,
+    "mime": "image/jpeg"
+  }
+}

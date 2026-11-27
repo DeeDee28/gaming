@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict';
+const origin=process.argv[2]||'http://127.0.0.1:5173';
+async function request(path,body,token){const response=await fetch(origin+path,{method:body?'POST':'GET',headers:{...(body?{'Content-Type':'application/json',Origin:origin}:{}),...(token?{Authorization:`Bearer ${token}`}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(10000)});return {status:response.status,data:await response.json()};}
+for(const mode of ['chaos','universe']){
+  const host=await request('/api/rooms',{name:'QA Хост',mode});assert.equal(host.status,201);const code=host.data.code;const path='/api/rooms/'+code;
+  const join=await request(path,{type:'join',name:'QA Гость'});assert.equal(join.status,200);
+  const tokens=[host.data.token,join.data.token];assert.equal((await request(path)).status,401);assert.equal((await request(path,undefined,'wrong')).status,403);
+  assert.equal((await request(path,{type:'join',name:'Третий'})).status,400);
+  let state=join.data;
+  async function act(player,action,expect=200){const r=await request(path,{...action,version:state.version},tokens[player]);assert.equal(r.status,expect,JSON.stringify(r.data));if(r.status===200)state=r.data;return r;}
+  await act(1,{type:'start'},400);await act(0,{type:'start'});
+  if(mode==='universe'){assert.equal(state.game.options[0].length,5);await act(0,{type:'choose',universe:state.game.options[0][0]});await act(1,{type:'choose',universe:state.game.options[1][0]});}
+  for(let round=1;round<=5;round++){
+    const first=(round-1)%2;await act(1-first,{type:'draw'},400);await act(first,{type:'draw'});await act(1-first,{type:'draw'});assert.equal(state.verdict,null);
+    if(round===1){await act(0,{type:'discard'});await act(0,{type:'discard'},400);await act(1,{type:'discard'});}
+    const agreed=round%2;await act(0,{type:'vote',winner:agreed});assert.equal(state.game.phase,'debate');assert.equal(state.verdict,null);
+    await act(1,{type:'vote',winner:agreed});assert.equal(state.game.phase,'reveal');assert.ok(state.verdict.title);assert.equal(state.game.scores.reduce((a,b)=>a+b),round);
+    const reconnected=await request(path,undefined,tokens[1]);assert.deepEqual(reconnected.data.game,state.game);assert.equal(reconnected.data.actor,1);assert.ok(!('used' in state.game));assert.ok(!('host_token' in state));
+    // Both participants submit the same known version: one must retry, never double count.
+    const version=state.version;
+    const simultaneous=await Promise.all(tokens.map(secret=>request(path,{type:'ready',version},secret)));
+    assert.equal(simultaneous.filter(r=>r.status===200).length,1);assert.equal(simultaneous.filter(r=>r.status===409).length,1);
+    state=simultaneous.find(r=>r.status===200).data;const retry=simultaneous.findIndex(r=>r.status===409);await act(retry,{type:'ready'});
+  }
+  assert.equal(state.game.phase,'finished');assert.equal(state.game.history.length,5);assert.equal(state.historyVerdicts.length,5);assert.deepEqual(state.game.scores,[2,3]);
+  await act(0,{type:'rematch'});await act(1,{type:'rematch'});assert.deepEqual(state.game.scores,[0,0]);assert.equal(state.game.history.length,0);
+  console.log(`PASS ${mode}: authenticated seats, complete match, discard limits, parallel readiness, persistence, verdict secrecy, rematch`);
+}
+const cross=await fetch(origin+'/api/rooms',{method:'POST',headers:{Origin:'https://another.example','Content-Type':'application/json'},body:JSON.stringify({name:'Test',mode:'chaos'})});assert.ok([400,403].includes(cross.status));console.log('PASS cross-origin mutation rejected');

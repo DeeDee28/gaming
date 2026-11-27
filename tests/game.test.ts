@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {createGame,transition} from '../lib/game';
+import {universes,allCards} from '../data/universes';
+import {characters} from '../data/characters';
+import {communityVerdict} from '../lib/verdict';
+function readyGame(mode:'chaos'|'universe') {let g=createGame('Хост',mode);g=transition(g,1,{type:'join',name:'Гость'});g=transition(g,0,{type:'start'});if(mode==='universe'){g=transition(g,0,{type:'choose',universe:g.options[0][0]});g=transition(g,1,{type:'choose',universe:g.options[1][0]});}return g;}
+test('roster is complete and all universe decks support five rounds plus a replacement',()=>{assert.equal(universes.length,12);assert.equal(characters.length,72);assert.deepEqual([...allCards].sort(),characters.map(c=>c.id).sort());for(const u of universes)assert.equal(u.cards.length,6);for(const c of characters){assert.ok(c.sources.length>=2);assert.ok(c.form);assert.ok(c.summary);}});
+test('each participant receives five unique worlds from twelve',()=>{for(let n=0;n<20;n++){const g=createGame('A','universe');for(const options of g.options){assert.equal(options.length,5);assert.equal(new Set(options).size,5);assert.ok(options.every(u=>universes.some(w=>w.id===u)));}}});
+for(const mode of ['chaos','universe'] as const)test(`${mode}: complete five rounds, one discard per player, agreements, reveal and rematch`,()=>{
+  let g=readyGame(mode);const seen:string[]=[];
+  for(let round=1;round<=5;round++){
+    const first=(round-1)%2;assert.equal(g.turn,first);assert.throws(()=>transition(g,1-first,{type:'draw'}));
+    g=transition(g,first,{type:'draw'});assert.equal(g.phase,'draw');g=transition(g,1-first,{type:'draw'});assert.equal(g.phase,'debate');
+    if(round===1){for(const player of [0,1]){const old=g.cards[player];seen.push(old!);g=transition(g,player,{type:'discard'});assert.notEqual(g.cards[player],old);assert.throws(()=>transition(g,player,{type:'discard'}));}}
+    seen.push(...g.cards as string[]);assert.throws(()=>transition(g,0,{type:'ready'}));
+    g=transition(g,0,{type:'vote',winner:0});assert.equal(g.phase,'debate');assert.equal(g.scores[0],round-1);
+    g=transition(g,1,{type:'vote',winner:1});assert.equal(g.phase,'debate');
+    g=transition(g,1,{type:'vote',winner:0});assert.equal(g.phase,'reveal');assert.equal(g.scores[0],round);
+    assert.throws(()=>transition(g,1,{type:'vote',winner:0}));assert.equal(g.history.length,round);
+    g=transition(g,0,{type:'ready'});assert.equal(g.phase,'reveal');g=transition(g,1,{type:'ready'});
+  }
+  assert.equal(g.phase,'finished');assert.equal(g.round,5);assert.deepEqual(g.scores,[5,0]);
+  if(mode==='chaos')assert.equal(new Set(seen).size,12);
+  else for(const used of g.used)assert.equal(new Set(used).size,6);
+  g=transition(g,0,{type:'rematch'});assert.equal(g.phase,'finished');g=transition(g,1,{type:'rematch'});assert.equal(g.phase,mode==='universe'?'choose':'draw');assert.deepEqual(g.scores,[0,0]);assert.equal(g.players[0].discarded,false);
+});
+test('same universe is valid with independent full decks',()=>{let g=createGame('A','universe');g=transition(g,1,{type:'join',name:'B'});g.options=[['naruto'],['naruto']];g=transition(g,0,{type:'start'});g=transition(g,0,{type:'choose',universe:'naruto'});g=transition(g,1,{type:'choose',universe:'naruto'});assert.equal(g.phase,'draw');assert.deepEqual(g.used,[[],[]]);});
+test('actions are rejected before legal phase and room seats cannot be stolen',()=>{let g=createGame('A','chaos');assert.throws(()=>transition(g,0,{type:'start'}));assert.throws(()=>transition(g,0,{type:'draw'}));g=transition(g,1,{type:'join',name:'B'});assert.throws(()=>transition(g,1,{type:'join',name:'C'}));assert.throws(()=>transition(g,1,{type:'start'}));g=transition(g,0,{type:'start'});assert.throws(()=>transition(g,2,{type:'draw'}));assert.throws(()=>transition(g,0,{type:'choose',universe:'naruto'}));});
+test('discard locks after first vote; state is immutable',()=>{const g=readyGame('chaos');const original=JSON.stringify(g);let n=transition(g,0,{type:'draw'});assert.equal(JSON.stringify(g),original);n=transition(n,1,{type:'draw'});n=transition(n,0,{type:'vote',winner:0});assert.throws(()=>transition(n,1,{type:'discard'}));});
+test('every roster matchup has a symmetric, sourced, non-voting verdict',()=>{for(const a of characters)for(const b of characters){const v=communityVerdict(a.id,b.id);const reversed=communityVerdict(b.id,a.id);assert.equal(v.winner,reversed.winner);assert.ok(v.sources.length);assert.ok(v.title);assert.ok(!/\d+%/.test(v.summary));}});

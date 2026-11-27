@@ -1,0 +1,2299 @@
+{
+  "methodology": {
+    "researchedAt": "2026-11-27",
+    "label": "Редакционная оценка по фанатским разборам",
+    "warning": "Рейтинги — наша условная порядковая шкала для игровых сравнений, а не результаты опроса, не процент побед и не измеренная сила. Единого сообщества с универсальным вердиктом нет.",
+    "sourcesNote": "review=page означает успешное открытие источника; indexed-excerpt — проверен доступный индексированный фрагмент, полный текст не загружен.",
+    "assumptions": [
+      "Версии персонажей фиксированы на карточках.",
+      "Оба бойца свежие, без подготовки и сторонних союзников; штатные призывы и арсенал разрешены.",
+      "Нейтральная арена, победа по неспособности продолжать бой, не обязательна смерть.",
+      "Духовные существа видимы и доступны для взаимодействия; совместимость гендзюцу, душ и нейтрализации обсуждается отдельно.",
+      "Числовые значения нельзя превращать в проценты голосов."
+    ],
+    "specialMatchups": "Для межвселенских пар с infinity/hypnosis/future/limbo/genjutsu/nullify/space/soul показывать условность результата. Если обе оценки близки (<5), результат спорный.",
+    "coverage": "30 профилей. Большинство возможных пар не имеют проверенного прямого опроса; для них показывать «оценка по профилям», а не «сообщество проголосовало»."
+  },
+  "characters": [
+    {
+      "id": "naruto",
+      "name": "Наруто Узумаки",
+      "universe": "naruto",
+      "form": "Шесть путей · финал Shippuden",
+      "summary": "Клоны, сенсорика и чакра Курамы позволяют давить числом и мощными Расэнсюрикэнами. Есть полёт и атаки хвостатых.",
+      "tags": [
+        "Клоны",
+        "Шесть путей",
+        "Курама"
+      ],
+      "rating": 82,
+      "tier": 8,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/3pxdii/",
+          "review": "page"
+        },
+        {
+          "title": "Narutopedia · Наруто",
+          "url": "https://naruto.fandom.com/wiki/Naruto_Uzumaki",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без Барион-мода и усилений Boruto. Клоны делят доступную чакру."
+    },
+    {
+      "id": "sasuke",
+      "name": "Саске Учиха",
+      "universe": "naruto",
+      "form": "Риннэган · финал Shippuden",
+      "summary": "Аменотэдзикара меняет позиции в бою; Сусаноо даёт защиту и дальние атаки. Аматэрасу и гендзюцу добавляют варианты победы.",
+      "tags": [
+        "Риннэган",
+        "Сусаноо",
+        "Гендзюцу"
+      ],
+      "rating": 81,
+      "tier": 8,
+      "special": "genjutsu",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/34h7a3/",
+          "review": "page"
+        },
+        {
+          "title": "Boruto Wiki · способности Саске",
+          "url": "https://boruto.fandom.com/wiki/Sasuke_Uchiha",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без разового поглощения чакры всех девяти биджу; действие гендзюцу между вселенными условно."
+    },
+    {
+      "id": "kakashi",
+      "name": "Какаши Хатаке",
+      "universe": "naruto",
+      "form": "Война шиноби · один Мангэкё",
+      "summary": "Тактик с большим набором ниндзюцу. Райкири опасен вблизи, а Камуи может перенести цель или атаку в другое измерение.",
+      "tags": [
+        "Камуи",
+        "Райкири",
+        "Тактика"
+      ],
+      "rating": 60,
+      "tier": 6,
+      "special": "space",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/nszucu/",
+          "review": "page"
+        },
+        {
+          "title": "Narutopedia · Какаши",
+          "url": "https://naruto.fandom.com/wiki/Kakashi_Hatake",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без временной формы с двумя Мангэкё. Камуи требует прицеливания и расходует чакру."
+    },
+    {
+      "id": "sakura",
+      "name": "Сакура Харуно",
+      "universe": "naruto",
+      "form": "Бьякуго · Война шиноби",
+      "summary": "Точный контроль чакры усиливает удары. Печать Бьякуго и медицинские техники помогают переживать тяжёлые ранения.",
+      "tags": [
+        "Сила",
+        "Регенерация",
+        "Бьякуго"
+      ],
+      "rating": 59,
+      "tier": 6,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/5y4nrj/",
+          "review": "page"
+        },
+        {
+          "title": "Narutopedia · Сакура",
+          "url": "https://naruto.fandom.com/wiki/Sakura_Haruno",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Запас печати конечен; лечение не означает неуязвимость."
+    },
+    {
+      "id": "madara",
+      "name": "Мадара Учиха",
+      "universe": "naruto",
+      "form": "Джинчурики Десятихвостого · два Риннэгана",
+      "summary": "Колоссальная чакра, восстановление и теневые двойники Лимбо. Шары поиска истины и полёт затрудняют обычную ближнюю атаку.",
+      "tags": [
+        "Лимбо",
+        "Десятихвостый",
+        "Регенерация"
+      ],
+      "rating": 88,
+      "tier": 9,
+      "special": "limbo",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/l4nu7o/",
+          "review": "page"
+        },
+        {
+          "title": "Narutopedia · Мадара",
+          "url": "https://naruto.fandom.com/wiki/Madara_Uchiha",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без заранее наложенного Бесконечного Цукуёми. Видимость Лимбо для других вселенных нужно оговорить."
+    },
+    {
+      "id": "itachi",
+      "name": "Итачи Учиха",
+      "universe": "naruto",
+      "form": "Живой · бой с Саске",
+      "summary": "Цукуёми, Аматэрасу и Сусаноо делают его опасным при коротком обмене. Меч Тоцука способен запечатать пронзённую цель.",
+      "tags": [
+        "Цукуёми",
+        "Аматэрасу",
+        "Тоцука"
+      ],
+      "rating": 63,
+      "tier": 6,
+      "special": "genjutsu",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/tt3h7t/",
+          "review": "page"
+        },
+        {
+          "title": "Boruto Wiki · техники Итачи",
+          "url": "https://boruto.fandom.com/wiki/Itachi_Uchiha",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Учитываются болезнь и ограниченная выносливость. Это не Эдо Тэнсэй; гендзюцу между вселенными спорно."
+    },
+    {
+      "id": "luffy",
+      "name": "Монки Д. Луффи",
+      "universe": "onepiece",
+      "form": "Гир 5 · финал Вано",
+      "summary": "Пробуждение плода позволяет менять тело и придавать окружению резиновые свойства. Развитое хаки дополняет необычные атаки.",
+      "tags": [
+        "Гир 5",
+        "Хаки",
+        "Пробуждение"
+      ],
+      "rating": 74,
+      "tier": 7,
+      "sources": [
+        {
+          "title": "One Piece Wiki · способности Луффи",
+          "url": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy/Abilities_and_Powers",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "One Piece Wiki · бой в Вано",
+          "url": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy/History/Wano",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Comic Vine · ранние подвиги Луффи",
+          "url": "https://comicvine.gamespot.com/monkey-d-luffy/4005-47924/forums/luffy-respect-thread-1590823/",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Гир 5 расходует силы и не даёт безграничного контроля реальности. Без усилений после Вано."
+    },
+    {
+      "id": "zoro",
+      "name": "Ророноа Зоро",
+      "universe": "onepiece",
+      "form": "Король ада · финал Вано",
+      "summary": "Три меча, Энма и усиление королевским хаки обеспечивают высокую силу рубящих атак. Выносливость позволяет продолжать бой после тяжёлых ран.",
+      "tags": [
+        "Три меча",
+        "Энма",
+        "Королевское хаки"
+      ],
+      "rating": 66,
+      "tier": 7,
+      "sources": [
+        {
+          "title": "r/respectthreads · Зоро (ранние арки)",
+          "url": "https://www.reddit.com/r/respectthreads/comments/5nyw9e/",
+          "review": "page"
+        },
+        {
+          "title": "One Piece Wiki · способности Зоро",
+          "url": "https://onepiece.fandom.com/wiki/Roronoa_Zoro/Abilities_and_Powers",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Контроль Энмы требует большого расхода хаки; версия зафиксирована на Вано."
+    },
+    {
+      "id": "sanji",
+      "name": "Санджи",
+      "universe": "onepiece",
+      "form": "Ифрит Джамбе · финал Вано",
+      "summary": "Быстрые удары ногами, движение по воздуху и экзоскелет. Ифрит Джамбе объединяет более горячее пламя с хаки вооружения.",
+      "tags": [
+        "Ифрит Джамбе",
+        "Скорость",
+        "Экзоскелет"
+      ],
+      "rating": 65,
+      "tier": 7,
+      "sources": [
+        {
+          "title": "One Piece Wiki · способности Санджи",
+          "url": "https://onepiece.fandom.com/wiki/Sanji/Abilities_and_Powers",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "One Piece Wiki · Ифрит Джамбе",
+          "url": "https://onepiece.fandom.com/wiki/Black_Leg_Style/Ifrit_Jambe",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Сообщество · ранние подвиги Санджи",
+          "url": "https://www.reddit.com/r/OnePiece/comments/ft31ff/",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без Raid Suit. Принцип не бить женщин может определять исход; заранее решите, учитываете ли характер."
+    },
+    {
+      "id": "kaido",
+      "name": "Кайдо",
+      "universe": "onepiece",
+      "form": "Гибридный дракон · Вано",
+      "summary": "Мифический зоан, исключительная прочность, огненное дыхание и усиленные хаки удары канабо. Может переходить в форму дракона.",
+      "tags": [
+        "Мифический зоан",
+        "Королевское хаки",
+        "Прочность"
+      ],
+      "rating": 76,
+      "tier": 8,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/oyl7oz/",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "One Piece Wiki · Кайдо",
+          "url": "https://onepiece.fandom.com/wiki/Kaidou",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Начинает бой свежим, без удерживания Онигасимы. Склонность принимать удары влияет на обсуждение."
+    },
+    {
+      "id": "bigmom",
+      "name": "Биг Мам",
+      "universe": "onepiece",
+      "form": "Вано · Гера, Прометей и Наполеон",
+      "summary": "Сверхсила и прочность сочетаются с молнией, огнём и управлением душами. Может усиливать себя, расходуя собственную жизнь.",
+      "tags": [
+        "Души",
+        "Хоумис",
+        "Сверхсила"
+      ],
+      "rating": 73,
+      "tier": 7,
+      "special": "soul",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/kpkpu0/",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "One Piece Wiki · способности Биг Мам",
+          "url": "https://onepiece.fandom.com/wiki/Charlotte_Linlin/Abilities_and_Powers",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Изъятие чужой жизни не работает на тех, кто её не боится. Усиление собственной душой имеет цену."
+    },
+    {
+      "id": "shanks",
+      "name": "Шанкс",
+      "universe": "onepiece",
+      "form": "Манга · до главы 1079 включительно",
+      "summary": "Мастер меча и развитого хаки. Предвидение помогает выбрать момент, а Divine Departure наносит мощный рубящий удар.",
+      "tags": [
+        "Предвидение",
+        "Королевское хаки",
+        "Грифон"
+      ],
+      "rating": 76,
+      "tier": 8,
+      "sources": [
+        {
+          "title": "One Piece Wiki · Шанкс",
+          "url": "https://onepiece.fandom.com/wiki/Shanks",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "One Piece Wiki · Грифон и Divine Departure",
+          "url": "https://onepiece.fandom.com/wiki/Gryphon",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Сообщество · аргументы за силу Шанкса",
+          "url": "https://www.reddit.com/r/OnePiecePowerScaling/comments/11t33xy/",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Не учитываются более поздние раскрытия; боевых демонстраций меньше, чем у Кайдо."
+    },
+    {
+      "id": "ichigo",
+      "name": "Ичиго Куросаки",
+      "universe": "bleach",
+      "form": "TYBW · истинный Банкай и Рог спасения",
+      "summary": "Сочетание сил синигами, пустого и квинси даёт огромную духовную мощь. Специализируется на скорости, мечевом бое и Гэцуга Тэнсё.",
+      "tags": [
+        "Истинный Банкай",
+        "Гэцуга",
+        "Скорость"
+      ],
+      "rating": 94,
+      "tier": 9,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/c5pftj/",
+          "review": "page"
+        },
+        {
+          "title": "Bleach Wiki · Ичиго",
+          "url": "https://bleach.fandom.com/wiki/Ichigo_Kurosaki",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Масштаб силы позднего Bleach сильно зависит от трактовки космологии; способности Банкая раскрыты не полностью."
+    },
+    {
+      "id": "aizen",
+      "name": "Соске Айзен",
+      "universe": "bleach",
+      "form": "TYBW · после Мукэна",
+      "summary": "Полный гипноз Кёка Суйгэцу и мощное кидо дополняются регенерацией и бессмертием Хогёку. Особенно опасен против полагающихся на чувства.",
+      "tags": [
+        "Гипноз",
+        "Хогёку",
+        "Кидо"
+      ],
+      "rating": 95,
+      "tier": 10,
+      "special": "hypnosis",
+      "sources": [
+        {
+          "title": "Comic Vine · разбор Айзена",
+          "url": "https://comicvine.gamespot.com/sosuke-aizen/4005-42859/forums/aizen-sousuke-respect-thread-1786341/",
+          "review": "page"
+        },
+        {
+          "title": "Bleach Wiki · Айзен",
+          "url": "https://bleach.fandom.com/wiki/Sousuke_Aizen",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Обычный физический урон не гарантирует окончательную победу; условия наложения гипноза нужно учитывать."
+    },
+    {
+      "id": "kenpachi",
+      "name": "Кэнпачи Зараки",
+      "universe": "bleach",
+      "form": "TYBW · Нодзараси и Банкай",
+      "summary": "Прямолинейный боец с огромной физической и духовной мощью. Нодзараси режет масштабные цели; Банкай резко усиливает удары.",
+      "tags": [
+        "Нодзараси",
+        "Банкай",
+        "Сила"
+      ],
+      "rating": 83,
+      "tier": 8,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/5cu4bg/",
+          "review": "page"
+        },
+        {
+          "title": "Bleach Wiki · Кэнпачи",
+          "url": "https://bleach.fandom.com/wiki/Kenpachi_Zaraki",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Банкай перегружает его собственное тело; привычка сдерживаться может стоить преимущества."
+    },
+    {
+      "id": "rukia",
+      "name": "Рукия Кучики",
+      "universe": "bleach",
+      "form": "TYBW · Хакка но Тогамэ",
+      "summary": "Содэ но Сираюки снижает температуру, а Банкай распространяет экстремальное замораживание на область вокруг неё.",
+      "tags": [
+        "Лёд",
+        "Банкай",
+        "Кидо"
+      ],
+      "rating": 68,
+      "tier": 7,
+      "sources": [
+        {
+          "title": "Bleach Wiki · Рукия",
+          "url": "https://bleach.fandom.com/wiki/Rukia_Kuchiki",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Wikipedia · Рукия и её способности",
+          "url": "https://en.wikipedia.org/wiki/Rukia_Kuchiki",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Низкая температура опасна и для самой Рукии; выход из Банкая требует осторожности."
+    },
+    {
+      "id": "byakuya",
+      "name": "Бьякуя Кучики",
+      "universe": "bleach",
+      "form": "TYBW · после Королевского дворца",
+      "summary": "Сэмбонзакура превращается в множество управляемых лезвий. Сочетает дальнюю атаку и защиту с сюнпо и кидо.",
+      "tags": [
+        "Сэмбонзакура",
+        "Сюнпо",
+        "Кидо"
+      ],
+      "rating": 77,
+      "tier": 8,
+      "sources": [
+        {
+          "title": "Bleach Wiki · Бьякуя",
+          "url": "https://bleach.fandom.com/wiki/Byakuya_Kuchiki",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Wikipedia · Бьякуя и Сэмбонзакура",
+          "url": "https://en.wikipedia.org/wiki/Byakuya_Kuchiki",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Количество лезвий не делает защиту абсолютной; важны дистанция и скорость противника."
+    },
+    {
+      "id": "yhwach",
+      "name": "Яхве",
+      "universe": "bleach",
+      "form": "TYBW · Король душ и The Almighty",
+      "summary": "The Almighty позволяет видеть и изменять варианты будущего. После поглощения Короля душ сочетает эту способность с огромной духовной силой.",
+      "tags": [
+        "The Almighty",
+        "Будущее",
+        "Король душ"
+      ],
+      "rating": 99,
+      "tier": 10,
+      "special": "future",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/6p87bq/",
+          "review": "page"
+        },
+        {
+          "title": "Bleach Wiki · The Almighty",
+          "url": "https://bleach.fandom.com/wiki/The_Almighty",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Не следует автоматически приписывать все Шрифты подчинённых. Взаимодействие изменения будущего с чужими вселенными спорно."
+    },
+    {
+      "id": "gojo",
+      "name": "Сатору Годжо",
+      "universe": "jjk",
+      "form": "Синдзюку · полная сила",
+      "summary": "Бесконечность останавливает обычное приближение. Синий, Красный и Фиолетовый дополняются территорией Необъятной пустоты и обратной техникой.",
+      "tags": [
+        "Бесконечность",
+        "Шесть глаз",
+        "Территория"
+      ],
+      "rating": 67,
+      "tier": 7,
+      "special": "infinity",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/16qr5qe/",
+          "review": "page"
+        },
+        {
+          "title": "Jujutsu Kaisen Wiki · Годжо",
+          "url": "https://jujutsu-kaisen.fandom.com/wiki/Satoru_Gojo",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Сырая сила не объясняет обход Бесконечности. Нужен отдельный аргумент о пространстве, нейтрализации техники или территории."
+    },
+    {
+      "id": "sukuna",
+      "name": "Рёмэн Сукуна",
+      "universe": "jjk",
+      "form": "Истинное тело · 20 пальцев, без Десяти теней",
+      "summary": "Разрезы Святилища, открытая территория и обратная техника. Четыре руки и две пасти помогают одновременно сражаться и усиливать техники.",
+      "tags": [
+        "Святилище",
+        "Территория",
+        "Разрезы"
+      ],
+      "rating": 68,
+      "tier": 7,
+      "special": "space",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/1awdpjn/",
+          "review": "page"
+        },
+        {
+          "title": "Jujutsu Kaisen Wiki · Святилище",
+          "url": "https://jujutsu-kaisen.fandom.com/wiki/Shrine",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Разрез мира требует знака, заклинания и указания направления. Без Махораги и внешней подготовки."
+    },
+    {
+      "id": "yuji",
+      "name": "Юдзи Итадори",
+      "universe": "jjk",
+      "form": "Финал основной манги · без Modulo",
+      "summary": "Сильный рукопашник с Чёрной молнией, обратной техникой, манипуляцией кровью и Святилищем. Может атаковать границу душ.",
+      "tags": [
+        "Чёрная молния",
+        "Святилище",
+        "Кровь"
+      ],
+      "rating": 50,
+      "tier": 5,
+      "special": "soul",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/1fs37f9/",
+          "review": "page"
+        },
+        {
+          "title": "Jujutsu Kaisen Wiki · Юдзи",
+          "url": "https://jujutsu-kaisen.fandom.com/wiki/Yuji_Itadori",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Сукуна не сражается вместо него. Чёрную молнию нельзя гарантированно включить по желанию; эффект на чужие души условен."
+    },
+    {
+      "id": "yuta",
+      "name": "Юта Оккоцу",
+      "universe": "jjk",
+      "form": "Синдзюку · собственное тело и Рика",
+      "summary": "Большой запас проклятой энергии, копирование техник, Рика и лечение. Территория даёт доступ к набору скопированных приёмов.",
+      "tags": [
+        "Копирование",
+        "Рика",
+        "Территория"
+      ],
+      "rating": 52,
+      "tier": 5,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/uddrdy/",
+          "review": "page"
+        },
+        {
+          "title": "Jujutsu Kaisen Wiki · Юта",
+          "url": "https://jujutsu-kaisen.fandom.com/wiki/Yuta_Okkotsu",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без тела Годжо. Полное проявление Рики ограничено пятью минутами; копирование имеет условия."
+    },
+    {
+      "id": "maki",
+      "name": "Маки Дзэнин",
+      "universe": "jjk",
+      "form": "После Сакурадзимы · катана души",
+      "summary": "Небесное ограничение даёт выдающиеся физические способности и чувства при отсутствии проклятой энергии. Катана атакует душу.",
+      "tags": [
+        "Небесное ограничение",
+        "Катана души",
+        "Восприятие"
+      ],
+      "rating": 47,
+      "tier": 5,
+      "special": "soul",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/1fxhiv2/",
+          "review": "page"
+        },
+        {
+          "title": "Jujutsu Kaisen Wiki · катана души",
+          "url": "https://jujutsu-kaisen.fandom.com/wiki/Split_Soul_Katana",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Взаимодействие катаны с душами другой вселенной требует допущения; не обладает универсальной неуязвимостью к территориям."
+    },
+    {
+      "id": "toji",
+      "name": "Тодзи Фусигуро",
+      "universe": "jjk",
+      "form": "Скрытый инвентарь · полный арсенал",
+      "summary": "Небесное ограничение, опыт убийцы и проклятые инструменты. Перевёрнутое копьё небес отключает проклятую технику при контакте.",
+      "tags": [
+        "Небесное ограничение",
+        "Копьё небес",
+        "Тактика"
+      ],
+      "rating": 47,
+      "tier": 5,
+      "special": "nullify",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/tkon10/",
+          "review": "page"
+        },
+        {
+          "title": "Jujutsu Kaisen Wiki · копьё небес",
+          "url": "https://jujutsu-kaisen.fandom.com/wiki/Inverted_Spear_of_Heaven",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без многодневной подготовки и изматывания врага. Нейтрализация проклятых техник не автоматически отменяет любые чужие силы."
+    },
+    {
+      "id": "goku",
+      "name": "Сон Гоку",
+      "universe": "dragonball",
+      "form": "DBZ · живой Супер Сайян 3",
+      "summary": "Мастер боевых искусств с ки, Камехамехой, полётом и мгновенным перемещением. Супер Сайян 3 резко повышает мощность.",
+      "tags": [
+        "Супер Сайян 3",
+        "Камехамеха",
+        "Телепортация"
+      ],
+      "rating": 96,
+      "tier": 10,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/b279wi/",
+          "review": "page"
+        },
+        {
+          "title": "Dragon Ball Official · история томов 29–42",
+          "url": "https://en.dragon-ball-official.com/news/01_3878.html",
+          "review": "page"
+        }
+      ],
+      "caveat": "Без форм из Super и помощи для Генки-Дамы. Супер Сайян 3 быстро расходует силы живого тела."
+    },
+    {
+      "id": "vegeta",
+      "name": "Вегета",
+      "universe": "dragonball",
+      "form": "DBZ · Супер Сайян 2, сага Буу",
+      "summary": "Мощные атаки ки, полёт и опыт дуэлей. Супер Сайян 2 усиливает скорость и удары; дальний бой — одна из сильных сторон.",
+      "tags": [
+        "Супер Сайян 2",
+        "Ки",
+        "Финальная вспышка"
+      ],
+      "rating": 92,
+      "tier": 9,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/aenqp1/",
+          "review": "page"
+        },
+        {
+          "title": "Dragon Ball Official · история томов 29–42",
+          "url": "https://en.dragon-ball-official.com/news/01_3878.html",
+          "review": "page"
+        }
+      ],
+      "caveat": "Без форм из Super и слияния с Гоку. Самоподрыв не считается гарантированной победой."
+    },
+    {
+      "id": "frieza",
+      "name": "Фриза",
+      "universe": "dragonball",
+      "form": "Намек · финальная форма, 100%",
+      "summary": "Разрушительные атаки ки, телекинез и исключительная живучесть. Может выживать в космосе и разрушать планеты.",
+      "tags": [
+        "Ки",
+        "Живучесть",
+        "Телекинез"
+      ],
+      "rating": 82,
+      "tier": 8,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/1tucole/",
+          "review": "page"
+        },
+        {
+          "title": "Dragon Ball Official · бой на Намеке",
+          "url": "https://en.dragon-ball-official.com/news/01_4593.html",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Это Фриза с Намека, без Golden и Black. Полная мощность быстро расходует выносливость."
+    },
+    {
+      "id": "cell",
+      "name": "Селл",
+      "universe": "dragonball",
+      "form": "DBZ · совершенная форма, до самоподрыва",
+      "summary": "Объединяет техники клеточных доноров, атаки ки и регенерацию. В совершенной форме превосходит бойцов ранней саги андроидов.",
+      "tags": [
+        "Регенерация",
+        "Камехамеха",
+        "Биоандроид"
+      ],
+      "rating": 90,
+      "tier": 9,
+      "sources": [
+        {
+          "title": "Comic Vine · разбор форм Селла",
+          "url": "https://comicvine.gamespot.com/capcom/4015-56629/forums/cell-respect-thread-1810135/",
+          "review": "page"
+        },
+        {
+          "title": "Dragon Ball Official · история томов 29–42",
+          "url": "https://en.dragon-ball-official.com/news/01_3878.html",
+          "review": "page"
+        }
+      ],
+      "caveat": "Без усиления после самоподрыва и без Cell Max. Регенерация не означает бессмертие."
+    },
+    {
+      "id": "buu",
+      "name": "Маджин Буу",
+      "universe": "dragonball",
+      "form": "DBZ · чистый Буу (Kid Buu)",
+      "summary": "Разрушительная сила, необычная пластичность и регенерация позволяют вести затяжной бой. Уничтожение Земли показывает масштаб угрозы.",
+      "tags": [
+        "Регенерация",
+        "Пластичность",
+        "Ки"
+      ],
+      "rating": 97,
+      "tier": 10,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/nffxzs/",
+          "review": "page"
+        },
+        {
+          "title": "Dragon Ball Official · история томов 29–42",
+          "url": "https://en.dragon-ball-official.com/news/01_3878.html",
+          "review": "page"
+        }
+      ],
+      "caveat": "Это чистый Буу, без поглощённых Гохана и Готенкса. Не следует автоматически считать его сильнейшей формой Буу."
+    },
+    {
+      "id": "piccolo",
+      "name": "Пикколо",
+      "universe": "dragonball",
+      "form": "DBZ · после слияния с Ками",
+      "summary": "Тактик с атаками ки, регенерацией конечностей и растяжением тела. После слияния с Ками способен сражаться с Андроидом 17.",
+      "tags": [
+        "Маканкосаппо",
+        "Регенерация",
+        "Тактика"
+      ],
+      "rating": 85,
+      "tier": 9,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/1dkpsye/",
+          "review": "page"
+        },
+        {
+          "title": "Dragon Ball Official · история томов 29–42",
+          "url": "https://en.dragon-ball-official.com/news/01_3878.html",
+          "review": "page"
+        }
+      ],
+      "caveat": "Без Orange Piccolo и усилений Super. Восстановление требует энергии."
+    },
+    {
+      "id": "gon",
+      "name": "Гон Фрикс",
+      "universe": "hxh",
+      "form": "Взрослая форма по клятве · Chimera Ant, аниме 2011",
+      "summary": "Клятва даёт взрывной рост ауры, силы и скорости. Джаджанкен и ближний бой позволяют быстро сокрушить Питу.",
+      "tags": [
+        "Нэн",
+        "Джаджанкен",
+        "Клятва"
+      ],
+      "rating": 60,
+      "tier": 6,
+      "special": "temporary",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/cyj8yz/respect_gon_freecss_hunter_x_hunter/",
+          "review": "page"
+        },
+        {
+          "title": "Hunterpedia · способности",
+          "url": "https://hunterxhunter.fandom.com/wiki/Gon_Freecss",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Это короткая жертвенная трансформация, а не постоянная сила. Её цена — почти гибель и утрата доступа к нэн; победа не гарантирована одним сравнением с Меруэмом."
+    },
+    {
+      "id": "killua",
+      "name": "Киллуа Золдик",
+      "universe": "hxh",
+      "form": "Godspeed · Chimera Ant, аниме 2011",
+      "summary": "Электрическая аура усиливает скорость. «Вихрь» автоматически реагирует на действия противника; убийственная техника помогает искать уязвимые точки.",
+      "tags": [
+        "Нэн",
+        "Электричество",
+        "Godspeed"
+      ],
+      "rating": 46,
+      "tier": 5,
+      "sources": [
+        {
+          "title": "Comic Vine · Киллуа",
+          "url": "https://comicvine.gamespot.com/killua-zoldick/4005-68164/",
+          "review": "page"
+        },
+        {
+          "title": "Hunterpedia · способности",
+          "url": "https://hunterxhunter.fandom.com/wiki/Killua_Zoldyck",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Godspeed ограничен запасом электричества. Превосходство в реакции не означает, что удары пробьют любую защиту."
+    },
+    {
+      "id": "kurapika",
+      "name": "Курапика",
+      "universe": "hxh",
+      "form": "Emperor Time · Йоркшин, аниме 2011",
+      "summary": "Алые глаза повышают эффективность нэн. Цепи связывают, защищают и лечат; Судящая цепь навязывает условия пойманной цели.",
+      "tags": [
+        "Нэн",
+        "Цепи",
+        "Алые глаза"
+      ],
+      "rating": 45,
+      "tier": 5,
+      "special": "troupe-only",
+      "sources": [
+        {
+          "title": "Comic Vine · Курапика",
+          "url": "https://comicvine.gamespot.com/kurapika/4005-68165/",
+          "review": "page"
+        },
+        {
+          "title": "Hunterpedia · способности",
+          "url": "https://hunterxhunter.fandom.com/wiki/Kurapika",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Chain Jail разрешена только против Призрачной труппы: против остальных её применение убьёт самого Курапику. Без манга-способностей Steal Chain и Stealth Dolphin."
+    },
+    {
+      "id": "hisoka",
+      "name": "Хисока Мороу",
+      "universe": "hxh",
+      "form": "Аниме 2011 · до финала арки Выборов",
+      "summary": "Bungee Gum связывает и стягивает цели упругой липкой аурой. Карты, ловушки и Texture Surprise поддерживают обман и ближний бой.",
+      "tags": [
+        "Bungee Gum",
+        "Ловушки",
+        "Нэн"
+      ],
+      "rating": 47,
+      "tier": 5,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/5lfa30/respect_hisoka_hunter_x_hunter/",
+          "review": "page"
+        },
+        {
+          "title": "Hunterpedia · способности",
+          "url": "https://hunterxhunter.fandom.com/wiki/Hisoka_Morow",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без посмертного нэн, воскрешения и протезов из поздней манги. Открытый источник включает эти более поздние подвиги; в карточке они исключены."
+    },
+    {
+      "id": "chrollo",
+      "name": "Куроро Люцифер",
+      "universe": "hxh",
+      "form": "Skill Hunter · Йоркшин, аниме 2011",
+      "summary": "Книга хранит украденные способности. Куроро сочетает тактический расчёт, нож и «Волшебную ткань», способную уменьшать захваченные предметы и людей.",
+      "tags": [
+        "Skill Hunter",
+        "Кража нэн",
+        "Тактика"
+      ],
+      "rating": 49,
+      "tier": 5,
+      "special": "conditional",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/1kvajlm/respect_chrollo_lucifer_boss_of_the_phantom/",
+          "review": "page"
+        },
+        {
+          "title": "Hunterpedia · способности",
+          "url": "https://hunterxhunter.fandom.com/wiki/Chrollo_Lucilfer",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Для способности нужна открытая книга в руке; кража требует условий. Без Double Face, Sun and Moon и подготовленного арсенала из манга-боя с Хисокой."
+    },
+    {
+      "id": "meruem",
+      "name": "Меруэм",
+      "universe": "hxh",
+      "form": "После Розы · Chimera Ant, аниме 2011",
+      "summary": "После поглощения силы стражей получает полёт, разрушительные выбросы ауры и расширенное восприятие. Анализирует привычки противника по ходу боя.",
+      "tags": [
+        "Король муравьёв",
+        "Аура",
+        "Полёт"
+      ],
+      "rating": 65,
+      "tier": 7,
+      "special": "poison",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/z03jt2/respect_meruem_king_of_the_ants_hunter_x_hunter/",
+          "review": "page"
+        },
+        {
+          "title": "Hunterpedia · способности",
+          "url": "https://hunterxhunter.fandom.com/wiki/Meruem",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Радиоактивный яд Розы остаётся частью этой версии: запас жизни ограничен. Смертельная аура не считается автоматической победой над любым героем другой вселенной."
+    },
+    {
+      "id": "saitama",
+      "name": "Сайтама",
+      "universe": "opm",
+      "form": "Аниме · сезоны 1–2",
+      "summary": "Физическая сила и стойкость позволили выдержать бой с Боросом, вернуться с Луны и остановить его финальную атаку Серьёзным ударом.",
+      "tags": [
+        "Серьёзный удар",
+        "Сила",
+        "Стойкость"
+      ],
+      "rating": 86,
+      "tier": 9,
+      "special": "uncapped",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/13gvk0i/respect_saitama_onepunch_man_manga/",
+          "review": "page"
+        },
+        {
+          "title": "One-Punch Man Wiki · способности",
+          "url": "https://onepunchman.fandom.com/wiki/Saitama_vs._Boros",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Верхний предел силы по этим сезонам не установлен. Без космических подвигов поздней манги; название One Punch Man не доказывает победу одним ударом над каждым."
+    },
+    {
+      "id": "genos",
+      "name": "Генос",
+      "universe": "opm",
+      "form": "Улучшение G4 · аниме, сезон 2",
+      "summary": "Реактивная мобильность, сенсоры и мощные тепловые пушки делают киборга опасным на дистанции. Серии механических ударов поддерживают ближний бой.",
+      "tags": [
+        "Киборг",
+        "Тепловые пушки",
+        "Скорость"
+      ],
+      "rating": 55,
+      "tier": 6,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/njcmne/respect_genos_the_demon_cyborg_onepunch_man/",
+          "review": "page"
+        },
+        {
+          "title": "One-Punch Man Wiki · способности",
+          "url": "https://onepunchman.fandom.com/wiki/Genos",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Именно G4-версия до поражения от Гокэцу. Без следующего корпуса после турнира, десятисекундного режима и улучшений поздней манги."
+    },
+    {
+      "id": "garou",
+      "name": "Гароу",
+      "universe": "opm",
+      "form": "Человек, охотник на героев · аниме, сезон 2",
+      "summary": "Изучает движения соперника и перенаправляет удары стилем Бэнга. Выносливость и адаптация помогают продолжать бой после тяжёлых ранений.",
+      "tags": [
+        "Боевые искусства",
+        "Адаптация",
+        "Контратаки"
+      ],
+      "rating": 54,
+      "tier": 5,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/xl2o70/respect_garou_the_hero_hunter_onepunch_man/",
+          "review": "page"
+        },
+        {
+          "title": "One-Punch Man Wiki · способности",
+          "url": "https://onepunchman.fandom.com/wiki/Water_Stream_Rock_Smashing_Fist",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Обычная человеческая версия из сезона 2. Без монстризации, Cosmic Fear Mode, копирования силы Сайтамы и поздних скоростных подвигов."
+    },
+    {
+      "id": "tatsumaki",
+      "name": "Татсумаки",
+      "universe": "opm",
+      "form": "Телекинез · аниме, сезоны 1–2",
+      "summary": "Летает, удерживает противников и управляет огромными массами на расстоянии. Остановила залп корабля Бороса и отправила снаряды обратно.",
+      "tags": [
+        "Телекинез",
+        "Полёт",
+        "Дальний бой"
+      ],
+      "rating": 72,
+      "tier": 7,
+      "special": "limited-feats",
+      "sources": [
+        {
+          "title": "Comic Vine · разбор Татсумаки",
+          "url": "https://comicvine.gamespot.com/forums/gen-discussion-1/tatsumaki-respect-thread-part-1-one-punch-man-2099581/",
+          "review": "page"
+        },
+        {
+          "title": "One-Punch Man Wiki · способности",
+          "url": "https://onepunchman.fandom.com/wiki/Tatsumaki",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без подвигов против Псайкос-Ороти и поздних барьеров манги. Аниме-метеор отличается от авторского замысла, поэтому не служит единственной основой сравнения."
+    },
+    {
+      "id": "boros",
+      "name": "Борос",
+      "universe": "opm",
+      "form": "Meteoric Burst · аниме, сезон 1",
+      "summary": "Регенерация, энергетические атаки и Meteoric Burst дают огромную скорость и ударную силу. Финальная пушка расходует оставшуюся энергию.",
+      "tags": [
+        "Meteoric Burst",
+        "Регенерация",
+        "Энергия"
+      ],
+      "rating": 80,
+      "tier": 8,
+      "special": "temporary",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/6q5r4c/respect_lord_boros_one_punch_man/",
+          "review": "page"
+        },
+        {
+          "title": "One-Punch Man Wiki · способности",
+          "url": "https://onepunchman.fandom.com/wiki/Boros",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Meteoric Burst быстро истощает тело. Формулировки о разрушении планеты или её поверхности различаются по версии и переводу; это не точное числовое измерение."
+    },
+    {
+      "id": "bang",
+      "name": "Бэнг",
+      "universe": "opm",
+      "form": "Серебряный Клык · аниме, сезон 2",
+      "summary": "Мастер «Кулака потока воды, дробящего камни» парирует и возвращает физические атаки. Опыт позволяет читать стойки и ошибки менее умелых бойцов.",
+      "tags": [
+        "Боевые искусства",
+        "Парирование",
+        "Опыт"
+      ],
+      "rating": 62,
+      "tier": 6,
+      "sources": [
+        {
+          "title": "Comic Vine · разбор Серебряного Клыка",
+          "url": "https://comicvine.gamespot.com/forums/gen-discussion-1/silver-fang-respect-thread-one-punch-man-2098648/",
+          "review": "page"
+        },
+        {
+          "title": "One-Punch Man Wiki · способности",
+          "url": "https://onepunchman.fandom.com/wiki/Bang",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без поздней манги. Совместная атака с Бомбом не доступна в дуэли один на один; парирование не даёт универсальной защиты от магии и больших атак по площади."
+    },
+    {
+      "id": "tanjiro",
+      "name": "Тандзиро Камадо",
+      "universe": "demonslayer",
+      "form": "Метка · финал Деревни кузнецов",
+      "summary": "Сочетает Дыхание воды и Хиноками Кагуру. Метка усиливает тело, а тонкое обоняние помогает искать уязвимости и отслеживать цель.",
+      "tags": [
+        "Хиноками Кагура",
+        "Метка",
+        "Обоняние"
+      ],
+      "rating": 34,
+      "tier": 3,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/gtqo1p/respect_kamado_tanjiro_demon_slayer_kimetsu_no/",
+          "review": "page"
+        },
+        {
+          "title": "Kimetsu no Yaiba Wiki · способности",
+          "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Tanjiro_Kamado",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без устойчивого Прозрачного мира, Бескорыстного состояния и тринадцатой формы из поздней манги. Красный клинок от крови Нэдзуко требует её помощи и не входит в сольный старт."
+    },
+    {
+      "id": "nezuko",
+      "name": "Нэдзуко Камадо",
+      "universe": "demonslayer",
+      "form": "Пробуждённая · финал Деревни кузнецов",
+      "summary": "Демоническое тело быстро восстанавливается. Взрывающаяся кровь особенно опасна для демонов; к концу арки появляется устойчивость к солнечному свету.",
+      "tags": [
+        "Регенерация",
+        "Кровавое пламя",
+        "Демон"
+      ],
+      "rating": 32,
+      "tier": 3,
+      "special": "demon-blood",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/lawzeg/respect_nezuko_kamado_demon_slayer_kimetsu_no/",
+          "review": "page"
+        },
+        {
+          "title": "Kimetsu no Yaiba Wiki · способности",
+          "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Nezuko_Kamado",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Пламя показано прежде всего как оружие против демонов и их яда; его действие на героев других вселенных нельзя автоматически считать тем же. Расход крови утомляет."
+    },
+    {
+      "id": "zenitsu",
+      "name": "Дзэницу Агацума",
+      "universe": "demonslayer",
+      "form": "Божественная скорость · Квартал красных фонарей",
+      "summary": "Во сне проводит молниеносные рывки с ударом меча. Усиленный вариант первой формы и острый слух помогают захватить инициативу.",
+      "tags": [
+        "Дыхание грома",
+        "Скорость",
+        "Слух"
+      ],
+      "rating": 30,
+      "tier": 3,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/lax6xc/respect_zenitsu_agatsuma_demon_slayer_kimetsu_no/",
+          "review": "page"
+        },
+        {
+          "title": "Kimetsu no Yaiba Wiki · способности",
+          "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Zenitsu_Agatsuma",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Считается готовым сражаться в состоянии сна. Божественная скорость сильно нагружает ноги; без седьмой формы из Бесконечной крепости."
+    },
+    {
+      "id": "inosuke",
+      "name": "Иноскэ Хасибира",
+      "universe": "demonslayer",
+      "form": "Дыхание зверя · Квартал красных фонарей",
+      "summary": "Два зазубренных клинка, гибкость и необычные углы атак делают движения трудночитаемыми. Осязание позволяет чувствовать угрозы вокруг.",
+      "tags": [
+        "Два клинка",
+        "Гибкость",
+        "Чувства"
+      ],
+      "rating": 29,
+      "tier": 3,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/lbubxl/respect_inosuke_hashibira_demon_slayer_kimetsu_no/",
+          "review": "page"
+        },
+        {
+          "title": "Kimetsu no Yaiba Wiki · способности",
+          "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Beast_Breathing",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без подвигов против Домы и Мудзана из финальных арок. Способность смещать органы не равна бессмертию или полной устойчивости к ядам."
+    },
+    {
+      "id": "giyu",
+      "name": "Гию Томиока",
+      "universe": "demonslayer",
+      "form": "Без метки · до финала Тренировки столпов",
+      "summary": "Столп воды с высокой скоростью и мастерством клинка. Собственная одиннадцатая форма «Штиль» гасит серии атак в зоне защиты.",
+      "tags": [
+        "Столп воды",
+        "Штиль",
+        "Мастер меча"
+      ],
+      "rating": 37,
+      "tier": 4,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/lj7tw9/respect_giyu_tomioka_demon_slayer_kimetsu_no_yaiba/",
+          "review": "page"
+        },
+        {
+          "title": "Kimetsu no Yaiba Wiki · способности",
+          "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Water_Breathing",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без метки, красного клинка и опыта битв Бесконечной крепости. «Штиль» не означает автоматическую отмену любого вида силы."
+    },
+    {
+      "id": "muzan",
+      "name": "Мудзан Кибуцудзи",
+      "universe": "demonslayer",
+      "form": "Здоровый · до взрыва поместья, Тренировка столпов",
+      "summary": "Прародитель демонов меняет тело, передаёт демоническую кровь и очень быстро восстанавливается. Скоростью и силой подавляет низших демонов.",
+      "tags": [
+        "Регенерация",
+        "Изменение тела",
+        "Кровь"
+      ],
+      "rating": 44,
+      "tier": 4,
+      "special": "limited-feats,demon-blood",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/h9py21/respect_muzan_kibutsuji_demon_slayer_kimetsu_no/",
+          "review": "page"
+        },
+        {
+          "title": "Kimetsu no Yaiba Wiki · способности",
+          "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Muzan_Kibutsuji",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Для этой ТВ-версии показано мало полноценного боя: выводы ограничены. Без финальных манга-подвигов; солнечный свет остаётся слабостью, а заражение чужих видов не гарантировано."
+    },
+    {
+      "id": "deku",
+      "name": "Изуку Мидория",
+      "universe": "mha",
+      "form": "Финальная война · One For All до передачи",
+      "summary": "Сверхсила One For All сочетается с Чёрным хлыстом, парением и чувством опасности. Фа Цзин и Gearshift дают короткие взрывные ускорения.",
+      "tags": [
+        "One For All",
+        "Чёрный хлыст",
+        "Gearshift"
+      ],
+      "rating": 65,
+      "tier": 6,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/btn90w/respect_izuku_deku_midoriya_my_hero_academia/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://myheroacademia.fandom.com/wiki/Izuku_Midoriya?page=2",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "До потери унаследованных причуд. Gearshift ограничен по времени и вызывает тяжёлую отдачу."
+    },
+    {
+      "id": "bakugo",
+      "name": "Кацуки Бакуго",
+      "universe": "mha",
+      "form": "Финальная война · пробуждённый Cluster",
+      "summary": "Управляемые взрывы дают манёвренность, ослепление и мощные атаки по площади. Cluster усиливает скорость и позволяет атаковать сериями.",
+      "tags": [
+        "Взрывы",
+        "Cluster",
+        "Манёвренность"
+      ],
+      "rating": 59,
+      "tier": 6,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/btb3fb/respect_katsuki_bakugou_my_hero_academia/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://myheroacademia.fandom.com/wiki/Katsuki_Bakugo",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без временного One For All из фильма. Мощные взрывы и пробуждение нагружают тело."
+    },
+    {
+      "id": "todoroki",
+      "name": "Сёто Тодороки",
+      "universe": "mha",
+      "form": "Финальная война · Phosphor",
+      "summary": "Создаёт массивные ледяные преграды и направляет огонь. Phosphor объединяет обе стороны силы и позволяет охлаждать крайне горячие цели.",
+      "tags": [
+        "Лёд",
+        "Пламя",
+        "Phosphor"
+      ],
+      "rating": 58,
+      "tier": 6,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/1xnrma0/respect_shoto_todoroki_my_hero_academia/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://myheroacademia.fandom.com/wiki/Shoto_Todoroki",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Нужно управлять температурой тела; масштабная атака не гарантирует попадание по быстрому противнику."
+    },
+    {
+      "id": "allmight",
+      "name": "Всемогущий",
+      "universe": "mha",
+      "form": "Арка USJ · после старой травмы",
+      "summary": "One For All даёт выдающуюся физическую силу и скорость. Удары создают воздушные волны; опыт помогает находить слабости противника.",
+      "tags": [
+        "One For All",
+        "Ударные волны",
+        "Опыт"
+      ],
+      "rating": 62,
+      "tier": 6,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/bpikmv/respect_all_might_my_hero_academia/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://myheroacademia.fandom.com/wiki/Toshinori_Yagi",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Это травмированный Всемогущий начала истории, а не его недоказанный абсолютный пик. Ограничение времени боевой формы сохраняется."
+    },
+    {
+      "id": "shigaraki",
+      "name": "Томура Сигараки",
+      "universe": "mha",
+      "form": "Финальная война · завершённое тело",
+      "summary": "Распад распространяется по связанным поверхностям. Усиленное тело, регенерация и запас украденных причуд делают затяжной ближний бой особенно опасным.",
+      "tags": [
+        "Распад",
+        "Регенерация",
+        "All For One"
+      ],
+      "rating": 66,
+      "tier": 6,
+      "special": "decay",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/1e7cilt/respect_tomura_shigaraki_the_symbol_of_fear_my/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://myheroacademia.fandom.com/wiki/Tomura_Shigaraki",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "До разрушения внутренних барьеров и передачи One For All. Полёт и разрыв контакта с поверхностью помогают против Распада."
+    },
+    {
+      "id": "allforone",
+      "name": "Все За Одного",
+      "universe": "mha",
+      "form": "Камино · повреждённое тело",
+      "summary": "Комбинирует украденные причуды: воздушные удары, усиление мышц, костяные атаки и отражение воздействия. Опасен разнообразием комбинаций.",
+      "tags": [
+        "Кража причуд",
+        "Воздушная пушка",
+        "Комбинации"
+      ],
+      "rating": 61,
+      "tier": 6,
+      "special": "nullify",
+      "sources": [
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://myheroacademia.fandom.com/wiki/All_For_One",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Профиль силы · VS Battles Wiki",
+          "url": "https://vsbattles.fandom.com/wiki/All_For_One",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без Rewind и позднего омоложения. Кража причуд не означает автоматическое присвоение чакры, ки или магии другой вселенной."
+    },
+    {
+      "id": "asta",
+      "name": "Аста",
+      "universe": "blackclover",
+      "form": "Бой с Данте · Black Asta и рука демона",
+      "summary": "Антимагические мечи режут или отражают заклинания. Ки помогает читать движения, а чёрная форма улучшает подвижность и преследование магических целей.",
+      "tags": [
+        "Антимагия",
+        "Мечи",
+        "Ки"
+      ],
+      "rating": 70,
+      "tier": 7,
+      "special": "nullify",
+      "sources": [
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://blackclover.fandom.com/wiki/Anti_Magic",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Разбор антимагии · Crunchyroll",
+          "url": "https://www.crunchyroll.com/news/features/2023/4/21/feature-astas-anti-magic-both-makes-and-breaks-the-world-of-black-clover",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без Devil Union и Zetten. Усиление руки ограничено 50 секундами; нейтрализация немагических энергий требует согласования."
+    },
+    {
+      "id": "yuno",
+      "name": "Юно",
+      "universe": "blackclover",
+      "form": "Spirit Dive · до поздних усилений Спейда",
+      "summary": "Магия ветра, Сильф и Spirit Dive дают полёт, скорость и точные дальние атаки. Mana Zone позволяет атаковать с разных направлений.",
+      "tags": [
+        "Ветер",
+        "Spirit Dive",
+        "Mana Zone"
+      ],
+      "rating": 68,
+      "tier": 7,
+      "sources": [
+        {
+          "title": "Юно · официальный сайт аниме",
+          "url": "https://www.bclover.jp/en/character/yuno.php",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://blackclover.fandom.com/wiki/Yuno_Grinberryall",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без звёздной магии, Neverland и позднего полного Spirit Dive. Используется версия первых 170 эпизодов."
+    },
+    {
+      "id": "yami",
+      "name": "Ями Сукэхиро",
+      "universe": "blackclover",
+      "form": "Бой с Данте · Death Thrust",
+      "summary": "Ки и Mana Zone помогают реагировать на атаки. Тёмная магия усиливает меч; пространственный разрез обходит обычную защиту, а Death Thrust концентрирует мощь.",
+      "tags": [
+        "Тёмная магия",
+        "Ки",
+        "Разрез пространства"
+      ],
+      "rating": 74,
+      "tier": 7,
+      "special": "space",
+      "sources": [
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://blackclover.fandom.com/wiki/Yami_Sukehiro",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Профиль силы · VS Battles Wiki",
+          "url": "https://vsbattles.fandom.com/wiki/Yami_Sukehiro",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "До изменений тела после ритуала Клипота. Для пространственного разреза всё равно нужно попасть."
+    },
+    {
+      "id": "noelle",
+      "name": "Ноэль Сильва",
+      "universe": "blackclover",
+      "form": "Valkyrie Dress · Королевство Сердца",
+      "summary": "Водяная броня защищает и ускоряет Ноэль. Копьё и Рёв морского дракона сочетают ближний бой с сильными направленными водяными атаками.",
+      "tags": [
+        "Вода",
+        "Valkyrie Dress",
+        "Копьё"
+      ],
+      "rating": 65,
+      "tier": 6,
+      "sources": [
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://blackclover.fandom.com/wiki/Noelle_Silva",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Профиль силы · VS Battles Wiki",
+          "url": "https://vsbattles.fandom.com/wiki/Noelle_Silva",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без Ундины, Saint Stage и Левиафана. Подводные усиления не предполагаются на нейтральной арене."
+    },
+    {
+      "id": "mereoleona",
+      "name": "Мереолеона Вермиллион",
+      "universe": "blackclover",
+      "form": "Реинкарнация эльфов · Mana Zone",
+      "summary": "Огненные удары идут с разных направлений благодаря Mana Zone. Отличается агрессивным ближним боем, восприятием маны и высокой выносливостью.",
+      "tags": [
+        "Пламя",
+        "Mana Zone",
+        "Рукопашный бой"
+      ],
+      "rating": 70,
+      "tier": 7,
+      "sources": [
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://blackclover.fandom.com/wiki/Mereoleona_Vermillion",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Разбор силы · Comic Vine",
+          "url": "https://comicvine.gamespot.com/profile/slash03/blog/mereoleona-vermillion-respect-thread/166374/",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без Hellfire Incarnate и поздних мановых форм. Продолжительная атака расходует силы."
+    },
+    {
+      "id": "julius",
+      "name": "Юлиус Новахроно",
+      "universe": "blackclover",
+      "form": "Взрослый Король магов · до омоложения",
+      "summary": "Магия времени позволяет задерживать цели, ускорять процессы и предугадывать движения. Накопленное время используется для восстановления и масштабных заклинаний.",
+      "tags": [
+        "Магия времени",
+        "Chrono Stasis",
+        "Предвидение"
+      ],
+      "rating": 77,
+      "tier": 7,
+      "special": "time",
+      "sources": [
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://blackclover.fandom.com/wiki/Julius_Novachrono?file=Julius_profile.png",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Разбор силы · Comic Vine",
+          "url": "https://comicvine.gamespot.com/forums/gen-discussion-1/julius-novachrono-respect-thread-2278572/",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Именно Юлиус, без сил Люциуса. Запас времени конечен; взаимодействие с чужой защитой обсуждается отдельно."
+    },
+    {
+      "id": "natsu",
+      "name": "Нацу Драгнил",
+      "universe": "fairytail",
+      "form": "Альварес · собственная магия",
+      "summary": "Истребитель огненных драконов поглощает внешний огонь и усиливает им атаки. Владеет режимами огненного короля и огненно-молниеносного дракона.",
+      "tags": [
+        "Пламя",
+        "Dragon Slayer",
+        "Огонь и молния"
+      ],
+      "rating": 74,
+      "tier": 7,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/bwr9qe/respect_natsu_dragneel_fairy_tail/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://fairytail.fandom.com/wiki/Natsu_Dragneel",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без одноразового запаса Игнила, энергии других убийц драконов и внешней подпитки. Не считать эмоциональные усиления бесконечными."
+    },
+    {
+      "id": "lucy",
+      "name": "Люси Хартфилия",
+      "universe": "fairytail",
+      "form": "Альварес · Star Dress",
+      "summary": "Призывает звёздных духов для атаки, защиты и контроля поля. Звёздные платья позволяют лично использовать часть способностей соответствующего духа.",
+      "tags": [
+        "Звёздные духи",
+        "Star Dress",
+        "Тактика"
+      ],
+      "rating": 59,
+      "tier": 6,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/bwr9ne/respect_lucy_heartfilia_fairy_tail/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://fairytail.fandom.com/wiki/Lucy_Heartfilia",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Штатные призывы разрешены. Без одноразового Короля звёздных духов и без Star Dress Mix из продолжения."
+    },
+    {
+      "id": "erza",
+      "name": "Эрза Скарлет",
+      "universe": "fairytail",
+      "form": "Альварес · стандартный арсенал",
+      "summary": "Мгновенно меняет доспехи и оружие, подстраивая защиту и стиль боя. Опытная мечница с сильными атаками и выдающейся стойкостью.",
+      "tags": [
+        "Перевооружение",
+        "Доспехи",
+        "Мечи"
+      ],
+      "rating": 73,
+      "tier": 7,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/bwbwdw/respect_erza_scarlet_fairy_tail/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://fairytail.fandom.com/wiki/Erza_Scarlet",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без зачарований и сторонних усилений 100 Years Quest. Сопротивление одного доспеха не равно иммунитету ко всем атакам."
+    },
+    {
+      "id": "gray",
+      "name": "Грей Фуллбастер",
+      "universe": "fairytail",
+      "form": "Альварес · Ice Devil Slayer",
+      "summary": "Создаёт ледяное оружие, ловушки и защитные конструкции. Лёд убийцы демонов дополняет обычное Ice-Make и позволяет противостоять демоническим силам.",
+      "tags": [
+        "Ice-Make",
+        "Лёд демонов",
+        "Контроль поля"
+      ],
+      "rating": 70,
+      "tier": 7,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/bvyatr/respect_gray_fullbuster_fairy_tail/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://fairytail.fandom.com/wiki/Gray_Fullbuster",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без совместных атак с союзниками. Особое преимущество против демонов не переносится автоматически на любую чужую расу."
+    },
+    {
+      "id": "gildarts",
+      "name": "Гилдартс Клайв",
+      "universe": "fairytail",
+      "form": "Альварес · Crush",
+      "summary": "Магия Crush разбивает объекты и заклинания на части. Огромный запас магии сочетается с тяжёлыми ударами, опытом и высокой устойчивостью.",
+      "tags": [
+        "Crush",
+        "Сверхсила",
+        "Магическая мощь"
+      ],
+      "rating": 77,
+      "tier": 7,
+      "special": "deconstruction",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/bv96iz/respect_gildarts_clive_fairy_tail/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://fairytail.fandom.com/wiki/Gildarts_Clive",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Дробление заклинаний не означает универсальное уничтожение любой чужой способности."
+    },
+    {
+      "id": "acnologia",
+      "name": "Акнология",
+      "universe": "fairytail",
+      "form": "Дракон · до поглощения временного разлома",
+      "summary": "Дракон-убийца сочетает огромную физическую мощь, полёт и разрушительное дыхание. Поглощает магическую энергию, резко осложняя магический бой против него.",
+      "tags": [
+        "Дракон",
+        "Поглощение магии",
+        "Разрушительное дыхание"
+      ],
+      "rating": 84,
+      "tier": 8,
+      "special": "nullify",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/bufn17/respect_acnologia_fairy_tail/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://fairytail.fandom.com/wiki/Acnologia",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без усиления пространственно-временным разломом. Поглощение ки, чакры и проклятой энергии не считается доказанным."
+    },
+    {
+      "id": "edward",
+      "name": "Эдвард Элрик",
+      "universe": "fma",
+      "form": "Brotherhood · до отказа от алхимии",
+      "summary": "Преобразует окружающие материалы без нарисованного круга: создаёт стены, оружие и ловушки. Автоброня и рукопашная подготовка дополняют изобретательную тактику.",
+      "tags": [
+        "Алхимия",
+        "Автоброня",
+        "Тактика"
+      ],
+      "rating": 26,
+      "tier": 3,
+      "sources": [
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://fma.fandom.com/wiki/Edward_Elric",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Персонажи · официальный сайт Brotherhood",
+          "url": "https://fullmetalalchemistusa.com/character/",
+          "review": "page"
+        }
+      ],
+      "caveat": "Без философского камня. Нужен подходящий материал; алхимия подчиняется закону равноценного обмена."
+    },
+    {
+      "id": "alphonse",
+      "name": "Альфонс Элрик",
+      "universe": "fma",
+      "form": "Brotherhood · доспех, без Камня",
+      "summary": "Душа в доспехах не испытывает обычной усталости и боли. Сочетает сильный рукопашный бой с алхимией стен, оружия и ограничивающих конструкций.",
+      "tags": [
+        "Алхимия",
+        "Доспех",
+        "Выносливость"
+      ],
+      "rating": 27,
+      "tier": 3,
+      "special": "soul",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/omxt2s/respect_alphonse_elric_fullmetal_alchemist/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://fma.fandom.com/wiki/Alphonse_Elric",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без философского камня. Кровавая печать, связывающая душу с доспехом, остаётся уязвимой."
+    },
+    {
+      "id": "mustang",
+      "name": "Рой Мустанг",
+      "universe": "fma",
+      "form": "Brotherhood · зрячий, стандартные перчатки",
+      "summary": "Регулирует кислород и поджигает цели искрой. Может поражать точечно или охватывать огнём большую область, удерживая противника на расстоянии.",
+      "tags": [
+        "Огненная алхимия",
+        "Точность",
+        "Дальний бой"
+      ],
+      "rating": 32,
+      "tier": 3,
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/hb0v59/respect_roy_mustang_fullmetal_alchemist_manga/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://fma.fandom.com/wiki/Roy_Mustang",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без философского камня. Влажные перчатки мешают создавать искру; ближняя дистанция против быстрых бойцов опасна."
+    },
+    {
+      "id": "scar",
+      "name": "Шрам",
+      "universe": "fma",
+      "form": "Обещанный день · обе татуированные руки",
+      "summary": "Правая рука разрушает материю при контакте, левая восстанавливает и формирует её. Боевые навыки и алхимические препятствия позволяют опасно сближаться.",
+      "tags": [
+        "Разрушение",
+        "Восстановление",
+        "Рукопашный бой"
+      ],
+      "rating": 31,
+      "tier": 3,
+      "special": "deconstruction",
+      "sources": [
+        {
+          "title": "Разбор способностей · Comic Vine",
+          "url": "https://comicvine.gamespot.com/forums/gen-discussion-1/respect-scar-the-warrior-monk-fullmetal-alchemist--2278462/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://fma.fandom.com/wiki/Scar",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Версия Brotherhood, не аниме 2003 года. Для деконструкции важны контакт и понимание состава цели."
+    },
+    {
+      "id": "kingbradley",
+      "name": "Кинг Брэдли",
+      "universe": "fma",
+      "form": "Brotherhood · здоровый, Абсолютный глаз",
+      "summary": "Мастер меча с чрезвычайно быстрыми реакциями. Абсолютный глаз помогает читать движения, находить уязвимости и точно выбирать момент атаки.",
+      "tags": [
+        "Абсолютный глаз",
+        "Мечи",
+        "Реакция"
+      ],
+      "rating": 35,
+      "tier": 3,
+      "sources": [
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://fma.fandom.com/wiki/King_Bradley",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Профиль силы · VS Battles Wiki",
+          "url": "https://vsbattles.fandom.com/wiki/King_Bradley",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без регенерации версии 2003 года. Глаз действует в пределах видимости; Брэдли начинает без финальных ранений."
+    },
+    {
+      "id": "father",
+      "name": "Отец",
+      "universe": "fma",
+      "form": "Brotherhood · до поглощения Бога",
+      "summary": "Философский камень обеспечивает регенерацию и мощные трансмутации без привычных жестов. Может создавать барьеры, менять ландшафт и атаковать на расстоянии.",
+      "tags": [
+        "Философский камень",
+        "Регенерация",
+        "Алхимия"
+      ],
+      "rating": 52,
+      "tier": 5,
+      "special": "nullify",
+      "sources": [
+        {
+          "title": "Разбор способностей · r/respectthreads",
+          "url": "https://www.reddit.com/r/respectthreads/comments/4kgwx9/respect_father_fullmetal_alchemist/",
+          "review": "page"
+        },
+        {
+          "title": "Профиль и способности · фанатская вики",
+          "url": "https://fma.fandom.com/wiki/Father",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "caveat": "Без поглощения Бога и заранее подготовленного общегосударственного круга. Отключение алхимии Аместриса не считается универсальным подавлением чужих сил."
+    }
+  ],
+  "matchups": [
+    {
+      "a": "gojo",
+      "b": "sukuna",
+      "winner": null,
+      "kind": "discussion",
+      "status": "Спорный бой",
+      "summary": "В выбранных ветках преимущество Сукуны связывают с открытой территорией и четырьмя руками. В пользу Годжо приводят Бесконечность, ближний бой и условия попадания Пустоты. Единого вывода нет. Ветки обсуждают разные исходные условия и наличие разреза мира; наш Сукуна — истинное тело без Десяти теней.",
+      "sources": [
+        {
+          "title": "Годжо против Хэйан-Сукуны: аргументы сторон",
+          "url": "https://www.reddit.com/r/JujutsuPowerScaling/comments/1xptjrf/heian_sukuna_real_body_vs_gojo_who_wins/",
+          "review": "page"
+        },
+        {
+          "title": "Вторая дискуссия о Годжо и Хэйан-Сукуне",
+          "url": "https://www.reddit.com/r/JujutsuPowerScaling/comments/1wk1w3e/what_is_your_opinion_on_gojo_vs_heian_era_sukuna/",
+          "review": "page"
+        }
+      ]
+    },
+    {
+      "a": "maki",
+      "b": "toji",
+      "winner": null,
+      "kind": "discussion",
+      "status": "Мнения разделились",
+      "summary": "За Маки — поздние боевые демонстрации и развитие восприятия. За Тодзи — больший выбор оружия и опыт. Сходное Небесное ограничение не снимает спора о результате. С равным оружием и с полным арсеналом Тодзи это разные сравнения. Наш Тодзи имеет свой арсенал, без подготовки.",
+      "sources": [
+        {
+          "title": "Маки против Тодзи · JujutsuPowerScaling",
+          "url": "https://www.reddit.com/r/JujutsuPowerScaling/comments/1vkbk0z/maki_vs_toji_who_wins/",
+          "review": "page"
+        },
+        {
+          "title": "Маки против Тодзи · Jujutsufolk",
+          "url": "https://www.reddit.com/r/Jujutsufolk/comments/1oesm1x/maki_vs_toji_who_wins/",
+          "review": "page"
+        }
+      ]
+    },
+    {
+      "a": "goku",
+      "b": "buu",
+      "winner": null,
+      "kind": "discussion",
+      "status": "Зависит от выносливости",
+      "summary": "Сторонники Буу указывают на регенерацию и расход сил живого Гоку в SSJ3. Сторонники Гоку ссылаются на возможность добить Буу одним полным выбросом энергии. Свежий Гоку остаётся предметом спора. Без Генки-Дамы с помощью жителей Земли. Вердикт о преимуществе Буу в затяжном бою — наш осторожный вывод из аргументов, а не итог опроса.",
+      "sources": [
+        {
+          "title": "Свежий живой SSJ3 Гоку против Kid Buu",
+          "url": "https://www.reddit.com/r/DragonBallZ/comments/1rxdtea/could_a_healthynot_dead_ssj3_goku_beat_kid_buu/",
+          "review": "page"
+        },
+        {
+          "title": "Подборка подвигов и обсуждение форм Буу",
+          "url": "https://www.reddit.com/r/respectthreads/comments/nffxzs/respect_majin_buu_dragon_ball_z_manga/",
+          "review": "page"
+        }
+      ]
+    },
+    {
+      "a": "luffy",
+      "b": "kaido",
+      "winner": null,
+      "kind": "discussion",
+      "status": "Реванш спорный",
+      "summary": "За Луффи — пробуждение и победа в конце Вано. За Кайдо — выносливость и нагрузка от предыдущих соперников. Победа в сюжетном бою не даёт единого ответа для свежего реванша. Оба начинают свежими; Луффи ограничен концом Вано. Проверены индексированные тексты веток, полная загрузка этих страниц недоступна.",
+      "sources": [
+        {
+          "title": "Кайдо против Луффи конца Вано",
+          "url": "https://www.reddit.com/r/OnePiece/comments/wqdmkz/1_v_1_deathbattle_kaidou_vs_end_of_wano_luffy/",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Свежие Луффи и Кайдо",
+          "url": "https://www.reddit.com/r/OnePiece/comments/tx64no/",
+          "review": "indexed-excerpt"
+        }
+      ]
+    },
+    {
+      "a": "naruto",
+      "b": "sasuke",
+      "winner": null,
+      "kind": "discussion",
+      "status": "Почти равный бой",
+      "summary": "Одни участники считают финальную схватку физической ничьей, другие — победой Наруто из-за признания Саске и различия намерений. Аргумент о запасе чакры чаще помогает Наруто, но строгого согласия нет. В нашей версии Саске не получает разовый запас чакры всех девяти биджу, поэтому сюжетный финал нельзя переносить буквально.",
+      "sources": [
+        {
+          "title": "Обсуждение исходов дуэлей Наруто и Саске",
+          "url": "https://www.reddit.com/r/Naruto/comments/112haqg/what_is_the_combatfight_score_between_naruto_and/",
+          "review": "page"
+        },
+        {
+          "title": "Разбор Риннэгана и финального усиления Саске",
+          "url": "https://www.reddit.com/r/respectthreads/comments/34h7a3/respect_sasuke_uchiha_naruto/",
+          "review": "page"
+        }
+      ]
+    },
+    {
+      "a": "naruto",
+      "b": "luffy",
+      "winner": null,
+      "kind": "related-discussion",
+      "status": "Аргументы чаще за Наруто в выбранной ветке",
+      "summary": "В прочитанной дискуссии в пользу Наруто приводят клонов, набор техник и возможность переждать Гир 5; в пользу Луффи — предвидение и особенности хаки. Обсуждение уравнивает физические характеристики и использует позднего Луффи. Это связанная дискуссия, не прямой вердикт о наших зафиксированных версиях.",
+      "sources": [
+        {
+          "title": "Наруто и Луффи при равных характеристиках",
+          "url": "https://www.reddit.com/r/deathbattle/comments/1xkaz0c/if_stats_were_equalized_would_who_you_believe/",
+          "review": "page"
+        },
+        {
+          "title": "Подборка способностей Наруто",
+          "url": "https://www.reddit.com/r/respectthreads/comments/3pxdii/respect_naruto_uzumaki_naruto/",
+          "review": "page"
+        }
+      ]
+    },
+    {
+      "a": "zoro",
+      "b": "sanji",
+      "winner": null,
+      "kind": "related-discussion",
+      "status": "Зависит от версии",
+      "summary": "В современных спорах Зоро защищают через мощность атак и хаки, Санджи — через скорость и прочность. Часть обсуждений использует усиления после Вано, которые не входят в эти карточки. Связанная дискуссия поздних версий. Для карточек конца Вано показывать редакционную оценку по профилям, без заявления об общем вердикте.",
+      "sources": [
+        {
+          "title": "Сравнение характеристик Зоро и Санджи",
+          "url": "https://www.reddit.com/r/OnePiecePowerScaling0/comments/1y2wgnw/zoro_vs_sanji_stat_comparison/",
+          "review": "page"
+        },
+        {
+          "title": "Дискуссия о выносливости и атаке",
+          "url": "https://www.reddit.com/r/OnePieceScaling/comments/1sxi6ld/as_a_zoro_fan_i_gotta_say_its_very_hard_for_me_to/",
+          "review": "indexed-excerpt"
+        }
+      ]
+    },
+    {
+      "a": "gon",
+      "b": "meruem",
+      "winner": null,
+      "kind": "discussion",
+      "status": "Ограниченная выборка",
+      "summary": "В найденном сравнении автор склоняется к Меруэму после Розы. За него приводят дополнительные способности и общий запас силы; обсуждение Гона против Меруэма до Розы заметно менее определённое. Это позиция участников небольшой ветки, а не опрос всего сообщества. Второй источник обсуждает более слабую, дорозовую версию Меруэма и дан только как контекст.",
+      "sources": [
+        {
+          "title": "Гон и обе версии Меруэма",
+          "url": "https://www.reddit.com/r/HxHPowerScaling/comments/1y42pl0/adult_gon_post_rose_meruem_pre_rose_meruem_prime/",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Почему версия Меруэма важна",
+          "url": "https://www.reddit.com/r/HxHPowerScaling/comments/1wy732e/adult_gon_vs_pre_rose_meruem/",
+          "review": "page"
+        }
+      ]
+    },
+    {
+      "a": "bang",
+      "b": "garou",
+      "winner": null,
+      "kind": "discussion",
+      "status": "Аргументы за Бэнга",
+      "summary": "В обсуждении человеческого Гароу участники выделяют превосходство Бэнга. Разбор боевых сцен также отмечает более высокий уровень мастера в их столкновении второго сезона. Гароу в сцене ранен, а позже в бой вмешивается Бомб. Для свежей сольной дуэли это аргумент, не строгое доказательство; поздняя монстризация не учитывается.",
+      "sources": [
+        {
+          "title": "Сетка боёв человеческого Гароу",
+          "url": "https://www.reddit.com/r/OPMPowerScaling/comments/1xu4u0o/in_inverse_human_garou_matchup_grid/",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Подвиги Бэнга и бой с Гароу",
+          "url": "https://comicvine.gamespot.com/forums/gen-discussion-1/silver-fang-respect-thread-one-punch-man-2098648/",
+          "review": "page"
+        }
+      ]
+    },
+    {
+      "a": "zenitsu",
+      "b": "inosuke",
+      "winner": null,
+      "kind": "discussion",
+      "status": "Спорный бой",
+      "summary": "Одни участники ставят Дзэницу выше за рывок, другие считают пару близкой. Отдельно спорят, доказывает ли совместная атака на Даки равную скорость: постановка сцены в аниме отличается от манги. Первая ветка сравнивает несколько арок, включая поздние. Для карточек используется только часть аргументов о Квартале красных фонарей; ясного консенсуса нет.",
+      "sources": [
+        {
+          "title": "Сравнение Дзэницу и Иноскэ по аркам",
+          "url": "https://www.reddit.com/r/DemonSlayerScales/comments/1rck090/serious_question_at_all_points_of_the_series_when/",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Разбор различий аниме и манги",
+          "url": "https://www.reddit.com/r/DemonSlayerScales/comments/1wlo3aj/which_arc_did_the_anime_version_sacrifice_logic/",
+          "review": "page"
+        }
+      ]
+    },
+    {
+      "a": "saitama",
+      "b": "boros",
+      "winner": "saitama",
+      "kind": "discussion",
+      "status": "Канонический результат",
+      "summary": "Победу Сайтамы подтверждает сам показанный бой. В выбранной дискуссии обсуждают главным образом, насколько сильно он сдерживался; точный разрыв в силе из этого установить нельзя. Это исход канонической встречи, а не процент побед из опроса. Преимущество над Боросом не даёт автоматического вывода обо всех других персонажах.",
+      "sources": [
+        {
+          "title": "Насколько Сайтама сдерживался против Бороса",
+          "url": "https://www.reddit.com/r/OnePunchMan/comments/qfxinf/",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "One-Punch Man Wiki · способности",
+          "url": "https://onepunchman.fandom.com/wiki/Saitama_vs._Boros",
+          "review": "indexed-excerpt"
+        }
+      ]
+    },
+    {
+      "a": "boros",
+      "b": "tatsumaki",
+      "winner": null,
+      "kind": "related-discussion",
+      "status": "Разные версии в споре",
+      "summary": "Участники спорят о том, пробьёт ли финальная атака Бороса психическую защиту Татсумаки. В аргументах смешиваются аниме, манга и веб-комикс, поэтому уверенный вывод для сезонов 1–2 не переносится. Это смежная дискуссия, а не проверенный вердикт для выбранных аниме-версий. Поздние барьеры Татсумаки и космические сопоставления исключены.",
+      "sources": [
+        {
+          "title": "Татсумаки против Бороса: аргументы",
+          "url": "https://www.reddit.com/r/Anime_Battleground_/comments/1s4o7s5/tatsumaki_vs_boros_who_would_win/",
+          "review": "indexed-excerpt"
+        },
+        {
+          "title": "Обсуждение защиты и финальной атаки",
+          "url": "https://www.reddit.com/r/OPMPowerScaling/comments/1r7gpe6/tatsumaki_vs_boros/",
+          "review": "indexed-excerpt"
+        }
+      ]
+    },
+    {
+      "a": "asta",
+      "b": "yami",
+      "winner": "yami",
+      "kind": "discussion",
+      "status": "Спорная пара",
+      "summary": "В прочитанной ветке об аниме-формах чаще поддерживают Ями: опыт, чтение ки, Mana Zone и дальность Death Thrust. За Асту приводят антимагию и усиленную руку, но подчёркивают, что в бою с Данте ему требовалась помощь капитана.",
+      "sources": [
+        {
+          "title": "Аста против Ями · аниме-формы",
+          "url": "https://www.reddit.com/r/BlackClover/comments/111eg56/who_wins_1v1_anime_forms_only/",
+          "review": "page"
+        }
+      ],
+      "forms": "Аниме до Devil Union; бой с Данте"
+    },
+    {
+      "a": "allmight",
+      "b": "allforone",
+      "winner": "allmight",
+      "kind": "discussion",
+      "status": "Спорная пара",
+      "summary": "В доступных комментариях этой пары чаще выбирают Всемогущего, ссылаясь на его победу в Камино даже при меньшем запасе сил. Возражения касаются временного лимита, затягивания боя и различий между версиями; это мнение выбранной ветки, а не универсальный опрос.",
+      "sources": [
+        {
+          "title": "USJ All Might против Kamino All For One",
+          "url": "https://www.reddit.com/r/MyHeroPowerscaling/comments/1vg9r7d/who_wins_usj_all_might_or_kamino_all_for_one/",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "forms": "Всемогущий USJ против Все За Одного Камино"
+    },
+    {
+      "a": "scar",
+      "b": "kingbradley",
+      "winner": "kingbradley",
+      "kind": "discussion",
+      "status": "Спорная пара",
+      "summary": "В обсуждении силы Шрама чаще считают здорового Брэдли фаворитом: в финале он был ранен, потерял глаз и получил дополнительную помеху от солнца. Победа Шрама в сюжете поэтому не воспринимается как доказательство его превосходства в равных условиях.",
+      "sources": [
+        {
+          "title": "Сила Шрама и бой с Брэдли",
+          "url": "https://www.reddit.com/r/FullmetalAlchemist/comments/ypt28y",
+          "review": "indexed-excerpt"
+        }
+      ],
+      "forms": "Brotherhood; оба без ранений, Шрам с двумя руками"
+    }
+  ]
+}
