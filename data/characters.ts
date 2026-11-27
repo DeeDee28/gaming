@@ -1,5 +1,6 @@
 import research from './research.json';
 import { prime } from './prime';
+import { rankFor } from './power-levels';
 import type { Character, Matchup, Source } from './types';
 const powerWiki:Record<string,string>={naruto:'Узумаки_Наруто',sasuke:'Учиха_Саске',kakashi:'Хатаке_Какаши'};
 const peakRatings: Record<string,number> = {
@@ -10,6 +11,8 @@ const peakRatings: Record<string,number> = {
 };
 const laterSources: Record<string,[string,string]> = {
   yuji:['VIZ · Jujutsu Kaisen Modulo','https://www.viz.com/shonenjump/chapters/jujutsu-kaisen-modulo'],
+  saitama:['VIZ · бой на Ио, глава 168','https://www.viz.com/shonenjump/one-punch-man-chapter-168/chapter/25406'],
+  deku:['VIZ · Gearshift и Fa Jin, глава 369','https://www.viz.com/shonenjump/my-hero-academia-chapter-369/chapter/25634'],
   garou:['One-Punch Man Wiki · космическая форма и бой на Ио','https://onepunchman.fandom.com/wiki/Garou'],
   inosuke:['Kimetsu no Yaiba Wiki · Иноскэ','https://kimetsu-no-yaiba.fandom.com/wiki/Inosuke_Hashibira'],
 };
@@ -23,7 +26,8 @@ export const characters:Character[] = research.characters.map(c=>{
     sources.push({title,url});
   }
   if (powerWiki[c.id]) sources.push({title:'Characters Power · профиль нескольких форм',url:'https://characters-power.fandom.com/ru/wiki/'+encodeURIComponent(powerWiki[c.id])});
-  return {...c,form,intro,summary:intro,feats:[first,second],caveat,rating:peakRatings[c.id]??c.rating,sources};
+  const rating = peakRatings[c.id]??c.rating;
+  return {...c,form,intro,summary:intro,feats:[first,second],caveat,rating,powerRank:rankFor(rating),sources};
 });
 export const matchups:Matchup[] = research.matchups;
 export const byId = new Map(characters.map(c=>[c.id,c]));
