@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 const origin=process.argv[2]||'http://127.0.0.1:5173';
 async function request(path,body,token){const response=await fetch(origin+path,{method:body?'POST':'GET',headers:{...(body?{'Content-Type':'application/json',Origin:origin}:{}),...(token?{Authorization:`Bearer ${token}`}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(10000)});return {status:response.status,data:await response.json()};}
-for(const mode of ['chaos','universe']){
+for(const mode of ['chaos','universe','openings']){
   const host=await request('/api/rooms',{name:'QA Хост',mode});assert.equal(host.status,201);const code=host.data.code;const path='/api/rooms/'+code;
   const join=await request(path,{type:'join',name:'QA Гость'});assert.equal(join.status,200);
   const tokens=[host.data.token,join.data.token];assert.equal((await request(path)).status,401);assert.equal((await request(path,undefined,'wrong')).status,403);
@@ -13,9 +13,24 @@ for(const mode of ['chaos','universe']){
   for(let round=1;round<=5;round++){
     const first=(round-1)%2;await act(1-first,{type:'draw'},400);await act(first,{type:'draw'});await act(1-first,{type:'draw'});assert.equal(state.verdict,null);
     assert.equal((await request(path+'/analysis',{round},tokens[0])).status,409);
-    if(round===1){await act(0,{type:'discard'});await act(0,{type:'discard'},400);await act(1,{type:'discard'});}
+    if(round===1){
+      if(mode==='openings'){
+        const [left,right]=state.game.cards;
+        await act(0,{type:'listen',card:'arbitrary-video',command:'play'},400);
+        await act(0,{type:'listen',card:left,command:'play'});
+        assert.equal(state.game.playback.card,left);
+        assert.ok(state.game.playback.startsAt>=state.serverNow);
+        assert.deepEqual((await request(path,undefined,tokens[1])).data.game.playback,state.game.playback);
+        await act(1,{type:'listen',card:left,command:'pause'});
+        assert.equal(state.game.playback.startsAt,null);
+        await act(1,{type:'listen',card:right,command:'play'});
+        assert.equal(state.game.playback.card,right);
+      }
+      await act(0,{type:'discard'});await act(0,{type:'discard'},400);await act(1,{type:'discard'});
+      if(mode==='openings')assert.equal(state.game.playback,null);
+    }
     const agreed=round%2;await act(0,{type:'vote',winner:agreed});assert.equal(state.game.phase,'debate');assert.equal(state.verdict,null);
-    await act(1,{type:'vote',winner:agreed});assert.equal(state.game.phase,'reveal');assert.ok(state.verdict.title);assert.equal(state.game.scores.reduce((a,b)=>a+b),round);
+    await act(1,{type:'vote',winner:agreed});assert.equal(state.game.phase,'reveal');if(mode==='openings')assert.equal(state.verdict,null);else assert.ok(state.verdict.title);assert.equal(state.game.scores.reduce((a,b)=>a+b),round);
     if(!state.analysisEnabled){
       const analysis=await request(path+'/analysis',{round},tokens[1]);
       assert.equal(analysis.status,200);
@@ -28,7 +43,7 @@ for(const mode of ['chaos','universe']){
     assert.equal(simultaneous.filter(r=>r.status===200).length,1);assert.equal(simultaneous.filter(r=>r.status===409).length,1);
     state=simultaneous.find(r=>r.status===200).data;const retry=simultaneous.findIndex(r=>r.status===409);await act(retry,{type:'ready'});
   }
-  assert.equal(state.game.phase,'finished');assert.equal(state.game.history.length,5);assert.equal(state.historyVerdicts.length,5);assert.deepEqual(state.game.scores,[2,3]);
+  assert.equal(state.game.phase,'finished');assert.equal(state.game.history.length,5);assert.equal(state.historyVerdicts.length,mode==='openings'?0:5);assert.deepEqual(state.game.scores,[2,3]);
   await act(0,{type:'rematch'});await act(1,{type:'rematch'});assert.deepEqual(state.game.scores,[0,0]);assert.equal(state.game.history.length,0);
   console.log(`PASS ${mode}: authenticated seats, complete match, discard limits, parallel readiness, persistence, verdict secrecy, rematch`);
 }

@@ -1,0 +1,53 @@
+.mode-options.has-openings { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.opening-mode-choice .mode-icon { color: #f7b669; }
+.opening-mode-choice .mode-label { color: #ffd194; }
+.opening-stage .arena-heading h1 { text-transform: uppercase; }
+.opening-sync { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .45rem .7rem; padding: .7rem; color: #e0c0ad; font-size: .875rem; }
+.opening-sync svg,.opening-sync strong { color: #ffc47b; }
+.opening-lineup { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 0 auto; }
+.opening-card { min-width: 0; overflow: hidden; border: 1px solid #49364b; border-radius: .75rem; background: #1d1722; }
+.opening-card.listening { border-color: #bf895c; }
+.opening-card-seat { padding: .75rem 1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem .7rem; font-size: .875rem; }
+.opening-card-seat strong { overflow-wrap: anywhere; }
+.opening-card-seat > span { color: #c9b9c9; }
+.opening-thumbnail,.shared-video-frame { width: 100%; aspect-ratio: 16/9; min-height: 200px; position: relative; background: #120d18; }
+.opening-thumbnail { overflow: hidden; display: grid; place-items: center; }
+.opening-thumbnail > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.opening-thumbnail > svg { position: relative; color: #fff4ed; background: #17121bdb; width: 59px; height: 59px; padding: 14px; border-radius: 50%; }
+.shared-video-frame > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.shared-video-note { padding: .35rem .7rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem; color: #d7c4d8; font-size: .875rem; border-bottom: 1px solid #49364b; }
+.shared-video-note .text-button,.opening-controls .text-button { color: #f4c99d; text-decoration: none; }
+.opening-card-copy { padding: 1rem; }
+.opening-card-copy h2 { font: 600 clamp(1.35rem,3vw,2.15rem)/1.15 Oswald,sans-serif; margin: .25rem 0; overflow-wrap: anywhere; }
+.opening-anime,.opening-artist { color: #d6c5d6; font-size: .875rem; line-height: 1.55; }
+.opening-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .85rem 0 .3rem; }
+.opening-controls > button.button { min-width: 170px; }
+.opening-empty { min-height: 320px; display: grid; justify-items: center; align-content: center; gap: .8rem; text-align: center; padding: 1rem; color: #d4bed5; background: radial-gradient(ellipse at center,#392341 0,#1d1722 72%); }
+.opening-empty h2 { font: 600 1.35rem Oswald,sans-serif; }
+.opening-empty svg { color: #eeb987; }
+.opening-report>h2 { overflow-wrap: anywhere; }
+.opening-report .opening-anime { margin: .55rem 0 .85rem; }
+.opening-review-facts { display: grid; gap: .8rem; margin: .4rem 0 1rem; }
+.opening-review-facts dt { color: #f6d5c3; font-weight: 700; font-size: .875rem; }
+.opening-review-facts dd { margin: .22rem 0 0; line-height: 1.55; }
+.opening-view-count { display: block; font-weight: 650; color: #e9c6df; margin-bottom: .2rem; }
+.opening-budget { display: block; color: #d0bdd2; font-size: .875rem; margin-top: .2rem; }
+.opening-aura { padding: .9rem; border: 1px solid #78543b; border-radius: .5rem; background: #2f2130; }
+.opening-aura>div { display: flex; align-items: center; gap: .5rem; color: #ffd096; font-weight: 700; }
+.opening-aura b { margin-left: auto; }
+.opening-aura h4 { margin: .45rem 0 .3rem; }
+.opening-aura p { line-height: 1.55; }
+.opening-report .rank-d { --rank-tone: #e4b99d; }
+.opening-report .rank-f { --rank-tone: #e6a3a6; }
+.history-list .opening-history-thumb { width: 48px; height: 42px; object-fit: cover; }
+@media (max-width: 1050px) {
+  .mode-options.has-openings { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .opening-mode-choice { grid-column: 1/-1; min-height: auto; }
+}
+@media (max-width: 700px) {
+  .opening-lineup { grid-template-columns: 1fr; }
+  .opening-empty { min-height: 215px; }
+}
+@media (max-width: 520px) {
+  .mode-options.has-openings { grid-template-columns: 1fr; }
+}

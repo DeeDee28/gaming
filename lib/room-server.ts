@@ -25,8 +25,9 @@ function view(row:Row, actor:number) {
   const g=JSON.parse(row.state) as Game;
   const { used, ...visible }=g;
   const latest=g.history.at(-1);
-  return {code:row.code,version:row.version,actor,expiresAt:row.expires_at,game:visible,verdict: (g.phase==='reveal' && latest) ? communityVerdict(...latest.cards):null,
-    analysisEnabled: Boolean(analysisKey()),historyVerdicts: g.phase==='finished' ? g.history.map(r=>communityVerdict(...r.cards)):[]};
+  const fights=g.mode!=='openings';
+  return {code:row.code,version:row.version,actor,expiresAt:row.expires_at,serverNow:Date.now(),game:visible,verdict: (fights && g.phase==='reveal' && latest) ? communityVerdict(...latest.cards):null,
+    analysisEnabled: fights && Boolean(analysisKey()),historyVerdicts: fights && g.phase==='finished' ? g.history.map(r=>communityVerdict(...r.cards)):[]};
 }
 export async function newRoom(req:Request) {
   try {
@@ -75,6 +76,7 @@ export async function analysisRequest(req:Request,code:string) {
     const game = JSON.parse(room.state) as Game;
     const match = game.history[body.round-1];
     if (!match) return reply({error:'Сначала согласуйте победителя раунда.'},409);
+    if(game.mode==='openings') return reply({status:'disabled'});
     const limit = Number(env.ARENA_ANALYSIS_DAILY_LIMIT ?? '15');
     return reply(await roundAnalysis(database,match.cards,analysisKey(),limit));
   } catch {

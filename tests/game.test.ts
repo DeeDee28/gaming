@@ -7,10 +7,12 @@ import {communityVerdict} from '../lib/verdict';
 import {buildRequest,parseAnalysis,type ModelResponse} from '../lib/openai-analysis';
 import {techniques} from '../data/techniques';
 import {levelLabels,powerLevels} from '../data/power-levels';
-function readyGame(mode:'chaos'|'universe') {let g=createGame('Хост',mode);g=transition(g,1,{type:'join',name:'Гость'});g=transition(g,0,{type:'start'});if(mode==='universe'){g=transition(g,0,{type:'choose',universe:g.options[0][0]});g=transition(g,1,{type:'choose',universe:g.options[1][0]});}return g;}
+import {openings,openingIds} from '../data/openings';
+import {playbackPosition} from '../lib/opening-playback';
+function readyGame(mode:'chaos'|'universe'|'openings') {let g=createGame('Хост',mode);g=transition(g,1,{type:'join',name:'Гость'});g=transition(g,0,{type:'start'});if(mode==='universe'){g=transition(g,0,{type:'choose',universe:g.options[0][0]});g=transition(g,1,{type:'choose',universe:g.options[1][0]});}return g;}
 test('roster is complete and all universe decks support five rounds plus a replacement',()=>{assert.equal(universes.length,12);assert.equal(characters.length,72);assert.deepEqual([...allCards].sort(),characters.map(c=>c.id).sort());for(const u of universes)assert.equal(u.cards.length,6);for(const c of characters){assert.ok(c.sources.length>=2);assert.ok(c.form);assert.ok(c.summary);}});
 test('each participant receives five unique worlds from twelve',()=>{for(let n=0;n<20;n++){const g=createGame('A','universe');for(const options of g.options){assert.equal(options.length,5);assert.equal(new Set(options).size,5);assert.ok(options.every(u=>universes.some(w=>w.id===u)));}}});
-for(const mode of ['chaos','universe'] as const)test(`${mode}: complete five rounds, one discard per player, agreements, reveal and rematch`,()=>{
+for(const mode of ['chaos','universe','openings'] as const)test(`${mode}: complete five rounds, one discard per player, agreements, reveal and rematch`,()=>{
   let g=readyGame(mode);const seen:string[]=[];
   for(let round=1;round<=5;round++){
     const first=(round-1)%2;assert.equal(g.turn,first);assert.throws(()=>transition(g,1-first,{type:'draw'}));
@@ -24,9 +26,35 @@ for(const mode of ['chaos','universe'] as const)test(`${mode}: complete five rou
     g=transition(g,0,{type:'ready'});assert.equal(g.phase,'reveal');g=transition(g,1,{type:'ready'});
   }
   assert.equal(g.phase,'finished');assert.equal(g.round,5);assert.deepEqual(g.scores,[5,0]);
-  if(mode==='chaos')assert.equal(new Set(seen).size,12);
+  if(mode!=='universe')assert.equal(new Set(seen).size,12);
   else for(const used of g.used)assert.equal(new Set(used).size,6);
   g=transition(g,0,{type:'rematch'});assert.equal(g.phase,'finished');g=transition(g,1,{type:'rematch'});assert.equal(g.phase,mode==='universe'?'choose':'draw');assert.deepEqual(g.scores,[0,0]);assert.equal(g.players[0].discarded,false);
+});
+
+test('opening players share a timed start, pause, switch and replacement',()=>{
+  assert.ok(openings.length>=12);
+  assert.equal(openings.length,new Set(openingIds).size);
+  for(const clip of openings){
+    assert.match(clip.videoId,/^[\w-]{11}$/);
+    assert.ok(clip.aura.score>=0&&clip.aura.score<=10&&clip.sources.length>=2);
+  }
+  let game=readyGame('openings');
+  assert.throws(()=>transition(game,0,{type:'listen',card:openings[0].id,command:'play'}));
+  game=transition(game,0,{type:'draw'});
+  game=transition(game,1,{type:'draw'});
+  const [left,right]=game.cards as [string,string];
+  game=transition(game,0,{type:'listen',card:left,command:'play'},10000);
+  assert.deepEqual(game.playback,{card:left,position:0,startsAt:11200,by:0});
+  game=transition(game,1,{type:'listen',card:left,command:'pause'},14200);
+  assert.equal(playbackPosition(game.playback!,18000),3);
+  game=transition(game,1,{type:'listen',card:left,command:'play'},19000);
+  assert.equal(playbackPosition(game.playback!,21200),4);
+  game=transition(game,1,{type:'listen',card:right,command:'play'},22000);
+  assert.deepEqual(game.playback,{card:right,position:0,startsAt:23200,by:1});
+  assert.throws(()=>transition(game,0,{type:'listen',card:left,command:'pause'},22500));
+  game=transition(game,1,{type:'discard'});
+  assert.equal(game.playback,null);
+  assert.throws(()=>transition(game,0,{type:'listen',card:right,command:'play'}));
 });
 test('same universe is valid with independent full decks',()=>{let g=createGame('A','universe');g=transition(g,1,{type:'join',name:'B'});g.options=[['naruto'],['naruto']];g=transition(g,0,{type:'start'});g=transition(g,0,{type:'choose',universe:'naruto'});g=transition(g,1,{type:'choose',universe:'naruto'});assert.equal(g.phase,'draw');assert.deepEqual(g.used,[[],[]]);});
 test('actions are rejected before legal phase and room seats cannot be stolen',()=>{let g=createGame('A','chaos');assert.throws(()=>transition(g,0,{type:'start'}));assert.throws(()=>transition(g,0,{type:'draw'}));g=transition(g,1,{type:'join',name:'B'});assert.throws(()=>transition(g,1,{type:'join',name:'C'}));assert.throws(()=>transition(g,1,{type:'start'}));g=transition(g,0,{type:'start'});assert.throws(()=>transition(g,2,{type:'draw'}));assert.throws(()=>transition(g,0,{type:'choose',universe:'naruto'}));});
