@@ -44,15 +44,28 @@
 .report-reason { border-left: 2px solid #895169; padding: .4rem .85rem; margin: .85rem 0; }
 .report-reason h4 { margin: 0; }
 .report-reason p { margin: .35rem 0 .5rem; }
+.fight-example { margin-top: 1.35rem; padding: 1rem; border: 1px solid #594158; border-radius: .65rem; background: #1d1723; }
+.fight-example h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .8rem; font-size: 1.15rem; }
+.fight-example h3 svg { color: #f2a6ad; flex: 0 0 auto; }
+.fight-example ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.fight-example li { border-top: 2px solid #875469; padding-top: .6rem; min-width: 0; }
+.fight-example li > strong { color: #f5aeb9; font-size: .875rem; }
+.fight-example p,.report-techniques p { margin: .35rem 0 0; font-size: 1rem; line-height: 1.6; }
 .report-fighters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1.2rem 0; }
 .report-fighters article { min-width: 0; padding: 1rem; background: #18151f; border: 1px solid #48344d; border-radius: .65rem; }
 .report-fighters h3 { margin: 0; font-size: 1.15rem; }
+.report-techniques { display: grid; gap: .65rem; margin: .9rem 0 1.2rem; }
+.report-techniques > div { padding: .7rem .8rem; background: #25202c; border-radius: .4rem; }
+.report-techniques dt { display: flex; align-items: center; gap: .4rem; color: #f5aeb9; font-size: .875rem; margin-bottom: .3rem; }
+.report-techniques > div:nth-child(2) dt { color: #a9d9e6; }
+.report-techniques dd { margin: 0; }
+.report-techniques dd > strong { display: block; color: #f6f0f7; font-size: 1rem; }
 .report-community { border-top: 1px solid #48344d; margin: 1.2rem 0; }
 .report-community h3 { display: flex; align-items: center; gap: .5rem; }
 .report-community p,.report-reasons p { line-height: 1.65; }
 .history-report-button { color: #f5a2aa; padding: .35rem 0; font-size: .875rem; }
 .history-report-button:hover { text-decoration: underline; }
 @media (max-width: 650px) {
-  .report-fighters { grid-template-columns: 1fr; }
+  .report-fighters,.fight-example ol { grid-template-columns: 1fr; }
   .round-report .verdict-kicker b { white-space: normal; font-size: .75rem; }
 }

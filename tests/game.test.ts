@@ -5,6 +5,8 @@ import {universes,allCards} from '../data/universes';
 import {characters} from '../data/characters';
 import {communityVerdict} from '../lib/verdict';
 import {buildRequest,parseAnalysis,type ModelResponse} from '../lib/openai-analysis';
+import {fightExample} from '../lib/fight-example';
+import {techniques} from '../data/techniques';
 function readyGame(mode:'chaos'|'universe') {let g=createGame('Хост',mode);g=transition(g,1,{type:'join',name:'Гость'});g=transition(g,0,{type:'start'});if(mode==='universe'){g=transition(g,0,{type:'choose',universe:g.options[0][0]});g=transition(g,1,{type:'choose',universe:g.options[1][0]});}return g;}
 test('roster is complete and all universe decks support five rounds plus a replacement',()=>{assert.equal(universes.length,12);assert.equal(characters.length,72);assert.deepEqual([...allCards].sort(),characters.map(c=>c.id).sort());for(const u of universes)assert.equal(u.cards.length,6);for(const c of characters){assert.ok(c.sources.length>=2);assert.ok(c.form);assert.ok(c.summary);}});
 test('each participant receives five unique worlds from twelve',()=>{for(let n=0;n<20;n++){const g=createGame('A','universe');for(const options of g.options){assert.equal(options.length,5);assert.equal(new Set(options).size,5);assert.ok(options.every(u=>universes.some(w=>w.id===u)));}}});
@@ -30,6 +32,20 @@ test('same universe is valid with independent full decks',()=>{let g=createGame(
 test('actions are rejected before legal phase and room seats cannot be stolen',()=>{let g=createGame('A','chaos');assert.throws(()=>transition(g,0,{type:'start'}));assert.throws(()=>transition(g,0,{type:'draw'}));g=transition(g,1,{type:'join',name:'B'});assert.throws(()=>transition(g,1,{type:'join',name:'C'}));assert.throws(()=>transition(g,1,{type:'start'}));g=transition(g,0,{type:'start'});assert.throws(()=>transition(g,2,{type:'draw'}));assert.throws(()=>transition(g,0,{type:'choose',universe:'naruto'}));});
 test('discard locks after first vote; state is immutable',()=>{const g=readyGame('chaos');const original=JSON.stringify(g);let n=transition(g,0,{type:'draw'});assert.equal(JSON.stringify(g),original);n=transition(n,1,{type:'draw'});n=transition(n,0,{type:'vote',winner:0});assert.throws(()=>transition(n,1,{type:'discard'}));});
 test('every roster matchup has a symmetric, sourced, non-voting verdict',()=>{for(const a of characters)for(const b of characters){const v=communityVerdict(a.id,b.id);const reversed=communityVerdict(b.id,a.id);assert.equal(v.winner,reversed.winner);assert.ok(v.sources.length);assert.ok(v.title);assert.ok(!/\d+%/.test(v.summary));}});
+
+test('every fighter has a peak attack and defense, and every pairing has a complete example',()=>{
+  assert.deepEqual(Object.keys(techniques).sort(),characters.map(fighter=>fighter.id).sort());
+  for(const [index,first] of characters.entries()){
+    const {attack,defense}=techniques[first.id];
+    assert.ok(attack.name && attack.example && defense.name && defense.example);
+    for(const second of characters.slice(index)){
+      const {winner}=communityVerdict(first.id,second.id);
+      const example=fightExample([first,second],winner);
+      assert.ok(Object.values(example).every(stage=>stage.length>0&&!stage.includes('undefined')));
+      assert.deepEqual(fightExample([second,first],winner),example);
+    }
+  }
+});
 
 test('AI comparisons accept only the fighters and retrieved discussion sources',()=>{
   const ids:[string,string]=['kaido','luffy'];

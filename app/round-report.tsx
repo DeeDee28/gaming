@@ -1,16 +1,18 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ChevronDown, Link2, Sparkles, Users } from 'lucide-react';
+import { ChevronDown, Link2, Shield, Sparkles, Swords, Users } from 'lucide-react';
+import { techniques } from '../data/techniques';
 import type { Character, Source } from '../data/types';
 import type { AnalysisState } from '../lib/analysis-types';
+import { fightExample } from '../lib/fight-example';
 import type { Verdict } from '../lib/verdict';
 
 type Card = Omit<Character,'rating'>;
 const confidence = {high:'высокая',medium:'средняя',low:'низкая'};
 const statusText = {
   pending:'Ищем обсуждения пары и проверяем её техники…',
-  disabled:'Живой анализ пока не подключён. Ниже оценка по досье.',
+  disabled:'Живой анализ выключен. Разбор по досье.',
   unavailable:'Живой анализ сейчас недоступен. Ниже оценка по досье.',
   limit:'Дневной лимит новых разборов исчерпан. Ниже оценка по досье.',
 };
@@ -27,6 +29,14 @@ export function FighterProfile({card}:{card:Card}) {
     <ul>{card.feats.map(feat=><li key={feat}>{feat}</li>)}</ul>
     <p className="profile-mechanics"><strong>Как работает форма.</strong> {card.caveat}</p>
   </div>;
+}
+
+function FighterTechniques({id}:{id:string}) {
+  const {attack,defense}=techniques[id];
+  return <dl className="report-techniques">
+    <div><dt><Swords size={16}/> Пиковая атака</dt><dd><strong>{attack.name}</strong><p>{attack.example}</p></dd></div>
+    <div><dt><Shield size={16}/> Лучшая защита</dt><dd><strong>{defense.name}</strong><p>{defense.example}</p></dd></div>
+  </dl>;
 }
 
 export function RoundReport({code,token,round,cards,verdict,enabled}:{
@@ -63,8 +73,9 @@ export function RoundReport({code,token,round,cards,verdict,enabled}:{
   },[code,token,round,enabled,mirror,firstId,secondId]);
 
   const status = mirror ? 'mirror' : enabled ? state.status : 'disabled';
-  const result = state.status==='ready' ? state.analysis : null;
+  const result = enabled && state.status==='ready' ? state.analysis : null;
   const winner = result ? cards.find(card=>card.id===result.winner) : cards.find(card=>card.id===verdict.winner);
+  const example = result ? null : fightExample(cards,verdict.winner);
   const community = result?.community ?? verdict.community;
   const communityLabel = result?.community ? 'Найдено при разборе' : verdict.community ? 'Из проверенных веток' : null;
   return <div className="community-result round-report">
@@ -76,10 +87,17 @@ export function RoundReport({code,token,round,cards,verdict,enabled}:{
     {result&&<div className="report-reasons">
       <h3>Почему он выигрывает</h3>
       {result.reasons.map((reason,i)=><div className="report-reason" key={i}><h4>{reason.title}</h4><p>{reason.detail}</p><SourceLinks sources={reason.sources}/></div>)}
-      <h3>Как может пройти бой</h3><p>{result.scenario}</p>
       <h3>Шанс соперника</h3><p>{result.counter}</p>
     </div>}
-    <div className="report-fighters">{(mirror?[cards[0]]:cards).map(card=><article key={card.id}><h3>{card.name}</h3><FighterProfile card={card}/></article>)}</div>
+    <section className="fight-example">
+      <h3><Swords size={19}/> Как мог бы пройти бой</h3>
+      {example?<ol aria-label="Этапы возможного боя">
+        <li><strong>Начало</strong><p>{example.opening}</p></li>
+        <li><strong>Обмен приёмами</strong><p>{example.exchange}</p></li>
+        <li><strong>Развязка</strong><p>{example.ending}</p></li>
+      </ol>:<p>{result?.scenario}</p>}
+    </section>
+    <div className="report-fighters">{(mirror?[cards[0]]:cards).map(card=><article key={card.id}><h3>{card.name}</h3><FighterTechniques id={card.id}/><FighterProfile card={card}/></article>)}</div>
     {!mirror&&<div className="report-community">
       <h3><Users size={19}/> Что обсуждали фанаты</h3>
       {community?<><span className="report-confidence">{communityLabel}</span><p>{community.summary}</p><SourceLinks sources={community.sources}/></>:
