@@ -35,7 +35,7 @@ test('AI comparisons accept only the fighters and retrieved discussion sources',
   const ids:[string,string]=['kaido','luffy'];
   const request=buildRequest(ids);
   assert.ok(request.input.includes('Гир 5'));
-  assert.deepEqual(request.text.format.schema.properties.winner.enum,ids);
+  assert.deepEqual(request.text.format.schema.properties.winner,{type:'string',enum:ids});
   const forum='https://www.reddit.com/r/OnePiece/comments/example/duel';
   const fake='https://www.reddit.com/r/OnePiece/comments/unretrieved/duel';
   const evidence=characters.find(c=>c.id==='luffy')!.sources[0].url;

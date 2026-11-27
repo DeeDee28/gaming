@@ -4,6 +4,9 @@ import { communityVerdict } from './verdict';
 import { roundAnalysis } from './round-analysis';
 type Row = {code:string;state:string;host_token:string;guest_token:string|null;version:number;expires_at:number};
 function db() { if(!env.DB) throw new Error('Хранилище комнат пока недоступно.'); return env.DB; }
+function analysisKey() {
+  return env.ARENA_ANALYSIS_ENABLED === 'true' ? env.OPENAI_API_KEY : undefined;
+}
 export function reply(data: unknown, status=200) { return Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}}); }
 async function hash(value:string) { return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))].map(v=>v.toString(16).padStart(2,'0')).join(''); }
 async function seat(req:Request,row:Row) {
@@ -23,7 +26,7 @@ function view(row:Row, actor:number) {
   const { used, ...visible }=g;
   const latest=g.history.at(-1);
   return {code:row.code,version:row.version,actor,expiresAt:row.expires_at,game:visible,verdict: (g.phase==='reveal' && latest) ? communityVerdict(...latest.cards):null,
-    analysisEnabled: Boolean(env.OPENAI_API_KEY),historyVerdicts: g.phase==='finished' ? g.history.map(r=>communityVerdict(...r.cards)):[]};
+    analysisEnabled: Boolean(analysisKey()),historyVerdicts: g.phase==='finished' ? g.history.map(r=>communityVerdict(...r.cards)):[]};
 }
 export async function newRoom(req:Request) {
   try {
@@ -73,7 +76,7 @@ export async function analysisRequest(req:Request,code:string) {
     const match = game.history[body.round-1];
     if (!match) return reply({error:'Сначала согласуйте победителя раунда.'},409);
     const limit = Number(env.ARENA_ANALYSIS_DAILY_LIMIT ?? '15');
-    return reply(await roundAnalysis(database,match.cards,env.OPENAI_API_KEY,limit));
+    return reply(await roundAnalysis(database,match.cards,analysisKey(),limit));
   } catch {
     return reply({status:'unavailable'});
   }
