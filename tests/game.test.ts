@@ -36,6 +36,9 @@ test('opening players share a timed start, pause, switch and replacement',()=>{
   assert.equal(openings.length,new Set(openingIds).size);
   for(const clip of openings){
     assert.match(clip.videoId,/^[\w-]{11}$/);
+    assert.match(clip.musicRelease.videoId,/^[\w-]{11}$/);
+    assert.notEqual(clip.musicRelease.videoId,clip.videoId);
+    assert.ok(Number.isSafeInteger(clip.musicRelease.views)&&clip.musicRelease.views>0);
     assert.ok(clip.aura.score>=0&&clip.aura.score<=10&&clip.sources.length>=2);
   }
   let game=readyGame('openings');
@@ -98,6 +101,9 @@ test('both players can delegate a round to the same favorite shown in the review
   const music=delegate('openings',[left.id,right.id]);
   assert.deepEqual(music.scores,[0,1]);
   assert.equal(music.history[0].decision,'analysis');
+  const fullRelease=delegate('openings',['specialz','bbbb']);
+  assert.deepEqual(fullRelease.scores,[0,1]);
+  assert.match(fullRelease.history[0].decisionNote??'',/музыкального релиза/);
   const duel=delegate('chaos',['boros','saitama']);
   assert.deepEqual(duel.scores,[0,1]);
   assert.equal(duel.history[0].decision,'analysis');

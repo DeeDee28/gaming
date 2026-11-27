@@ -1,7 +1,7 @@
 [
   {
-    "id":"specialz","title":"SPECIALZ","artist":"King Gnu","anime":"Jujutsu Kaisen","season":"Сезон 2 · Инцидент в Сибуе","year":2023,"videoId":"5yb2N3pnztU","channel":"TOHO animation","durationSeconds":90,"views":171996974,"rank":"S",
-    "reach":"На официальном канале TOHO вышла отдельная заставка арки Сибуи. Её аудитория заметно больше, чем у многих клипов в этой подборке.",
+    "id":"specialz","title":"SPECIALZ","artist":"King Gnu","anime":"Jujutsu Kaisen","season":"Сезон 2 · Инцидент в Сибуе","year":2023,"videoId":"5yb2N3pnztU","channel":"TOHO animation","durationSeconds":90,"rank":"S",
+    "reach":"Полноформатный клип King Gnu собрал одну из самых больших аудиторий в подборке. Для игры используется отдельная заставка арки Сибуи.",
     "culture":"Клип строит ожидание общего столкновения, показывая героев и проклятия в одном визуальном ритме. Это редакционное прочтение монтажа.",
     "production":"Сигнальный красный свет, переходы через тёмные силуэты и нарочито тесные городские планы. Густой бас продолжает ощущение закрытого пространства.",
     "series":"Арка «Инцидент в Сибуе» второго сезона MAPPA. Открывает часть сериала, где события концентрируются в одном районе Токио.",
@@ -9,7 +9,7 @@
     "sources":[{"title":"TOHO animation · TV-опенинг","url":"https://www.youtube.com/watch?v=5yb2N3pnztU"},{"title":"Официальный сайт Jujutsu Kaisen","url":"https://jujutsukaisen.jp/"}]
   },
   {
-    "id":"battlecry","title":"Battlecry","artist":"Nujabes feat. Shing02","anime":"Samurai Champloo","season":"Опенинг 1","year":2004,"videoId":"Eq6EYcpWB_c","channel":"Crunchyroll","durationSeconds":89,"views":12928894,"rank":"S",
+    "id":"battlecry","title":"Battlecry","artist":"Nujabes feat. Shing02","anime":"Samurai Champloo","season":"Опенинг 1","year":2004,"videoId":"Eq6EYcpWB_c","channel":"Crunchyroll","durationSeconds":89,"rank":"S",
     "reach":"Саундтрек выпустили по всему миру на стриминговых сервисах к двадцатилетию сериала в 2024 году.",
     "culture":"К юбилею провели конкурс фанатских музыкальных видео. Это прямой пример того, как зрители переосмысляют монтаж и музыку сериала.",
     "production":"Спокойный хип-хоп бит объединён с гравюрной графикой, сменой ракурсов и силуэтами трёх героев.",
@@ -18,7 +18,7 @@
     "sources":[{"title":"Crunchyroll · TV-опенинг","url":"https://www.youtube.com/watch?v=Eq6EYcpWB_c"},{"title":"Юбилейный выпуск саундтрека","url":"https://www.crunchyroll.com/zh-tw/news/latest/2024/1/9/samurai-champloo-anime-soundtrack-now-available-on-music-subscription-services-worldwide"},{"title":"Итоги конкурса фанатских клипов","url":"https://www.crunchyroll.com/pl/news/latest/2024/11/27/samurai-champloo-music-video-contest-winners"}]
   },
   {
-    "id":"mob-99","title":"99","artist":"MOB CHOIR","anime":"Mob Psycho 100","season":"Сезон 1","year":2016,"videoId":"Bw-5Lka7gPE","channel":"Crunchyroll","durationSeconds":100,"views":30738398,"rank":"A",
+    "id":"mob-99","title":"99","artist":"MOB CHOIR","anime":"Mob Psycho 100","season":"Сезон 1","year":2016,"videoId":"Bw-5Lka7gPE","channel":"Crunchyroll","durationSeconds":100,"rank":"A",
     "reach":"Основная тема первого сезона. Crunchyroll держит её в каталоге опенингов вместе с 99.9, которое продолжило идею счётчика.",
     "culture":"Визуальный счётчик даёт аудитории простой способ опознать песню и обыгрывает приближение эмоционального взрыва Моба.",
     "production":"Психоделические переходы, масса мелких объектов и нарастающий счёт; пульсация музыки склеивает нарочито разные рисунки.",
@@ -27,7 +27,7 @@
     "sources":[{"title":"Crunchyroll · TV-опенинг","url":"https://www.youtube.com/watch?v=Bw-5Lka7gPE"},{"title":"Официальный сайт Mob Psycho 100","url":"https://mobpsycho100.com/"}]
   },
   {
-    "id":"mob-999","title":"99.9","artist":"MOB CHOIR feat. sajou no hana","anime":"Mob Psycho 100 II","season":"Сезон 2","year":2019,"videoId":"epZaT8B31-g","channel":"Crunchyroll","durationSeconds":100,"views":20286129,"rank":"S",
+    "id":"mob-999","title":"99.9","artist":"MOB CHOIR feat. sajou no hana","anime":"Mob Psycho 100 II","season":"Сезон 2","year":2019,"videoId":"epZaT8B31-g","channel":"Crunchyroll","durationSeconds":100,"rank":"S",
     "reach":"Победитель Anime Awards 2020 в категории лучшего опенинга. Во втором сезоне сериал также получил награду за анимацию.",
     "culture":"В обсуждении итогов на r/anime зрители отдельно радовались признанию заставки и анимации. Это реакция конкретного сообщества.",
     "production":"Взрывные смены техники рисунка, оптические иллюзии и ведение счёта встроены в музыкальную структуру.",
@@ -36,8 +36,8 @@
     "sources":[{"title":"Crunchyroll · TV-опенинг","url":"https://www.youtube.com/watch?v=epZaT8B31-g"},{"title":"Crunchyroll Anime Awards 2020","url":"https://www.crunchyroll.com/ru/news/latest/2020/2/15/-anime-awards-2020"},{"title":"Обсуждение итогов на r/anime","url":"https://www.reddit.com/r/anime/comments/f4kpv4/"}]
   },
   {
-    "id":"black-rover","title":"Black Rover","artist":"Vickeblanka","anime":"Black Clover","season":"Опенинг 3","year":2018,"videoId":"dUiDZJMPh-s","channel":"Crunchyroll","durationSeconds":100,"views":11665891,"rank":"A",
-    "reach":"Третий опенинг длинной экранизации, выпущенный Crunchyroll отдельно. Сравнимых данных о совокупной аудитории клипа нет.",
+    "id":"black-rover","title":"Black Rover","artist":"Vickeblanka","anime":"Black Clover","season":"Опенинг 3","year":2018,"videoId":"dUiDZJMPh-s","channel":"Crunchyroll","durationSeconds":100,"rank":"A",
+    "reach":"На канале Vicke Blanka есть полная аудиоверсия. Третий опенинг Black Clover выпущен Crunchyroll отдельно.",
     "culture":"В обсуждении r/BlackClover несколько зрителей выбрали Black Rover, другие называли Black Catcher. Это мнения конкретной ветки.",
     "production":"Вокал и фортепиано разгоняют монтаж от спокойных портретов до скоростных магических столкновений.",
     "series":"Сёнен об Асте, рыцаре без собственной магии, и его сопернике Юно. Регулярная смена заставок даёт фэндому десятки тем для сравнений.",
@@ -45,7 +45,7 @@
     "sources":[{"title":"Crunchyroll · TV-опенинг","url":"https://www.youtube.com/watch?v=dUiDZJMPh-s"},{"title":"Официальный сайт Black Clover","url":"https://bclover.jp/"},{"title":"Обсуждение любимых опенингов на r/BlackClover","url":"https://www.reddit.com/r/BlackClover/comments/1ltsq03/what_opening_got_ya_like_this/"}]
   },
   {
-    "id":"inferno","title":"Inferno","artist":"Mrs. GREEN APPLE","anime":"Fire Force","season":"Сезон 1 · опенинг 1","year":2019,"videoId":"JBqxVX_LXvk","channel":"Crunchyroll","durationSeconds":90,"views":97087252,"rank":"S",
+    "id":"inferno","title":"Inferno","artist":"Mrs. GREEN APPLE","anime":"Fire Force","season":"Сезон 1 · опенинг 1","year":2019,"videoId":"JBqxVX_LXvk","channel":"Crunchyroll","durationSeconds":90,"rank":"S",
     "reach":"Трек превысил 800 млн накопленных прослушиваний по данным чарта Billboard Japan в 2026 году. Это прослушивания песни, а не просмотры ролика.",
     "culture":"Большой чартовый хвост — показатель, что люди возвращаются к песне и вне просмотра сериала. Соотношение мнений зрителей о самом монтаже неизвестно.",
     "production":"Оранжевое пламя и тёмный город, короткие акценты по гитарному риффу, быстрые смены между пожарными и Иными.",
@@ -54,7 +54,7 @@
     "sources":[{"title":"Crunchyroll · TV-опенинг","url":"https://www.youtube.com/watch?v=JBqxVX_LXvk"},{"title":"Billboard Japan · статистика стриминга","url":"https://www.billboard-japan.com/d_news/detail/166838/2"}]
   },
   {
-    "id":"kaikai-kitan","title":"Kaikai Kitan","artist":"Eve","anime":"Jujutsu Kaisen","season":"Сезон 1 · опенинг 1","year":2020,"videoId":"GwaRztMaoY0","channel":"Crunchyroll","durationSeconds":100,"views":84651907,"rank":"A",
+    "id":"kaikai-kitan","title":"Kaikai Kitan","artist":"Eve","anime":"Jujutsu Kaisen","season":"Сезон 1 · опенинг 1","year":2020,"videoId":"GwaRztMaoY0","channel":"Crunchyroll","durationSeconds":100,"rank":"A",
     "reach":"Первый опенинг одной из самых заметных экранизаций начала 2020-х. Первый сезон выиграл Anime of the Year на Anime Awards 2021.",
     "culture":"Монтаж соединяет дружеские сцены с тревожными намёками, поэтому его интересно пересматривать после знакомства с героями. Это редакционное прочтение клипа.",
     "production":"Городские планы, движение камеры вокруг персонажей и контраст повседневности с мрачными вспышками; монтаж ускоряется вместе с вокалом.",
@@ -63,7 +63,7 @@
     "sources":[{"title":"Crunchyroll · TV-опенинг","url":"https://www.youtube.com/watch?v=GwaRztMaoY0"},{"title":"Официальный сайт Jujutsu Kaisen","url":"https://jujutsukaisen.jp/"}]
   },
   {
-    "id":"mixed-nuts","title":"Mixed Nuts","artist":"Official HIGE DANdism","anime":"SPY×FAMILY","season":"Сезон 1 · опенинг 1","year":2022,"videoId":"U_rWZK_8vUY","channel":"TOHO animation","durationSeconds":90,"views":29218239,"rank":"A",
+    "id":"mixed-nuts","title":"Mixed Nuts","artist":"Official HIGE DANdism","anime":"SPY×FAMILY","season":"Сезон 1 · опенинг 1","year":2022,"videoId":"U_rWZK_8vUY","channel":"TOHO animation","durationSeconds":90,"rank":"A",
     "reach":"Официальная заставка первого сезона выпущена TOHO animation одновременно с выходом сериала. Песня также вышла самостоятельным синглом.",
     "culture":"В клипе выделяется детская графика Ани и переход от семейных сцен к шпионскому монтажу. Это наблюдение по самому ролику.",
     "production":"Неровный джазовый ритм, коллажная графика, смена стилистик для детского и взрослого взглядов.",
@@ -72,7 +72,7 @@
     "sources":[{"title":"TOHO animation · TV-опенинг и титры","url":"https://www.youtube.com/watch?v=U_rWZK_8vUY"},{"title":"Официальный сайт SPY×FAMILY","url":"https://spy-family.net/"}]
   },
   {
-    "id":"rumbling","title":"The Rumbling","artist":"SiM","anime":"Attack on Titan","season":"Финальный сезон · часть 2","year":2022,"videoId":"2S4qGKmzBJE","channel":"Attack on Titan Official","durationSeconds":90,"views":81278269,"rank":"S",
+    "id":"rumbling","title":"The Rumbling","artist":"SiM","anime":"Attack on Titan","season":"Финальный сезон · часть 2","year":2022,"videoId":"2S4qGKmzBJE","channel":"Attack on Titan Official","durationSeconds":90,"rank":"S",
     "reach":"Победитель Anime Awards 2023 за лучший опенинг. Тема представляет вторую часть финального сезона.",
     "culture":"В голосовании премии клип выделился тяжёлым звуком и атмосферой катастрофы. Такая оценка отражает результат премии.",
     "production":"Тяжёлый вокал и гитары сочетаются с крупными планами титанов, контрастом масштаба и кадрами памяти.",
@@ -81,7 +81,7 @@
     "sources":[{"title":"Attack on Titan Official · TV-опенинг","url":"https://www.youtube.com/watch?v=2S4qGKmzBJE"},{"title":"Crunchyroll Anime Awards 2023","url":"https://www.crunchyroll.com/news/latest/2023/3/3/anime-awards-2023-winners-anime-of-the-year"}]
   },
   {
-    "id":"kick-back","title":"KICK BACK","artist":"Kenshi Yonezu","anime":"Chainsaw Man","season":"Сезон 1","year":2022,"videoId":"dFlDRhvM4L0","channel":"MAPPA CHANNEL","durationSeconds":90,"views":182929287,"rank":"S",
+    "id":"kick-back","title":"KICK BACK","artist":"Kenshi Yonezu","anime":"Chainsaw Man","season":"Сезон 1","year":2022,"videoId":"dFlDRhvM4L0","channel":"MAPPA CHANNEL","durationSeconds":90,"rank":"S",
     "reach":"В 2025 году сингл получил платиновую сертификацию RIAA в США. Это метрика песни, а не встроенного клипа.",
     "culture":"Зрители и редакторы разбирают киноцитаты покадрово. Заставка была в числе номинантов Anime Awards 2024 за лучший опенинг.",
     "production":"Выразительные киноотсылки, быстрый монтаж, комедийные бытовые кадры и постановка Синго Ямаситы; музыка умышленно скачет между режимами.",
@@ -90,7 +90,7 @@
     "sources":[{"title":"MAPPA · TV-опенинг","url":"https://www.youtube.com/watch?v=dFlDRhvM4L0"},{"title":"Сертификация RIAA","url":"https://www.crunchyroll.com/news/latest/2025/9/18/chainsaw-man-opening-theme-song-kick-back-1st-riaa-platinum-certified-japanese-song"},{"title":"Crunchyroll · разбор работы команды","url":"https://www.crunchyroll.com/news/features/2022/11/15/feature-ripping-the-cord-on-the-staff-behind-chainsaw-mans-buckwild-opening"}]
   },
   {
-    "id":"idol","title":"Idol","artist":"YOASOBI","anime":"Oshi no Ko","season":"Сезон 1","year":2023,"videoId":"PgBvV9ofjmA","channel":"Oshi no Ko Official","durationSeconds":90,"views":53853952,"rank":"S",
+    "id":"idol","title":"Idol","artist":"YOASOBI","anime":"Oshi no Ko","season":"Сезон 1","year":2023,"videoId":"PgBvV9ofjmA","channel":"Oshi no Ko Official","durationSeconds":90,"rank":"S",
     "reach":"Вышла на первое место Billboard Global Excl. U.S. в 2023 году. Отдельный успех трека не следует путать с просмотрами TV-опенинга.",
     "culture":"Idol выиграла награду за лучшую аниме-песню на Anime Awards 2024; сама заставка была номинирована в категории опенингов.",
     "production":"Сценические вспышки, символика глаз и резкая смена темпа показывают контраст публичного образа и тревоги за ним.",
@@ -99,7 +99,7 @@
     "sources":[{"title":"Oshi no Ko Official · TV-опенинг","url":"https://www.youtube.com/watch?v=PgBvV9ofjmA"},{"title":"Crunchyroll Anime Awards 2024","url":"https://www.crunchyroll.com/news/latest/2024/3/2/anime-awards-2024-winners-anime-of-the-year"},{"title":"Sony · итоги музыкального сегмента","url":"https://www.sony.com/en/SonyInfo/IR/library/presen/business_segment_meeting/pdf/2024/Music_Japan_E.pdf"}]
   },
   {
-    "id":"yuusha","title":"Yūsha (Brave)","artist":"YOASOBI","anime":"Frieren: Beyond Journey’s End","season":"Сезон 1 · опенинг 1","year":2023,"videoId":"QoGM9hCxr4k","channel":"TOHO animation","durationSeconds":93,"views":13182045,"rank":"A",
+    "id":"yuusha","title":"Yūsha (Brave)","artist":"YOASOBI","anime":"Frieren: Beyond Journey’s End","season":"Сезон 1 · опенинг 1","year":2023,"videoId":"QoGM9hCxr4k","channel":"TOHO animation","durationSeconds":93,"rank":"A",
     "reach":"Песня открывала первую половину первого сезона Frieren. TOHO выпустила отдельную версию без титров.",
     "culture":"Темп YOASOBI делает заставку энергичнее самого сериала; это интересный повод для спора, особенно рядом с более спокойным вторым опенингом.",
     "production":"Пейзажи, смена сезонов и воспоминания о группе героя идут поверх быстрой электронной аранжировки и припева.",
@@ -108,7 +108,7 @@
     "sources":[{"title":"TOHO animation · TV-опенинг","url":"https://www.youtube.com/watch?v=QoGM9hCxr4k"},{"title":"Crunchyroll Anime Awards 2025","url":"https://www.crunchyroll.com/news/latest/2025/5/24/anime-awards-2025-winners-list"}]
   },
   {
-    "id":"bbbb","title":"Bling-Bang-Bang-Born","artist":"Creepy Nuts","anime":"MASHLE: Magic and Muscles","season":"Сезон 2","year":2024,"videoId":"210R0ozmLwg","channel":"Aniplex","durationSeconds":90,"views":135586619,"rank":"S",
+    "id":"bbbb","title":"Bling-Bang-Bang-Born","artist":"Creepy Nuts","anime":"MASHLE: Magic and Muscles","season":"Сезон 2","year":2024,"videoId":"210R0ozmLwg","channel":"Aniplex","durationSeconds":90,"rank":"S",
     "reach":"Первое место годового Billboard Japan Hot 100 за 2024 год. Песня провела 13 недель подряд на вершине этого чарта.",
     "culture":"Танец из заставки получил отдельный хэштег #BBBBダンス прямо в названии официального клипа. Его удобно повторять и пародировать.",
     "production":"Стабильный танцевальный рисунок рук, геометричные фоны и монтаж под настойчивый бит. Сила сцены в точном повторе движения.",
@@ -117,7 +117,7 @@
     "sources":[{"title":"Aniplex · TV-опенинг","url":"https://www.youtube.com/watch?v=210R0ozmLwg"},{"title":"Billboard Japan · итоговый Hot 100 за 2024","url":"https://www.billboard-japan.com/d_news/detail/144096/2"}]
   },
   {
-    "id":"abyss","title":"Abyss","artist":"YUNGBLUD","anime":"Kaiju No. 8","season":"Сезон 1","year":2024,"videoId":"CFjI21M9wZs","channel":"TOHO animation","durationSeconds":90,"views":23720784,"rank":"B",
+    "id":"abyss","title":"Abyss","artist":"YUNGBLUD","anime":"Kaiju No. 8","season":"Сезон 1","year":2024,"videoId":"CFjI21M9wZs","channel":"TOHO animation","durationSeconds":90,"rank":"B",
     "reach":"Тема с англоязычным исполнителем получила официальный ролик TOHO и была представлена на Anime Awards 2025.",
     "culture":"Графический подход выделяется на фоне привычных кадров с героями. Это клип с яркой собственной эстетикой, который удобно обсуждать независимо от сериала.",
     "production":"Абстрактные цифровые формы, смена материалов и орнаментов вместо обычного нарезанного экшена. Оформление поддерживает тревогу песни.",
@@ -126,7 +126,7 @@
     "sources":[{"title":"TOHO animation · TV-опенинг","url":"https://www.youtube.com/watch?v=CFjI21M9wZs"},{"title":"Номинанты Anime Awards 2025","url":"https://www.crunchyroll.com/news/announcements/2025/4/3/anime-awards-2025-nominees-full-list"}]
   },
   {
-    "id":"otonoke","title":"Otonoke","artist":"Creepy Nuts","anime":"DAN DA DAN","season":"Сезон 1","year":2024,"videoId":"a4na2opArGY","channel":"Crunchyroll","durationSeconds":100,"views":92821353,"rank":"S",
+    "id":"otonoke","title":"Otonoke","artist":"Creepy Nuts","anime":"DAN DA DAN","season":"Сезон 1","year":2024,"videoId":"a4na2opArGY","channel":"Crunchyroll","durationSeconds":100,"rank":"S",
     "reach":"Опенинг выиграл категорию Best Opening Sequence на Anime Awards 2025.",
     "culture":"Фанаты воспроизводили хореографию на Anime Expo и в роликах. Это наблюдаемый способ, которым заставка вышла за пределы эпизодов.",
     "production":"Цветовые блоки, крупные силуэты, танцевальные стопы и резкие переключения между сверхъестественным и комедией в ритм рэпу.",
@@ -135,8 +135,8 @@
     "sources":[{"title":"Crunchyroll · TV-опенинг","url":"https://www.youtube.com/watch?v=a4na2opArGY"},{"title":"Crunchyroll Anime Awards 2025","url":"https://www.crunchyroll.com/news/latest/2025/5/24/anime-awards-2025-winners-list"}]
   },
   {
-    "id":"haru","title":"Haru (Sunny)","artist":"Yorushika","anime":"Frieren: Beyond Journey’s End","season":"Сезон 1 · опенинг 2","year":2024,"videoId":"iqsnJJK8GA4","channel":"TOHO animation","durationSeconds":93,"views":13520497,"rank":"A",
-    "reach":"TOHO выпустила второй опенинг сериала отдельным клипом. Его аудитория сопоставима с официальным клипом Yūsha.",
+    "id":"haru","title":"Haru (Sunny)","artist":"Yorushika","anime":"Frieren: Beyond Journey’s End","season":"Сезон 1 · опенинг 2","year":2024,"videoId":"iqsnJJK8GA4","channel":"TOHO animation","durationSeconds":93,"rank":"A",
+    "reach":"Yorushika выпустили отдельный музыкальный клип на песню. Аниме-версию без титров выпустила TOHO.",
     "culture":"Песня даёт спокойную альтернативу более быстрому первому опенингу. В сравнении особенно заметно, как по-разному они представляют путешествие одной команды.",
     "production":"Светлые и туманные пейзажи, мягкое чередование коротких кадров и более долгих планов. Гитарная фактура подчёркивает движение без резкой нарезки.",
     "series":"Вторая половина первого сезона Madhouse, включая экзамен магов первого класса. Путешествие и новые знакомства остаются в центре истории.",

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Clapperboard, ExternalLink, Headphones, Music2, Pause, Play, Radio, RotateCcw, Sparkles } from 'lucide-react';
-import { compareOpenings, openingById, openingComparisonReasons, thumbnailUrl, viewSnapshotDate, watchUrl } from '../data/openings';
+import { compareOpenings, musicReleaseLabels, openingById, openingComparisonReasons, thumbnailUrl, viewSnapshotDate, watchUrl } from '../data/openings';
 import type { Action, Game } from '../lib/game';
 import { playbackPosition } from '../lib/opening-playback';
 import { SourceLinks } from './round-report';
@@ -123,7 +123,14 @@ export function OpeningReport({cards}:{cards:[string,string]}) {
         <header className="fighter-power-heading"><h3>{opening.title}</h3><div className={`power-rank rank-${opening.rank.toLowerCase()}`}><span>Общий ранг</span><strong>{opening.rank}</strong></div></header>
         <p className="opening-anime">{opening.anime} · {opening.year} · {opening.artist}</p>
         <dl className="opening-review-facts">
-          <div><dt>Популярность</dt><dd><span className="opening-view-count">{formatViews.format(opening.views)} просмотров этого клипа · {viewSnapshotDate}</span>{opening.reach}</dd></div>
+          <div><dt>Популярность</dt><dd>
+            <span className="opening-view-count">{formatViews.format(opening.musicRelease.views)} просмотров музыкального релиза</span>
+            <span className="opening-music-source">
+              <a href={watchUrl(opening.musicRelease.videoId)} target="_blank" rel="noreferrer">{musicReleaseLabels[opening.musicRelease.kind]} · {opening.musicRelease.channel}</a>
+              <span>{viewSnapshotDate}</span>
+            </span>
+            {opening.reach}
+          </dd></div>
           <div><dt>Реакция и культурный след</dt><dd>{opening.culture}</dd></div>
           <div><dt>Анимация и производство</dt><dd>{opening.production}<span className="opening-budget">Бюджет заставки не раскрыт в источниках.</span></dd></div>
           <div><dt>Сериал</dt><dd>{opening.series}</dd></div>
@@ -132,6 +139,6 @@ export function OpeningReport({cards}:{cards:[string,string]}) {
         <details><summary>Источники <ChevronDown size={15}/></summary><SourceLinks sources={opening.sources}/></details>
       </article>)}
     </div>
-    <details><summary>Как мы оцениваем опенинги <ChevronDown size={15}/></summary><p className="verdict-note">Общий ранг от S до F учитывает известность, приём аудитории и то, как музыка и монтаж работают вместе. При равном ранге сравниваем субъективную оценку ауры, затем просмотры клипа. Арена присуждает очко по этому разбору, когда оба игрока выбирают «Оба хороши».</p></details>
+    <details><summary>Как мы оцениваем опенинги <ChevronDown size={15}/></summary><p className="verdict-note">Общий ранг от S до F учитывает известность, приём аудитории и то, как музыка и монтаж работают вместе. При равном ранге сравниваем оценку ауры, затем просмотры официального музыкального релиза. Число относится к одной записи по ссылке. Арена присуждает очко по этому разбору, когда оба игрока выбирают «Оба хороши».</p></details>
   </div>;
 }

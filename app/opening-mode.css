@@ -39,6 +39,8 @@
 .opening-review-facts dt { color: #f6d5c3; font-weight: 700; font-size: .875rem; }
 .opening-review-facts dd { margin: .22rem 0 0; line-height: 1.55; }
 .opening-view-count { display: block; font-weight: 650; color: #e9c6df; margin-bottom: .2rem; }
+.opening-music-source { display: flex; flex-wrap: wrap; gap: .15rem .65rem; margin: .15rem 0 .4rem; color: #c9b9c9; font-size: .875rem; }
+.opening-music-source a { color: #f4c99d; text-underline-offset: .15em; }
 .opening-budget { display: block; color: #d0bdd2; font-size: .875rem; margin-top: .2rem; }
 .opening-aura { padding: .9rem; border: 1px solid #78543b; border-radius: .5rem; background: #2f2130; }
 .opening-aura>div { display: flex; align-items: center; gap: .5rem; color: #ffd096; font-weight: 700; }
