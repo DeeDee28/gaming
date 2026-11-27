@@ -1,0 +1,58 @@
+.portrait-frame,
+.catalog-image > .portrait-frame,
+.dossier-image > .portrait-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border-radius: inherit;
+  background: #211c29;
+}
+
+.portrait-frame > img,
+.battle-portrait .portrait-frame > img,
+.dossier-image .portrait-frame > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1;
+}
+
+.portrait-frame > .portrait-backdrop,
+.battle-portrait .portrait-frame > .portrait-backdrop,
+.dossier-image .portrait-frame > .portrait-backdrop {
+  object-fit: cover;
+  filter: blur(18px) brightness(.53) saturate(.8);
+  transform: scale(1.1);
+}
+
+.dossier-hint { z-index: 1; }
+.fighter-profile p, .fighter-profile li { font-size: 1rem; line-height: 1.65; }
+.fighter-profile h4 { margin: 1rem 0 .35rem; font-size: 1rem; }
+.fighter-profile ul { margin: 0; padding-left: 1.2rem; }
+.fighter-profile li + li { margin-top: .45rem; }
+.fighter-profile .dossier-form { margin-top: .45rem; }
+.profile-mechanics { color: #c6bdcc; }
+.round-report .analysis-status { color: #ddd1e0; font-size: .875rem; margin-top: 1rem; }
+.round-report .report-confidence { display: block; font-size: .875rem; color: #c3b2c7; }
+.report-reasons { margin-top: 1.2rem; }
+.report-reasons h3, .report-community h3 { margin: 1.15rem 0 .5rem; }
+.report-reason { border-left: 2px solid #895169; padding: .4rem .85rem; margin: .85rem 0; }
+.report-reason h4 { margin: 0; }
+.report-reason p { margin: .35rem 0 .5rem; }
+.report-fighters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1.2rem 0; }
+.report-fighters article { min-width: 0; padding: 1rem; background: #18151f; border: 1px solid #48344d; border-radius: .65rem; }
+.report-fighters h3 { margin: 0; font-size: 1.15rem; }
+.report-community { border-top: 1px solid #48344d; margin: 1.2rem 0; }
+.report-community h3 { display: flex; align-items: center; gap: .5rem; }
+.report-community p,.report-reasons p { line-height: 1.65; }
+.history-report-button { color: #f5a2aa; padding: .35rem 0; font-size: .875rem; }
+.history-report-button:hover { text-decoration: underline; }
+@media (max-width: 650px) {
+  .report-fighters { grid-template-columns: 1fr; }
+  .round-report .verdict-kicker b { white-space: normal; font-size: .75rem; }
+}

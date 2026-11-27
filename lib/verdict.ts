@@ -1,16 +1,61 @@
-import { characters, matchups } from '../data/characters';
+import { byId, matchups } from '../data/characters';
 import type { Source } from '../data/types';
-export type Verdict={winner:string|null;title:string;kind:string;summary:string;sources:Source[];note:string};
+
+export type Verdict = {
+  winner: string | null;
+  title: string;
+  kind: string;
+  summary: string;
+  sources: Source[];
+  note: string;
+  community: { summary: string; sources: Source[] } | null;
+};
+
+const discussions: Record<string,string> = {
+  'gojo:sukuna':'В обсуждениях за Сукуну приводят открытую территорию и разрез пространства, за Годжо — Бесконечность и Необъятную пустоту. Ветки обсуждают разные конфигурации Десяти теней и разреза мира.',
+  'maki:toji':'Сторонники Маки ссылаются на её поздние подвиги и чувства. За Тодзи приводят опыт и разнообразие инструментов. Равное оружие и полный арсенал Тодзи дают разные сравнения.',
+  'goku:buu':'Участники спорили, хватит ли живому Гоку с SSJ3 энергии, чтобы уничтожить чистого Буу до его регенерации. Это более ранние формы, чем Ультра Инстинкт и Бухан на арене.',
+  'luffy:kaido':'За Луффи приводят победу в Вано и Гир 5. За Кайдо — выносливость и то, что до финального обмена он уже бился с другими и удерживал остров.',
+  'naruto:sasuke':'Часть участников считает бой в Долине Завершения физической ничьей, часть — победой Наруто из-за признания Саске. Барион-мод Наруто в той схватке отсутствовал.',
+  'naruto:luffy':'Сторонники Наруто выделяют клонов и способы переждать Гир 5, сторонники Луффи — хаки и предвидение. В найденной ветке скорость и другие характеристики уравнивали.',
+  'zoro:sanji':'Сторонники Зоро приводят режущую силу и хаки. Сторонники Санджи — скорость и прочность тела. Участники сравнивают несколько арок.',
+  'gon:meruem':'В одной из веток в пользу Меруэма после Розы приводят полёт, дополнительную ауру и способы держать дистанцию. Сравнение с Меруэмом до Розы вызвало больше спора.',
+  'bang:garou':'Участники обсуждали преимущество Бэнга над человеческим Гароу. Это не сравнение с Космическим Гароу, выбранным для арены.',
+  'zenitsu:inosuke':'За Дзэницу приводят скорость рывка, за сопоставимость Иноскэ — совместную атаку на Даки. Участники расходятся в том, как интерпретировать сцены манги и аниме.',
+  'saitama:boros':'Участники обсуждают, насколько сильно Сайтама сдерживался против Бороса. Победу Сайтамы в той дуэли показывает сам канон.',
+  'boros:tatsumaki':'Ветки спорят, способна ли Татсумаки удержать финальный луч Бороса. Часть аргументов смешивает мангу, аниме и веб-комикс.',
+  'asta:yami':'В найденном споре по ранним аниме-формам за Ями приводят опыт, ки и Death Thrust. За Асту — антимагию. У обоих на арене более поздние формы.',
+  'allmight:allforone':'В найденной ветке в пользу Всемогущего приводят победу в Камино. Там обсуждались повреждённые формы, а текущая карта Все За Одного использует перемотку.',
+  'scar:kingbradley':'Участники считают, что у здорового Брэдли выше шансы, чем в сюжетной дуэли. В сюжете он уже был ранен, а Шрам воспользовался моментом, когда свет помешал противнику.',
+};
+
+// Matchups with a concrete interaction supported by a scene. The general
+// comparison below is intentionally labelled as an estimate from the roster.
+const sceneCases: Record<string,{winner:string;reason:string}> = {
+  'saitama:boros':{winner:'saitama',reason:'Борос может держаться за счёт регенерации, но его сильнейший луч уже был остановлен Серьёзным ударом. Пиковый Сайтама позже показал ещё больший масштаб силы в бою на Ио.'},
+  'scar:kingbradley':{winner:'kingbradley',reason:'Шраму нужно коснуться цели, а Абсолютный глаз и скорость Брэдли помогают видеть короткий замах и наносить ответный удар клинком раньше касания. Левую руку и перестройку арены Шрам всё ещё может использовать для ловушки.'},
+  'bang:garou':{winner:'garou',reason:'Бэнг умеет перенаправлять удары и держал более раннего Гароу. Космический Гароу добавляет порталы, радиацию и мощные атаки вне рукопашной, которые Бэнг не показывал, что способен отражать.'},
+  'gojo:sukuna':{winner:'sukuna',reason:'Сукуна может бить по барьеру территории снаружи и разрезать пространство в обход Бесконечности. Годжо способен выиграть, если поймает его Пустотой прежде, чем Сукуна выполнит знаки и слова для разреза.'},
+  'gon:meruem':{winner:'meruem',reason:'У Гона мощнее всего короткий рукопашный всплеск. Меруэм после Розы может держаться в воздухе, отслеживать приближение аурой и отвечать на расстоянии до завершения клятвы. Если Гон быстро доберётся до него, у Меруэма будет мало времени.'},
+};
+
 export function communityVerdict(a:string,b:string):Verdict {
-  const first=characters.find(c=>c.id===a)!;const second=characters.find(c=>c.id===b)!;
-  if(a===b) return {winner:null,title:'Равные условия',kind:'Зеркальная пара',summary:'Один персонаж в одной версии. Преимущество зависит от условий боя и ваших аргументов.',sources:first.sources,note:'Решение игроков остаётся в силе.'};
-  const direct=matchups.find(m=>(m.a===a&&m.b===b)||(m.a===b&&m.b===a));
-  if(direct && direct.kind!=='related-discussion') return {winner:direct.winner,title:direct.winner?characters.find(c=>c.id===direct.winner)!.name:direct.status||'Спорная пара',kind:'Обсуждения сообщества',summary:direct.summary,sources:direct.sources,note:'Сводка выбранных обсуждений, а не опрос всех фанатов. Версии и условия могут отличаться; ссылки позволяют проверить аргументы.'};
-  const special=[first.special,second.special].filter(Boolean).join(',');
-  if(special && (first.universe!==second.universe || /uncapped|limited-feats/.test(special))) return {winner:null,title:'Всё решают условия боя',kind:'Оценка по профилям',summary:`У этой пары нельзя надёжно выбрать победителя по одной шкале силы. ${first.special?first.name+': '+(first.caveat||first.summary):''} ${second.special?second.name+': '+(second.caveat||second.summary):''}`,sources:[...first.sources,...second.sources,...(direct?.sources??[])],note:'Прямого согласованного вердикта о выбранных версиях нет. Уточните, как взаимодействуют особые способности. Это редакционная сводка источников.'};
-  const difference=first.rating-second.rating; const close=Math.abs(difference)<8;
-  const winner=close?null:(difference>0?a:b);
-  return {winner,title:winner?characters.find(c=>c.id===winner)!.name:'Однозначного фаворита нет',kind:'Оценка по профилям',
-    summary:close ? 'По собранным профилям уровни близки или плохо сопоставимы. Специальные техники, скорость и условия встречи могут решить исход.' : `По нашей сводной шкале масштаба силы преимущество у ${difference>0?first.name:second.name}. ${difference>0?first.summary:second.summary}`,
-    sources:[...first.sources,...second.sources],note:'Прямой консенсус этой пары не найден. Это редакционная оценка по источникам, не голосование сообщества. Особые способности могут изменить исход.'};
+  const first = byId.get(a)!;
+  const second = byId.get(b)!;
+  if (a===b) return {winner:null,title:'Зеркальная пара',kind:'Равные возможности',summary:'Один персонаж в одной форме. У обоих одинаковые возможности и условия старта.',sources:first.sources,note:'Очко определяет ваше решение.',community:null};
+  const direct = matchups.find(m=>(m.a===a&&m.b===b)||(m.a===b&&m.b===a));
+  const key = direct ? `${direct.a}:${direct.b}` : '';
+  const community = direct && discussions[key] ? {summary:discussions[key],sources:direct.sources} : null;
+  const scene = sceneCases[key];
+  const [stronger,weaker] = first.rating >= second.rating ? [first,second] : [second,first];
+  const winner = scene?.winner ?? (first.rating === second.rating ? null : stronger.id);
+  const summary = scene?.reason ?? (winner
+    ? `По предварительной шкале показанных возможностей преимущество у бойца ${stronger.name}. Пример масштаба из его истории: ${stronger.feats[0]} Главный аргумент за соперника: ${weaker.feats[0]}`
+    : 'По предварительной шкале показанные возможности близки. Сравните скорость применения приёмов, способы пройти защиту и запас сил обоих бойцов.');
+  return {
+    winner,title:winner?byId.get(winner)!.name:'Близкие возможности',kind:scene?'Оценка по показанным боям':'Оценка по досье',summary,
+    sources:[...new Map([...first.sources,...second.sources].map(source=>[source.url,source])).values()],
+    note:scene?'Прогноз по показанным сценам для правил арены.':'Ориентир по редакционной шкале. Сравнение разных миров и особых способностей требует проверки на конкретной паре.',
+    community,
+  };
 }

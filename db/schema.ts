@@ -7,3 +7,18 @@ export const rooms = sqliteTable('rooms', {
   version: integer('version').notNull().default(0),
   expiresAt: integer('expires_at').notNull(),
 });
+
+export const roundAnalyses = sqliteTable('round_analyses', {
+  key: text('key').primaryKey(),
+  status: text('status').notNull(),
+  responseId: text('response_id'),
+  report: text('report'),
+  startedAt: integer('started_at').notNull(),
+  nextPollAt: integer('next_poll_at').notNull(),
+  expiresAt: integer('expires_at').notNull(),
+});
+
+export const analysisQuota = sqliteTable('analysis_quota', {
+  day: text('day').primaryKey(),
+  used: integer('used').notNull(),
+});

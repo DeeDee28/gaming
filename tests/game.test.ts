@@ -4,6 +4,7 @@ import {createGame,transition} from '../lib/game';
 import {universes,allCards} from '../data/universes';
 import {characters} from '../data/characters';
 import {communityVerdict} from '../lib/verdict';
+import {buildRequest,parseAnalysis,type ModelResponse} from '../lib/openai-analysis';
 function readyGame(mode:'chaos'|'universe') {let g=createGame('Хост',mode);g=transition(g,1,{type:'join',name:'Гость'});g=transition(g,0,{type:'start'});if(mode==='universe'){g=transition(g,0,{type:'choose',universe:g.options[0][0]});g=transition(g,1,{type:'choose',universe:g.options[1][0]});}return g;}
 test('roster is complete and all universe decks support five rounds plus a replacement',()=>{assert.equal(universes.length,12);assert.equal(characters.length,72);assert.deepEqual([...allCards].sort(),characters.map(c=>c.id).sort());for(const u of universes)assert.equal(u.cards.length,6);for(const c of characters){assert.ok(c.sources.length>=2);assert.ok(c.form);assert.ok(c.summary);}});
 test('each participant receives five unique worlds from twelve',()=>{for(let n=0;n<20;n++){const g=createGame('A','universe');for(const options of g.options){assert.equal(options.length,5);assert.equal(new Set(options).size,5);assert.ok(options.every(u=>universes.some(w=>w.id===u)));}}});
@@ -29,3 +30,24 @@ test('same universe is valid with independent full decks',()=>{let g=createGame(
 test('actions are rejected before legal phase and room seats cannot be stolen',()=>{let g=createGame('A','chaos');assert.throws(()=>transition(g,0,{type:'start'}));assert.throws(()=>transition(g,0,{type:'draw'}));g=transition(g,1,{type:'join',name:'B'});assert.throws(()=>transition(g,1,{type:'join',name:'C'}));assert.throws(()=>transition(g,1,{type:'start'}));g=transition(g,0,{type:'start'});assert.throws(()=>transition(g,2,{type:'draw'}));assert.throws(()=>transition(g,0,{type:'choose',universe:'naruto'}));});
 test('discard locks after first vote; state is immutable',()=>{const g=readyGame('chaos');const original=JSON.stringify(g);let n=transition(g,0,{type:'draw'});assert.equal(JSON.stringify(g),original);n=transition(n,1,{type:'draw'});n=transition(n,0,{type:'vote',winner:0});assert.throws(()=>transition(n,1,{type:'discard'}));});
 test('every roster matchup has a symmetric, sourced, non-voting verdict',()=>{for(const a of characters)for(const b of characters){const v=communityVerdict(a.id,b.id);const reversed=communityVerdict(b.id,a.id);assert.equal(v.winner,reversed.winner);assert.ok(v.sources.length);assert.ok(v.title);assert.ok(!/\d+%/.test(v.summary));}});
+
+test('AI comparisons accept only the fighters and retrieved discussion sources',()=>{
+  const ids:[string,string]=['kaido','luffy'];
+  const request=buildRequest(ids);
+  assert.ok(request.input.includes('Гир 5'));
+  assert.deepEqual(request.text.format.schema.properties.winner.enum,ids);
+  const forum='https://www.reddit.com/r/OnePiece/comments/example/duel';
+  const fake='https://www.reddit.com/r/OnePiece/comments/unretrieved/duel';
+  const evidence=characters.find(c=>c.id==='luffy')!.sources[0].url;
+  const report={winner:'luffy',confidence:'low',summary:'Прогноз',reasons:[{title:'Сила',detail:'Сравнение ударов',urls:[evidence]},{title:'Скорость',detail:'Сравнение реакции',urls:[fake]}],scenario:'Начало боя',counter:'Способ контратаки',community:{status:'mixed',summary:'Мнения участников разделились',urls:[forum,fake]}};
+  const envelope=(winner:string,includeForum=true):ModelResponse=>({id:'resp_test',status:'completed',output:[
+    {type:'web_search_call',status:'completed',action:{sources:includeForum?[{url:forum,title:'Фанатская ветка'}]:[]}},
+    {type:'message',content:[{type:'output_text',text:JSON.stringify({...report,winner})}]},
+  ]});
+  const parsed=parseAnalysis(envelope('luffy'),ids,0);
+  assert.deepEqual(parsed.community?.sources.map(source=>source.url),[forum]);
+  assert.deepEqual(parsed.reasons[1].sources,[]);
+  assert.equal(parseAnalysis(envelope('luffy',false),ids,0).community,null);
+  assert.throws(()=>parseAnalysis(envelope('gojo'),ids,0));
+  assert.throws(()=>parseAnalysis({...envelope('luffy'),status:'incomplete'},ids,0));
+});

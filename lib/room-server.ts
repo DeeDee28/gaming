@@ -1,10 +1,17 @@
 import { env } from 'cloudflare:workers';
 import { createGame, transition, type Game, type Action, type Mode } from './game';
 import { communityVerdict } from './verdict';
+import { roundAnalysis } from './round-analysis';
 type Row = {code:string;state:string;host_token:string;guest_token:string|null;version:number;expires_at:number};
 function db() { if(!env.DB) throw new Error('Хранилище комнат пока недоступно.'); return env.DB; }
 export function reply(data: unknown, status=200) { return Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}}); }
 async function hash(value:string) { return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))].map(v=>v.toString(16).padStart(2,'0')).join(''); }
+async function seat(req:Request,row:Row) {
+  const bearer = req.headers.get('authorization')?.replace(/^Bearer /,'') ?? '';
+  if (!bearer || bearer.length>200) return null;
+  const digest = await hash(bearer);
+  return digest===row.host_token ? 0 : digest===row.guest_token ? 1 : -1;
+}
 const token = () => crypto.randomUUID()+crypto.randomUUID();
 export async function readBody(req:Request) {
   const origin=req.headers.get('origin'); if(origin && origin!==new URL(req.url).origin) throw new Error('Запрос с другого сайта запрещён.');
@@ -16,7 +23,7 @@ function view(row:Row, actor:number) {
   const { used, ...visible }=g;
   const latest=g.history.at(-1);
   return {code:row.code,version:row.version,actor,expiresAt:row.expires_at,game:visible,verdict: (g.phase==='reveal' && latest) ? communityVerdict(...latest.cards):null,
-    historyVerdicts: g.phase==='finished' ? g.history.map(r=>communityVerdict(...r.cards)):[]};
+    analysisEnabled: Boolean(env.OPENAI_API_KEY),historyVerdicts: g.phase==='finished' ? g.history.map(r=>communityVerdict(...r.cards)):[]};
 }
 export async function newRoom(req:Request) {
   try {
@@ -40,9 +47,8 @@ export async function roomRequest(req:Request,code:string) {
       if(!update.meta.changes) return reply({error:'Другой игрок уже занял место.'},409);
       return reply({...view({...row,state:JSON.stringify(state),guest_token:digest,version:row.version+1},1),token:secret});
     }
-    const bearer=req.headers.get('authorization')?.replace(/^Bearer /,'')??'';
-    if(!bearer || bearer.length>200) return reply({error:'Для этой комнаты нужно присоединиться как игрок.'},401);
-    const digest=await hash(bearer); const actor=digest===row.host_token?0:digest===row.guest_token?1:-1;
+    const actor=await seat(req,row);
+    if(actor===null) return reply({error:'Для этой комнаты нужно присоединиться как игрок.'},401);
     if(actor<0) return reply({error:'Вы не участник этой комнаты.'},403);
     if(req.method==='GET') return reply(view(row,actor));
     if(body.version!==row.version) return reply({error:'Состояние обновилось. Повторите действие.'},409);
@@ -51,4 +57,24 @@ export async function roomRequest(req:Request,code:string) {
     if(!result.meta.changes) return reply({error:'Соперник уже сделал ход. Повторите действие.'},409);
     return reply(view({...row,state:JSON.stringify(next),version:row.version+1},actor));
   } catch(e) { return reply({error:e instanceof Error?e.message:'Не удалось выполнить ход.'},400); }
+}
+
+export async function analysisRequest(req:Request,code:string) {
+  try {
+    if (!/^[A-Z2-9]{8}$/.test(code)) return reply({error:'Неверный код комнаты.'},400);
+    const body = await readBody(req);
+    if (!Number.isInteger(body?.round) || body.round<1 || body.round>5) return reply({error:'Неверный номер раунда.'},400);
+    const database = db();
+    const room = await database.prepare('SELECT * FROM rooms WHERE code=?').bind(code).first<Row>();
+    if (!room || room.expires_at<Date.now()) return reply({error:'Комната недоступна.'},404);
+    const actor = await seat(req,room);
+    if (actor===null || actor<0) return reply({error:'Нужно войти в комнату.'},actor===null?401:403);
+    const game = JSON.parse(room.state) as Game;
+    const match = game.history[body.round-1];
+    if (!match) return reply({error:'Сначала согласуйте победителя раунда.'},409);
+    const limit = Number(env.ARENA_ANALYSIS_DAILY_LIMIT ?? '15');
+    return reply(await roundAnalysis(database,match.cards,env.OPENAI_API_KEY,limit));
+  } catch {
+    return reply({status:'unavailable'});
+  }
 }

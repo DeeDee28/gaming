@@ -12,9 +12,15 @@ for(const mode of ['chaos','universe']){
   if(mode==='universe'){assert.equal(state.game.options[0].length,5);await act(0,{type:'choose',universe:state.game.options[0][0]});await act(1,{type:'choose',universe:state.game.options[1][0]});}
   for(let round=1;round<=5;round++){
     const first=(round-1)%2;await act(1-first,{type:'draw'},400);await act(first,{type:'draw'});await act(1-first,{type:'draw'});assert.equal(state.verdict,null);
+    assert.equal((await request(path+'/analysis',{round},tokens[0])).status,409);
     if(round===1){await act(0,{type:'discard'});await act(0,{type:'discard'},400);await act(1,{type:'discard'});}
     const agreed=round%2;await act(0,{type:'vote',winner:agreed});assert.equal(state.game.phase,'debate');assert.equal(state.verdict,null);
     await act(1,{type:'vote',winner:agreed});assert.equal(state.game.phase,'reveal');assert.ok(state.verdict.title);assert.equal(state.game.scores.reduce((a,b)=>a+b),round);
+    if(!state.analysisEnabled){
+      const analysis=await request(path+'/analysis',{round},tokens[1]);
+      assert.equal(analysis.status,200);
+      assert.equal(analysis.data.status,state.game.cards[0]===state.game.cards[1]?'mirror':'disabled');
+    }
     const reconnected=await request(path,undefined,tokens[1]);assert.deepEqual(reconnected.data.game,state.game);assert.equal(reconnected.data.actor,1);assert.ok(!('used' in state.game));assert.ok(!('host_token' in state));
     // Both participants submit the same known version: one must retry, never double count.
     const version=state.version;

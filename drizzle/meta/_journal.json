@@ -8,6 +8,13 @@
       "when": 1795792268713,
       "tag": "0000_rich_victor_mancha",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795797655167,
+      "tag": "0001_boring_klaw",
+      "breakpoints": true
     }
   ]
 }
