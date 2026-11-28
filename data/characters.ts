@@ -2,6 +2,8 @@ import research from './research.json';
 import { prime } from './prime';
 import { rankFor } from './power-levels';
 import { powerExamples } from './power-examples';
+import { expandedFighters, originalWorks } from './expansion';
+import imageCredits from './images.json';
 import type { Character, Matchup, Source } from './types';
 const powerWiki:Record<string,string>={naruto:'Узумаки_Наруто',sasuke:'Учиха_Саске',kakashi:'Хатаке_Какаши'};
 const peakRatings: Record<string,number> = {
@@ -26,7 +28,7 @@ const scaleSources: Record<string,Source> = {
   piccolo:{title:'Dragon Ball Official · Пикколо разрушает Луну',url:'https://en.dragon-ball-official.com/news/01_1178.html'},
   deku:{title:'VIZ · финальный удар Мидории, глава 423',url:'https://www.viz.com/shonenjump/my-hero-academia-chapter-423/chapter/42810'},
 };
-export const characters:Character[] = research.characters.map(c=>{
+const originalCharacters:Character[] = research.characters.map(c=>{
   const [form,intro,first,second,caveat] = prime[c.id];
   const sources: Source[] = [...c.sources];
   if (laterSources[c.id]) {
@@ -38,5 +40,14 @@ export const characters:Character[] = research.characters.map(c=>{
   const rating = peakRatings[c.id]??c.rating;
   return {...c,form,intro,summary:intro,powerExample:powerExamples[c.id],feats:[first,second],caveat,rating,powerRank:rankFor(rating),sources};
 });
+const characterImages=imageCredits as Record<string,{sourceUrl:string}>;
+const newCharacters:Character[]=expandedFighters.map(fighter=>{
+  const {id,universe,name,form,summary,feat,attack,defense,rating,source}=fighter;
+  const sources=[originalWorks[universe],source,characterImages[id]&&{title:'MyAnimeList · профиль персонажа',url:characterImages[id].sourceUrl}];
+  return {id,universe,name,form,summary,intro:summary,powerExample:feat,feats:[attack[1],defense[1]],
+    tags:[attack[0],defense[0]],caveat:'',rating,powerRank:rankFor(rating),
+    sources:[...new Map(sources.filter((item): item is Source=>!!item).map(item=>[item.url,item])).values()]};
+});
+export const characters=[...originalCharacters,...newCharacters];
 export const matchups:Matchup[] = research.matchups;
 export const byId = new Map(characters.map(c=>[c.id,c]));

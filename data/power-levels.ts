@@ -1,5 +1,7 @@
 // Physical scope is an editorial estimate backed by a scene. Targeted and
 // conditional techniques use their own labels instead of a blast-radius tier.
+import { expandedFighters } from './expansion';
+
 export const levelLabels = {
   target: 'Уровень одной цели',
   building: 'Уровень здания',
@@ -16,13 +18,14 @@ export const levelLabels = {
 } as const;
 
 type PhysicalLevel = Exclude<keyof typeof levelLabels,'evasion'|'recovery'>;
-export type TechniqueLevel = { level: keyof typeof levelLabels; basis: string };
+export type TechniqueLevel = { level: keyof typeof levelLabels; basis?: string };
 
 function rate(attack: PhysicalLevel, attackBasis: string, defense: TechniqueLevel['level'], defenseBasis: string) {
   return {attack:{level:attack,basis:attackBasis},defense:{level:defense,basis:defenseBasis}};
 }
 
 export const powerLevels: Record<string,{attack:TechniqueLevel;defense:TechniqueLevel}> = {
+  ...Object.fromEntries(expandedFighters.map(({id,scale:[attack,defense]})=>[id,{attack:{level:attack},defense:{level:defense}}])),
   naruto: rate('effect','Преимущество в контакте с Иссики. Урон сроку жизни нельзя измерить радиусом взрыва.','evasion','Перехватывает стержни Иссики на боевой скорости, пока хватает заряда Барион-мода.'),
   sasuke: rate('mountain','Ориентир по столкновению в Долине Завершения, где разошёлся взрыв огромного масштаба.','mountain','Усиленное Сусаноо держит обмен с аватаром Курамы. Полный удар равной силы истощает заряд.'),
   kakashi: rate('effect','Камуи удаляет поражённую часть через перенос. Сравнение зависит от попадания и свойств цели.','effect','Выводит часть тела из плоскости удара. Размер пролетающего снаряда сам по себе не определяет предел.'),

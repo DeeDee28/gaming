@@ -1,5 +1,6 @@
 // Representative peak options for the specific forms in prime.ts. A defense
 // can be an evasion, a counter, or recovery where no barrier has been shown.
+import { expandedFighters } from './expansion';
 type Technique = { name: string; example: string };
 type Kit = { attack: Technique; defense: Technique };
 
@@ -8,6 +9,7 @@ function kit(attack: string, offense: string, defense: string, protection: strin
 }
 
 export const techniques: Record<string, Kit> = {
+  ...Object.fromEntries(expandedFighters.map(({id,attack,defense})=>[id,kit(...attack,...defense)])),
   naruto: kit('Контактные удары Барион-мода','Попадания в рукопашной отнимают часть оставшегося срока жизни. Так Наруто ускорил гибель уже умирающего Иссики.','Реакция Барион-мода','Наруто перехватывал быстрые чёрные стержни Иссики. Преимущество исчезает, когда выгорает форма.'),
   sasuke: kit('Стрела Индры','Саске собрал чакру девяти бидзю в Сусаноо и выпустил стрелу, встретившую два усиленных Расэнсюрикэна Наруто.','Совершенное Сусаноо','Бронированный аватар укрывает тело Саске, сражаясь своим оружием. Заряд бидзю ограничен запасом.'),
   kakashi: kit('Камуи Райкири','Какаши прошёл сквозь костяной снаряд Кагуи и ранил её ударом с пространственным переносом.','Неосязаемость Камуи','Пропускает удар через себя, перемещая часть тела в измерение Камуи. Два глаза доступны лишь короткое время.'),

@@ -35,7 +35,7 @@ export function FighterProfile({card,showRank=false}:{card:Card;showRank?:boolea
     <p className="fighter-scale"><strong>На что способен</strong>{card.powerExample}</p>
     <h4>Что показал в бою</h4>
     <ul>{card.feats.map(feat=><li key={feat}>{feat}</li>)}</ul>
-    <p className="profile-mechanics"><strong>Как работает форма.</strong> {card.caveat}</p>
+    {card.caveat&&<p className="profile-mechanics"><strong>Как работает форма.</strong> {card.caveat}</p>}
   </div>;
 }
 
@@ -49,7 +49,7 @@ function FighterTechniques({id}:{id:string}) {
       const Icon=kind==='attack'?Swords:Shield;
       return <div key={kind}>
         <dt><span><Icon size={16}/> {kind==='attack'?'Пиковая атака':'Лучшая защита'}</span><span className="technique-level">{levelLabels[level]}</span></dt>
-        <dd><strong>{name}</strong><p>{example}</p><p className="level-basis">{basis}</p></dd>
+        <dd><strong>{name}</strong><p>{example}</p>{basis&&<p className="level-basis">{basis}</p>}</dd>
       </div>;
     })}
   </dl>;
