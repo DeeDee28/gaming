@@ -108,11 +108,16 @@ export const powerLevels: Record<string,{attack:TechniqueLevel;defense:Technique
   father: rate('effect','Малое солнце показывает преобразование энергии. Его размер и показанный эпизод не подтверждают мощность звезды.','district','Барьер рассчитан на обмен атаками в пределах поля боя. Запас душ определяет, сколько он продержится.'),
 };
 
-export type PowerRank = 'S' | 'A' | 'B' | 'C';
+export const powerRanks = ['F','D','C','B','A','S','SS','SSS'] as const;
+export type PowerRank = typeof powerRanks[number];
 
 export function rankFor(rating: number): PowerRank {
+  if (rating >= 98) return 'SSS';
+  if (rating >= 95) return 'SS';
   if (rating >= 90) return 'S';
   if (rating >= 73) return 'A';
   if (rating >= 55) return 'B';
-  return 'C';
+  if (rating >= 48) return 'C';
+  if (rating >= 35) return 'D';
+  return 'F';
 }

@@ -1,6 +1,7 @@
 import research from './research.json';
 import { prime } from './prime';
 import { rankFor } from './power-levels';
+import { powerExamples } from './power-examples';
 import type { Character, Matchup, Source } from './types';
 const powerWiki:Record<string,string>={naruto:'Узумаки_Наруто',sasuke:'Учиха_Саске',kakashi:'Хатаке_Какаши'};
 const peakRatings: Record<string,number> = {
@@ -18,6 +19,13 @@ const laterSources: Record<string,[string,string]> = {
 };
 for (const id of ['goku','vegeta','frieza','piccolo']) laterSources[id] = ['VIZ · Dragon Ball Super','https://www.viz.com/shonenjump/chapters/dragon-ball-super'];
 for (const id of ['asta','yami','yuno','noelle','mereoleona']) laterSources[id] = ['VIZ · финальная арка Black Clover','https://www.viz.com/shonenjump/chapters/black-clover'];
+const scaleSources: Record<string,Source> = {
+  goku:{title:'Dragon Ball Official · Гоку остановил атаку на Землю',url:'https://en.dragon-ball-official.com/news/01_689.html'},
+  vegeta:{title:'Dragon Ball Official · луч Вегеты в бою на Земле',url:'https://en.dragon-ball-official.com/news/01_3929.html'},
+  frieza:{title:'Dragon Ball Official · гибель Намека',url:'https://en.dragon-ball-official.com/news/01_3864.html'},
+  piccolo:{title:'Dragon Ball Official · Пикколо разрушает Луну',url:'https://en.dragon-ball-official.com/news/01_1178.html'},
+  deku:{title:'VIZ · финальный удар Мидории, глава 423',url:'https://www.viz.com/shonenjump/my-hero-academia-chapter-423/chapter/42810'},
+};
 export const characters:Character[] = research.characters.map(c=>{
   const [form,intro,first,second,caveat] = prime[c.id];
   const sources: Source[] = [...c.sources];
@@ -25,9 +33,10 @@ export const characters:Character[] = research.characters.map(c=>{
     const [title,url] = laterSources[c.id];
     sources.push({title,url});
   }
+  if (scaleSources[c.id]) sources.push(scaleSources[c.id]);
   if (powerWiki[c.id]) sources.push({title:'Characters Power · профиль нескольких форм',url:'https://characters-power.fandom.com/ru/wiki/'+encodeURIComponent(powerWiki[c.id])});
   const rating = peakRatings[c.id]??c.rating;
-  return {...c,form,intro,summary:intro,feats:[first,second],caveat,rating,powerRank:rankFor(rating),sources};
+  return {...c,form,intro,summary:intro,powerExample:powerExamples[c.id],feats:[first,second],caveat,rating,powerRank:rankFor(rating),sources};
 });
 export const matchups:Matchup[] = research.matchups;
 export const byId = new Map(characters.map(c=>[c.id,c]));

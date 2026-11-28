@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, Link2, Shield, Sparkles, Swords, Users } from 'lucide-react';
 import { techniques } from '../data/techniques';
-import { levelLabels, powerLevels } from '../data/power-levels';
+import { levelLabels, powerLevels, powerRanks, type PowerRank } from '../data/power-levels';
 import type { Character, Source } from '../data/types';
 import type { AnalysisState } from '../lib/analysis-types';
 import type { Verdict } from '../lib/verdict';
@@ -21,10 +21,18 @@ export function SourceLinks({sources}:{sources:Source[]}) {
   return <div className="source-links">{sources.map(source=><a href={source.url} key={source.url} target="_blank" rel="noreferrer">{source.title}<Link2 size={13}/></a>)}</div>;
 }
 
-export function FighterProfile({card}:{card:Card}) {
+function FighterPowerRank({rank}:{rank:PowerRank}) {
+  return <div className={`power-rank fighter-power-rank rank-${rank.toLowerCase()}`}><span>Общая сила</span><strong>{rank}</strong></div>;
+}
+
+export function FighterProfile({card,showRank=false}:{card:Card;showRank?:boolean}) {
   return <div className="fighter-profile">
-    <p className="dossier-form">{card.form}</p>
+    <div className="fighter-power-heading">
+      <p className="dossier-form">{card.form}</p>
+      {showRank&&<FighterPowerRank rank={card.powerRank}/>}
+    </div>
     <p>{card.intro}</p>
+    <p className="fighter-scale"><strong>На что способен</strong>{card.powerExample}</p>
     <h4>Что показал в бою</h4>
     <ul>{card.feats.map(feat=><li key={feat}>{feat}</li>)}</ul>
     <p className="profile-mechanics"><strong>Как работает форма.</strong> {card.caveat}</p>
@@ -97,11 +105,11 @@ export function RoundReport({code,token,round,cards,verdict,enabled}:{
       <h3>Шанс соперника</h3><p>{result.counter}</p>
     </div>}
     <div className="report-fighters">{(mirror?[cards[0]]:cards).map(card=><article key={card.id}>
-      <header className="fighter-power-heading"><h3>{card.name}</h3><div className={`power-rank rank-${card.powerRank.toLowerCase()}`}><span>Общая сила</span><strong>{card.powerRank}</strong></div></header>
-      <FighterTechniques id={card.id}/><FighterProfile card={card}/>
+      <header className="fighter-power-heading"><h3>{card.name}</h3><FighterPowerRank rank={card.powerRank}/></header>
+      <FighterProfile card={card}/><FighterTechniques id={card.id}/>
     </article>)}</div>
     <details><summary>Как читать уровни и ранги <ChevronDown size={15}/></summary>
-      <p className="verdict-note">S, A, B и C — общий ранг среди бойцов арены, от высшего к базовому. Оценка учитывает боевой потенциал всей прайм-формы. Масштаб отдельного приёма оценивается по показанным сценам. Для уклонения, восстановления и особых эффектов указываются возможности и условия срабатывания.</p>
+      <p className="verdict-note">Тиры {powerRanks.join(', ')} идут от базового к высшему. Тир показывает общую боевую силу прайм-формы среди бойцов арены. В описаниях приёмов указаны показанные возможности и приблизительный масштаб, где его можно оценить.</p>
     </details>
     {!mirror&&<div className="report-community">
       <h3><Users size={19}/> Что обсуждали фанаты</h3>

@@ -36,6 +36,8 @@
 .fighter-profile ul { margin: 0; padding-left: 1.2rem; }
 .fighter-profile li + li { margin-top: .45rem; }
 .fighter-profile .dossier-form { margin-top: .45rem; }
+.fighter-profile .fighter-scale { margin: .75rem 0; padding-left: .8rem; border-left: 2px solid #d98f99; }
+.fighter-scale strong { display: block; color: #ffc9cf; }
 .profile-mechanics { color: #c6bdcc; }
 .round-report .analysis-status { color: #ddd1e0; font-size: .875rem; margin-top: 1rem; }
 .round-report .report-confidence { display: block; font-size: .875rem; color: #c3b2c7; }
@@ -55,6 +57,11 @@
 .rank-a { --rank-tone: #f7a3b3; }
 .rank-b { --rank-tone: #a9d9e6; }
 .rank-c { --rank-tone: #cabbd6; }
+.fighter-power-rank strong { padding-inline: .35rem; }
+.fighter-power-rank.rank-sss { --rank-tone: #ffd977; }
+.fighter-power-rank.rank-ss { --rank-tone: #f9a1ff; }
+.fighter-power-rank.rank-d { --rank-tone: #a7afa9; }
+.fighter-power-rank.rank-f { --rank-tone: #9ba8b8; }
 .report-techniques { display: grid; gap: .65rem; margin: .9rem 0 1.2rem; }
 .report-techniques > div { padding: .7rem .8rem; background: #25202c; border-radius: .4rem; }
 .report-techniques dt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem .65rem; color: #f5aeb9; font-size: .875rem; margin-bottom: .5rem; }

@@ -6,7 +6,8 @@ import {characters} from '../data/characters';
 import {communityVerdict} from '../lib/verdict';
 import {buildRequest,parseAnalysis,type ModelResponse} from '../lib/openai-analysis';
 import {techniques} from '../data/techniques';
-import {levelLabels,powerLevels} from '../data/power-levels';
+import {levelLabels,powerLevels,powerRanks,rankFor} from '../data/power-levels';
+import {powerExamples} from '../data/power-examples';
 import {compareOpenings,openingById,openings,openingIds} from '../data/openings';
 import {playbackPosition} from '../lib/opening-playback';
 function readyGame(mode:'chaos'|'universe'|'openings') {let g=createGame('Хост',mode);g=transition(g,1,{type:'join',name:'Гость'});g=transition(g,0,{type:'start'});if(mode==='universe'){g=transition(g,0,{type:'choose',universe:g.options[0][0]});g=transition(g,1,{type:'choose',universe:g.options[1][0]});}return g;}
@@ -115,11 +116,15 @@ test('both players can delegate a round to the same favorite shown in the review
 });
 test('every roster matchup has a symmetric, sourced, non-voting verdict',()=>{for(const a of characters)for(const b of characters){const v=communityVerdict(a.id,b.id);const reversed=communityVerdict(b.id,a.id);assert.equal(v.winner,reversed.winner);assert.ok(v.sources.length);assert.ok(v.title);assert.ok(!/\d+%/.test(v.summary));}});
 
-test('all fighters have a rank and two explained technique levels',()=>{
+test('all fighters have a concrete feat, a power tier and two explained technique levels',()=>{
   const ids=characters.map(fighter=>fighter.id).sort();
   assert.deepEqual(Object.keys(techniques).sort(),ids);
   assert.deepEqual(Object.keys(powerLevels).sort(),ids);
-  assert.deepEqual(new Set(characters.map(fighter=>fighter.powerRank)),new Set(['S','A','B','C']));
+  assert.deepEqual(Object.keys(powerExamples).sort(),ids);
+  assert.deepEqual(powerRanks,['F','D','C','B','A','S','SS','SSS']);
+  assert.deepEqual(new Set(characters.map(fighter=>fighter.powerRank)),new Set(powerRanks));
+  assert.deepEqual([34,35,48,55,73,90,95,98].map(rankFor),powerRanks);
+  assert.ok(characters.every(fighter=>fighter.powerExample.trim().length>0));
   for(const fighter of characters)for(const kind of ['attack','defense'] as const){
     const move=techniques[fighter.id][kind];
     const {level,basis}=powerLevels[fighter.id][kind];
