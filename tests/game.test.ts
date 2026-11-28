@@ -41,7 +41,12 @@ test('opening players share a timed start, pause, switch and replacement',()=>{
     assert.match(clip.videoId,/^[\w-]{11}$/);
     assert.match(clip.musicRelease.videoId,/^[\w-]{11}$/);
     assert.notEqual(clip.musicRelease.videoId,clip.videoId);
-    assert.ok(Number.isSafeInteger(clip.musicRelease.views)&&clip.musicRelease.views>0);
+    assert.ok(clip.musicRelease.views===null||(Number.isSafeInteger(clip.musicRelease.views)&&clip.musicRelease.views>0));
+    if(clip.lastFm){
+      assert.match(clip.lastFm.url,/^https:\/\/www\.last\.fm\/music\/.+\/_\/.+/);
+      assert.ok(Number.isSafeInteger(clip.lastFm.listeners)&&clip.lastFm.listeners>0);
+      assert.ok(Number.isSafeInteger(clip.lastFm.scrobbles)&&clip.lastFm.scrobbles>=clip.lastFm.listeners);
+    }
     assert.ok(clip.aura.score>=0&&clip.aura.score<=10&&clip.sources.length>=2);
   }
   let game=readyGame('openings');
@@ -106,7 +111,15 @@ test('both players can delegate a round to the same favorite shown in the review
   assert.equal(music.history[0].decision,'analysis');
   const fullRelease=delegate('openings',['specialz','bbbb']);
   assert.deepEqual(fullRelease.scores,[0,1]);
-  assert.match(fullRelease.history[0].decisionNote??'',/музыкального релиза/);
+  assert.match(fullRelease.history[0].decisionNote??'',/YouTube и слушателям на Last\.fm/);
+  const specialz=openingById.get('specialz')!,bling=openingById.get('bbbb')!;
+  assert.deepEqual(compareOpenings(specialz,bling),{winner:1,reason:'audience'});
+  assert.deepEqual(compareOpenings(bling,specialz),{winner:0,reason:'audience'});
+  assert.deepEqual(compareOpenings({...specialz,lastFm:undefined},bling),{winner:1,reason:'views'});
+  assert.deepEqual(compareOpenings({...specialz,musicRelease:{...specialz.musicRelease,views:null}},bling),{winner:1,reason:'listeners'});
+  const battlecry=openingById.get('battlecry')!,again=openingById.get('again')!;
+  assert.ok(battlecry.musicRelease.views!>again.musicRelease.views!);
+  assert.deepEqual(compareOpenings(battlecry,again),{winner:1,reason:'audience'});
   const duel=delegate('chaos',['boros','saitama']);
   assert.deepEqual(duel.scores,[0,1]);
   assert.equal(duel.history[0].decision,'analysis');

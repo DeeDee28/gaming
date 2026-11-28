@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Clapperboard, ExternalLink, Headphones, Music2, Pause, Play, Radio, RotateCcw, Sparkles } from 'lucide-react';
-import { compareOpenings, musicReleaseLabels, openingById, openingComparisonReasons, thumbnailUrl, viewSnapshotDate, watchUrl } from '../data/openings';
+import { compareOpenings, listenerSnapshotDate, musicReleaseLabels, openingById, openingComparisonReasons, thumbnailUrl, viewSnapshotDate, watchUrl } from '../data/openings';
 import type { Action, Game } from '../lib/game';
 import { playbackPosition } from '../lib/opening-playback';
 import { SourceLinks } from './round-report';
@@ -108,7 +108,7 @@ export function OpeningBoard({game,actor,clockOffset,disabled,act,onDiscard}:{
   </section>;
 }
 
-const formatViews=new Intl.NumberFormat('ru-RU',{notation:'compact',maximumFractionDigits:1});
+const formatCount=new Intl.NumberFormat('ru-RU');
 
 export function OpeningReport({cards}:{cards:[string,string]}) {
   const pair=cards.map(id=>openingById.get(id)!);
@@ -123,13 +123,23 @@ export function OpeningReport({cards}:{cards:[string,string]}) {
         <header className="fighter-power-heading"><h3>{opening.title}</h3><div className={`power-rank rank-${opening.rank.toLowerCase()}`}><span>Общий ранг</span><strong>{opening.rank}</strong></div></header>
         <p className="opening-anime">{opening.anime} · {opening.year} · {opening.artist}</p>
         <dl className="opening-review-facts">
-          <div><dt>Популярность</dt><dd>
-            <span className="opening-view-count">{formatViews.format(opening.musicRelease.views)} просмотров музыкального релиза</span>
-            <span className="opening-music-source">
-              <a href={watchUrl(opening.musicRelease.videoId)} target="_blank" rel="noreferrer">{musicReleaseLabels[opening.musicRelease.kind]} · {opening.musicRelease.channel}</a>
-              <span>{viewSnapshotDate}</span>
-            </span>
-            {opening.reach}
+          <div><dt>Популярность по площадкам</dt><dd>
+            <ul className="opening-audience">
+              <li>
+                <div className="opening-audience-label">Просмотры на YouTube</div>
+                <strong>{opening.musicRelease.views===null?'Счётчик недоступен':formatCount.format(opening.musicRelease.views)}</strong>
+                <span className="opening-music-source">
+                  <a href={watchUrl(opening.musicRelease.videoId)} target="_blank" rel="noreferrer">{musicReleaseLabels[opening.musicRelease.kind]} · {opening.musicRelease.channel}</a>
+                  {opening.musicRelease.views!==null&&<span>{viewSnapshotDate}</span>}
+                </span>
+              </li>
+              {opening.lastFm ? <li>
+                <div className="opening-audience-label">Слушатели на Last.fm</div>
+                <strong>{formatCount.format(opening.lastFm.listeners)}</strong>
+                <div className="opening-audience-label">Записанные прослушивания · {formatCount.format(opening.lastFm.scrobbles)}</div>
+                <span className="opening-music-source"><a href={opening.lastFm.url} target="_blank" rel="noreferrer">Страница песни на Last.fm</a><span>{listenerSnapshotDate}</span></span>
+              </li> : <li><div className="opening-audience-label">Last.fm · статистика записи недоступна</div></li>}
+            </ul>
           </dd></div>
           <div><dt>Реакция и культурный след</dt><dd>{opening.culture}</dd></div>
           <div><dt>Анимация и производство</dt><dd>{opening.production}<span className="opening-budget">Бюджет заставки не раскрыт в источниках.</span></dd></div>
@@ -139,6 +149,6 @@ export function OpeningReport({cards}:{cards:[string,string]}) {
         <details><summary>Источники <ChevronDown size={15}/></summary><SourceLinks sources={opening.sources}/></details>
       </article>)}
     </div>
-    <details><summary>Как мы оцениваем опенинги <ChevronDown size={15}/></summary><p className="verdict-note">Общий ранг от S до F учитывает известность, приём аудитории и то, как музыка и монтаж работают вместе. При равном ранге сравниваем оценку ауры, затем просмотры официального музыкального релиза. Число относится к одной записи по ссылке. Арена присуждает очко по этому разбору, когда оба игрока выбирают «Оба хороши».</p></details>
+    <details><summary>Как мы оцениваем опенинги <ChevronDown size={15}/></summary><p className="verdict-note">Арена сначала сравнивает общий ранг, затем ауру. При равенстве она усредняет позиции песен в колоде по просмотрам официальных роликов на YouTube и по числу слушателей на Last.fm. Если для пары доступен только один общий показатель, арена использует его. Last.fm учитывает слушателей, которые записали хотя бы одно прослушивание в сервисе. Арена присуждает очко по этому разбору, когда оба игрока выбирают «Оба хороши».</p></details>
   </div>;
 }
