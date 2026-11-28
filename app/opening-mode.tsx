@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Clapperboard, ExternalLink, Headphones, Music2, Pause, Play, Radio, RotateCcw, Sparkles } from 'lucide-react';
-import { compareOpenings, listenerSnapshotDate, musicReleaseLabels, openingById, openingComparisonReasons, thumbnailUrl, viewSnapshotDate, watchUrl } from '../data/openings';
+import { billboardStreamingUrl, compareOpenings, listenerSnapshotDate, musicReleaseLabels, openingById, openingComparisonReasons, thumbnailUrl, viewSnapshotDate, watchUrl } from '../data/openings';
 import type { Action, Game } from '../lib/game';
 import { playbackPosition } from '../lib/opening-playback';
 import { SourceLinks } from './round-report';
@@ -123,8 +123,19 @@ export function OpeningReport({cards}:{cards:[string,string]}) {
         <header className="fighter-power-heading"><h3>{opening.title}</h3><div className={`power-rank rank-${opening.rank.toLowerCase()}`}><span>Общий ранг</span><strong>{opening.rank}</strong></div></header>
         <p className="opening-anime">{opening.anime} · {opening.year} · {opening.artist}</p>
         <dl className="opening-review-facts">
-          <div><dt>Популярность по площадкам</dt><dd>
+          <div><dt>Популярность</dt><dd>
             <ul className="opening-audience">
+              {opening.billboardJapan&&<li>
+                <div className="opening-audience-label">Billboard Japan · Streaming Songs</div>
+                {opening.billboardJapan.weekly&&<div className="opening-chart-result">
+                  <strong>№{opening.billboardJapan.weekly.rank}</strong>
+                  <a href={billboardStreamingUrl(opening.billboardJapan.weekly.date)} target="_blank" rel="noreferrer">Чарт от {opening.billboardJapan.weekly.date.split('-').reverse().join('.')}</a>
+                </div>}
+                {opening.billboardJapan.annual&&<div className="opening-chart-result">
+                  <strong>№{opening.billboardJapan.annual.rank}</strong>
+                  <a href={billboardStreamingUrl(opening.billboardJapan.annual.year)} target="_blank" rel="noreferrer">Итоги {opening.billboardJapan.annual.year} года</a>
+                </div>}
+              </li>}
               <li>
                 <div className="opening-audience-label">Просмотры на YouTube</div>
                 <strong>{opening.musicRelease.views===null?'Счётчик недоступен':formatCount.format(opening.musicRelease.views)}</strong>
@@ -149,6 +160,10 @@ export function OpeningReport({cards}:{cards:[string,string]}) {
         <details><summary>Источники <ChevronDown size={15}/></summary><SourceLinks sources={opening.sources}/></details>
       </article>)}
     </div>
-    <details><summary>Как мы оцениваем опенинги <ChevronDown size={15}/></summary><p className="verdict-note">Арена сначала сравнивает общий ранг, затем ауру. При равенстве она усредняет позиции песен в колоде по просмотрам официальных роликов на YouTube и по числу слушателей на Last.fm. Если для пары доступен только один общий показатель, арена использует его. Last.fm учитывает слушателей, которые записали хотя бы одно прослушивание в сервисе. Арена присуждает очко по этому разбору, когда оба игрока выбирают «Оба хороши».</p></details>
+    <details><summary>Как мы оцениваем опенинги <ChevronDown size={15}/></summary>
+      <p className="verdict-note">Billboard Japan объединяет стримы с нескольких площадок в Японии. Места в недельном и годовом чартах приведены за конкретные выпуски.</p>
+      <SourceLinks sources={[{title:'Как Billboard Japan считает стримы',url:'https://www.billboard-japan.com/common/about/'}]}/>
+      <p className="verdict-note">Арена сначала сравнивает общий ранг, затем ауру. При равенстве она усредняет позиции песен в колоде по просмотрам официальных роликов на YouTube и по числу слушателей на Last.fm. Если для пары доступен только один общий показатель, арена использует его. Арена присуждает очко по этому разбору, когда оба игрока выбирают «Оба хороши».</p>
+    </details>
   </div>;
 }

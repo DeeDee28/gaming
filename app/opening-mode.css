@@ -42,6 +42,8 @@
 .opening-audience li + li { border-top: 1px solid #48344d; margin-top: .65rem; padding-top: .65rem; }
 .opening-audience strong { display: block; color: #e9c6df; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
 .opening-audience-label { color: #e3d6e6; font-size: .875rem; }
+.opening-chart-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .55rem; margin-top: .2rem; }
+.opening-chart-result a { color: #f4c99d; font-size: .875rem; text-underline-offset: .15em; }
 .opening-music-source { display: flex; flex-wrap: wrap; gap: .15rem .65rem; margin: .15rem 0 .4rem; color: #c9b9c9; font-size: .875rem; }
 .opening-music-source a { color: #f4c99d; text-underline-offset: .15em; }
 .opening-budget { display: block; color: #d0bdd2; font-size: .875rem; margin-top: .2rem; }

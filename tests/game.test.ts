@@ -8,7 +8,7 @@ import {buildRequest,parseAnalysis,type ModelResponse} from '../lib/openai-analy
 import {techniques} from '../data/techniques';
 import {levelLabels,powerLevels,powerRanks,rankFor} from '../data/power-levels';
 import {powerExamples} from '../data/power-examples';
-import {compareOpenings,openingById,openings,openingIds} from '../data/openings';
+import {billboardStreamingUrl,compareOpenings,openingById,openings,openingIds} from '../data/openings';
 import {playbackPosition} from '../lib/opening-playback';
 function readyGame(mode:'chaos'|'universe'|'openings') {let g=createGame('Хост',mode);g=transition(g,1,{type:'join',name:'Гость'});g=transition(g,0,{type:'start'});if(mode==='universe'){g=transition(g,0,{type:'choose',universe:g.options[0][0]});g=transition(g,1,{type:'choose',universe:g.options[1][0]});}return g;}
 test('roster is complete and all universe decks support five rounds plus a replacement',()=>{assert.equal(universes.length,12);assert.equal(characters.length,72);assert.deepEqual([...allCards].sort(),characters.map(c=>c.id).sort());for(const u of universes)assert.equal(u.cards.length,6);for(const c of characters){assert.ok(c.sources.length>=2);assert.ok(c.form);assert.ok(c.summary);}});
@@ -37,6 +37,11 @@ test('opening players share a timed start, pause, switch and replacement',()=>{
   assert.equal(openings.length,new Set(openingIds).size);
   assert.equal(openings.length,new Set(openings.map(clip=>clip.videoId)).size);
   assert.equal(openings.length,new Set(openings.map(clip=>clip.musicRelease.videoId)).size);
+  assert.deepEqual(openingById.get('idol')?.billboardJapan?.annual,{rank:1,year:2023});
+  assert.deepEqual(openingById.get('bbbb')?.billboardJapan?.annual,{rank:1,year:2024});
+  assert.equal(openingById.get('battlecry')?.billboardJapan,undefined);
+  assert.equal(billboardStreamingUrl(2023),'https://www.billboard-japan.com/charts/detail?a=stsongs_year&year=2023');
+  assert.equal(billboardStreamingUrl('2023-04-24'),'https://www.billboard-japan.com/charts/detail?a=stsongs&year=2023&month=04&day=24');
   for(const clip of openings){
     assert.match(clip.videoId,/^[\w-]{11}$/);
     assert.match(clip.musicRelease.videoId,/^[\w-]{11}$/);
@@ -47,6 +52,10 @@ test('opening players share a timed start, pause, switch and replacement',()=>{
       assert.ok(Number.isSafeInteger(clip.lastFm.listeners)&&clip.lastFm.listeners>0);
       assert.ok(Number.isSafeInteger(clip.lastFm.scrobbles)&&clip.lastFm.scrobbles>=clip.lastFm.listeners);
     }
+    const {weekly,annual}=clip.billboardJapan??{};
+    if(weekly)assert.match(weekly.date,/^\d{4}-\d{2}-\d{2}$/);
+    if(annual)assert.ok(Number.isInteger(annual.year)&&annual.year>=2017);
+    for(const edition of [weekly,annual])if(edition)assert.ok(Number.isInteger(edition.rank)&&edition.rank>=1&&edition.rank<=100);
     assert.ok(clip.aura.score>=0&&clip.aura.score<=10&&clip.sources.length>=2);
   }
   let game=readyGame('openings');

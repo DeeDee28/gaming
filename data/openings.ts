@@ -1,11 +1,13 @@
 import catalog from './openings-catalog.json';
 import musicReleases from './openings-music.json';
 import listeningSnapshot from './openings-listeners.json';
+import billboardSnapshot from './openings-billboard-japan.json';
 import type { Source } from './types';
 
 export type OpeningRank = 'S' | 'A' | 'B' | 'C' | 'D' | 'F';
 type MusicRelease = { videoId:string; channel:string; kind:'mv'|'audio'|'lyrics'; views:number|null };
 type LastFmStats = { url:string; listeners:number; scrobbles:number };
+type BillboardJapan = { weekly?: {rank:number;date:string}; annual?: {rank:number;year:number} };
 export type Opening = {
   id: string;
   title: string;
@@ -18,6 +20,7 @@ export type Opening = {
   durationSeconds: number;
   musicRelease: MusicRelease;
   lastFm?: LastFmStats;
+  billboardJapan?: BillboardJapan;
   reach: string;
   culture: string;
   production: string;
@@ -29,8 +32,9 @@ export type Opening = {
 
 const releases = musicReleases as Record<string,MusicRelease>;
 const listeners: Partial<Record<string,LastFmStats>> = listeningSnapshot.tracks;
+const billboard: Partial<Record<string,BillboardJapan>> = billboardSnapshot;
 export const openings:Opening[] = catalog.map(clip=>({
-  ...clip,rank:clip.rank as OpeningRank,musicRelease:releases[clip.id],lastFm:listeners[clip.id],
+  ...clip,rank:clip.rank as OpeningRank,musicRelease:releases[clip.id],lastFm:listeners[clip.id],billboardJapan:billboard[clip.id],
 }));
 export const openingIds = openings.map(opening=>opening.id);
 export const openingById = new Map(openings.map(opening=>[opening.id,opening]));
@@ -39,6 +43,12 @@ export const listenerSnapshotDate = listeningSnapshot.checkedOn;
 export const musicReleaseLabels = {mv:'Музыкальный клип',audio:'Официальное аудио',lyrics:'Официальное видео с текстом'};
 export const watchUrl = (videoId:string) => `https://www.youtube.com/watch?v=${videoId}`;
 export const thumbnailUrl = (videoId:string) => `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+export function billboardStreamingUrl(period:string|number): string {
+  const base='https://www.billboard-japan.com/charts/detail';
+  if(typeof period==='number') return `${base}?a=stsongs_year&year=${period}`;
+  const [year,month,day]=period.split('-');
+  return `${base}?a=stsongs&year=${year}&month=${month}&day=${day}`;
+}
 
 const ranks: OpeningRank[] = ['F','D','C','B','A','S'];
 function percentiles(counts:number[]): Map<number,number> {
