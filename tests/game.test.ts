@@ -32,8 +32,10 @@ for(const mode of ['chaos','universe','openings'] as const)test(`${mode}: comple
 });
 
 test('opening players share a timed start, pause, switch and replacement',()=>{
-  assert.ok(openings.length>=12);
+  assert.ok(openings.length>=66);
   assert.equal(openings.length,new Set(openingIds).size);
+  assert.equal(openings.length,new Set(openings.map(clip=>clip.videoId)).size);
+  assert.equal(openings.length,new Set(openings.map(clip=>clip.musicRelease.videoId)).size);
   for(const clip of openings){
     assert.match(clip.videoId,/^[\w-]{11}$/);
     assert.match(clip.musicRelease.videoId,/^[\w-]{11}$/);

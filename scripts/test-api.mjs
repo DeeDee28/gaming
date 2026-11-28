@@ -9,6 +9,7 @@ for(const mode of ['chaos','universe','openings']){
   let state=join.data;
   async function act(player,action,expect=200){const r=await request(path,{...action,version:state.version},tokens[player]);assert.equal(r.status,expect,JSON.stringify(r.data));if(r.status===200)state=r.data;return r;}
   await act(1,{type:'start'},400);await act(0,{type:'start'});
+  await act(0,{type:'change-mode',mode:'openings'},400);
   if(mode==='universe'){assert.equal(state.game.options[0].length,5);await act(0,{type:'choose',universe:state.game.options[0][0]});await act(1,{type:'choose',universe:state.game.options[1][0]});}
   for(let round=1;round<=5;round++){
     const first=(round-1)%2;await act(1-first,{type:'draw'},400);await act(first,{type:'draw'});await act(1-first,{type:'draw'});assert.equal(state.verdict,null);
@@ -51,7 +52,26 @@ for(const mode of ['chaos','universe','openings']){
     state=simultaneous.find(r=>r.status===200).data;const retry=simultaneous.findIndex(r=>r.status===409);await act(retry,{type:'ready'});
   }
   assert.equal(state.game.phase,'finished');assert.equal(state.game.history.length,5);assert.equal(state.historyVerdicts.length,mode==='openings'?0:5);assert.deepEqual(state.game.scores,[2,3]);
-  await act(0,{type:'rematch'});await act(1,{type:'rematch'});assert.deepEqual(state.game.scores,[0,0]);assert.equal(state.game.history.length,0);
-  console.log(`PASS ${mode}: authenticated seats, complete match, discard limits, parallel readiness, persistence, verdict secrecy, rematch`);
+  await act(0,{type:'change-mode',mode:'unknown'},400);
+  const nextMode=mode==='chaos'?'openings':'universe';
+  await act(0,{type:'rematch'});
+  await act(1,{type:'change-mode',mode:nextMode});
+  if(mode!==nextMode){
+    assert.equal(state.game.phase,'finished');
+    assert.deepEqual(state.game.nextMode,[mode,nextMode]);
+    assert.deepEqual((await request(path,undefined,tokens[0])).data.game.nextMode,[mode,nextMode]);
+    await act(0,{type:'change-mode',mode:nextMode});
+  }
+  assert.equal(state.code,code);
+  assert.equal(state.game.mode,nextMode);
+  assert.equal(state.game.phase,nextMode==='universe'?'choose':'draw');
+  assert.equal(state.game.round,1);
+  assert.equal(state.game.nextMode,undefined);
+  assert.equal(state.game.playback,undefined);
+  assert.deepEqual(state.game.ready,[false,false]);
+  assert.deepEqual(state.game.scores,[0,0]);
+  assert.equal(state.game.history.length,0);
+  assert.deepEqual(state.game.players.map(p=>[p.name,p.discarded,p.universe]),[['QA Хост',false,null],['QA Гость',false,null]]);
+  console.log(`PASS ${mode}: full match, persistence, rematch and agreement to play ${nextMode} in the same room`);
 }
 const cross=await fetch(origin+'/api/rooms',{method:'POST',headers:{Origin:'https://another.example','Content-Type':'application/json'},body:JSON.stringify({name:'Test',mode:'chaos'})});assert.ok([400,403].includes(cross.status));console.log('PASS cross-origin mutation rejected');

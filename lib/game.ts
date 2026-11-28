@@ -7,8 +7,12 @@ export type Phase = 'waiting' | 'choose' | 'draw' | 'debate' | 'reveal' | 'finis
 export type Player = { name: string; universe: UniverseId | null; discarded: boolean };
 type Vote = 0 | 1 | 'both';
 export type Round = { cards: [string, string]; winner: 0|1; decision?:'analysis'|'draw'; decisionNote?:string };
-export type Game = { mode: Mode; phase: Phase; players: [Player, Player | null]; round: number; turn: number; cards: [string | null, string | null]; scores: [number,number]; votes: [Vote | null,Vote | null]; ready: [boolean,boolean]; history: Round[]; used: [string[],string[]]; options: [UniverseId[],UniverseId[]]; playback?:Playback|null };
-export type Action = { type: 'join' | 'start' | 'choose' | 'draw' | 'discard' | 'vote' | 'ready' | 'rematch' | 'listen'; name?: string; universe?: UniverseId; winner?: number | 'both'; card?:string; command?:ListenCommand; position?:number };
+export type Game = { mode: Mode; phase: Phase; players: [Player, Player | null]; round: number; turn: number; cards: [string | null, string | null]; scores: [number,number]; votes: [Vote | null,Vote | null]; ready: [boolean,boolean]; history: Round[]; used: [string[],string[]]; options: [UniverseId[],UniverseId[]]; playback?:Playback|null; nextMode?:[Mode|null,Mode|null] };
+export type Action = { type: 'join' | 'start' | 'choose' | 'draw' | 'discard' | 'vote' | 'ready' | 'rematch' | 'change-mode' | 'listen'; name?: string; universe?: UniverseId; winner?: number | 'both'; card?:string; command?:ListenCommand; position?:number; mode?:Mode };
+
+function isMode(mode: unknown): mode is Mode {
+  return mode==='chaos' || mode==='universe' || mode==='openings';
+}
 export function shuffle<T>(input: readonly T[]): T[] {
   const a = [...input];
   for (let i=a.length-1; i>0; i--) { const n = crypto.getRandomValues(new Uint32Array(1))[0]; const j = n % (i+1); [a[i],a[j]]=[a[j],a[i]]; }
@@ -21,7 +25,7 @@ export function cleanName(name: unknown): string {
   return s;
 }
 export function createGame(name: string, mode: Mode): Game {
-  if (mode !== 'chaos' && mode !== 'universe' && mode !== 'openings') throw new Error('Неизвестный режим.');
+  if (!isMode(mode)) throw new Error('Неизвестный режим.');
   return { mode, phase: 'waiting', players: [{name:cleanName(name),universe:null,discarded:false},null], round:1,turn:0,cards:[null,null],scores:[0,0],votes:[null,null],ready:[false,false],history:[],used:[[],[]],options:[shuffle(universes.map(u=>u.id)).slice(0,5),shuffle(universes.map(u=>u.id)).slice(0,5)] };
 }
 function draw(g: Game, actor: number): string {
@@ -112,11 +116,19 @@ export function transition(state: Game, actor: number, action: Action, now = Dat
       else { g.round++; g.phase='draw'; g.cards=[null,null]; g.votes=[null,null]; g.ready=[false,false]; g.turn=(g.round-1)%2; }
     } return g;
   }
-  if(action.type==='rematch') {
+  if(action.type==='rematch' || action.type==='change-mode') {
     if(g.phase!=='finished') throw new Error('Сначала завершите матч.');
+    const mode=action.type==='rematch'?g.mode:action.mode;
+    if(!isMode(mode)) throw new Error('Неизвестный режим.');
+    const choices=g.nextMode??[g.ready[0]?g.mode:null,g.ready[1]?g.mode:null];
+    choices[actor]=mode;
+    g.nextMode=choices;
     g.ready[actor]=true;
-    if(g.ready.every(Boolean)) { const fresh=createGame(g.players[0].name,g.mode); fresh.players[1]={name:g.players[1]!.name,universe:null,discarded:false}; fresh.phase=g.mode==='universe'?'choose':'draw'; return fresh; }
-    return g;
+    if(choices[0]!==choices[1]) return g;
+    const fresh=createGame(g.players[0].name,mode);
+    fresh.players[1]={name:g.players[1]!.name,universe:null,discarded:false};
+    fresh.phase=mode==='universe'?'choose':'draw';
+    return fresh;
   }
   throw new Error('Неизвестное действие.');
 }

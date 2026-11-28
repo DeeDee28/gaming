@@ -1,7 +1,47 @@
 'use client';
 
-import { Check, Scale, Trophy } from 'lucide-react';
-import type { Action, Game, Round } from '../lib/game';
+import { useState } from 'react';
+import { Check, Layers3, Music2, RotateCcw, Scale, Shuffle, Trophy } from 'lucide-react';
+import type { Action, Game, Mode, Round } from '../lib/game';
+
+const matchModes={
+  chaos:{label:'Мультивселенная',icon:Shuffle},
+  universe:{label:'Битва вселенных',icon:Layers3},
+  openings:{label:'Битва опенингов',icon:Music2},
+} satisfies Record<Mode,{label:string;icon:typeof Shuffle}>;
+
+export function NextMatchControls({game,actor,disabled,act}:{
+  game:Omit<Game,'used'>;actor:number;disabled:boolean;act:(action:Action)=>void;
+}) {
+  const [expanded,setExpanded]=useState(false);
+  const choices=game.nextMode??game.ready.map(ready=>ready?game.mode:null);
+  const mine=choices[actor];
+  const theirs=choices[1-actor];
+
+  return <div className="next-match-controls">
+    <button className="button primary" disabled={disabled||mine===game.mode} onClick={()=>act({type:'rematch'})}>
+      <RotateCcw size={18}/> Реванш
+    </button>
+    <button className="button secondary" aria-expanded={expanded} aria-controls="next-match-modes" onClick={()=>setExpanded(!expanded)}>
+      <Layers3 size={18}/> Выбрать режим
+    </button>
+    <div id="next-match-modes" className="next-match-modes" role="group" aria-label="Режим следующего матча" hidden={!expanded}>
+      {(Object.keys(matchModes) as Mode[]).map(mode=>{
+        const {label,icon:Icon}=matchModes[mode];
+        return <button key={mode} className={`button ${mine===mode?'voted':'secondary'}`} aria-pressed={mine===mode}
+          disabled={disabled} onClick={()=>act({type:'change-mode',mode})}>
+          {mine===mode?<Check size={17}/>:<Icon size={17}/>} {label}
+        </button>;
+      })}
+    </div>
+    <div className="next-match-status" role="status">
+      {mine&&<p>Твой выбор — {matchModes[mine].label}.</p>}
+      {theirs&&<p>Соперник выбрал «{matchModes[theirs].label}» и ждёт тебя.</p>}
+      {mine&&!theirs&&<p>Ждём выбора соперника.</p>}
+      {expanded&&!mine&&!theirs&&<p>Матч начнётся, когда вы выберете один режим.</p>}
+    </div>
+  </div>;
+}
 
 export function RoundVotes({game,actor,disabled,act}:{
   game:Omit<Game,'used'>;actor:number;disabled:boolean;act:(action:Action)=>void;

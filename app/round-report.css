@@ -81,3 +81,23 @@
   .report-fighters { grid-template-columns: 1fr; }
   .round-report .verdict-kicker b { white-space: normal; font-size: .75rem; }
 }
+.next-match-controls {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 300px);
+  margin: 25px auto 10px;
+}
+
+.next-match-modes:not([hidden]) {
+  display: grid;
+  gap: 5px;
+  padding: 8px;
+  border: 1px solid #413449;
+  border-radius: 6px;
+  background: #201a27;
+}
+
+.next-match-status {
+  color: #cbb8d2;
+  font-size: 13px;
+}
