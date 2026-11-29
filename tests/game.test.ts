@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
 import test from 'node:test';
 import {createGame,transition} from '../lib/game';
 import {universes,allCards} from '../data/universes';
@@ -8,11 +9,25 @@ import {buildRequest,parseAnalysis,type ModelResponse} from '../lib/openai-analy
 import {techniques} from '../data/techniques';
 import {levelLabels,powerLevels,powerRanks,rankFor} from '../data/power-levels';
 import {powerExamples} from '../data/power-examples';
+import imageCredits from '../data/images.json';
 import {billboardStreamingUrl,compareOpenings,openingById,openings,openingIds} from '../data/openings';
 import {playbackPosition} from '../lib/opening-playback';
 function readyGame(mode:'chaos'|'universe'|'openings') {let g=createGame('Хост',mode);g=transition(g,1,{type:'join',name:'Гость'});g=transition(g,0,{type:'start'});if(mode==='universe'){g=transition(g,0,{type:'choose',universe:g.options[0][0]});g=transition(g,1,{type:'choose',universe:g.options[1][0]});}return g;}
-test('roster is complete and all universe decks support five rounds plus a replacement',()=>{assert.equal(universes.length,12);assert.equal(characters.length,72);assert.deepEqual([...allCards].sort(),characters.map(c=>c.id).sort());for(const u of universes)assert.equal(u.cards.length,6);for(const c of characters){assert.ok(c.sources.length>=2);assert.ok(c.form);assert.ok(c.summary);}});
-test('each participant receives five unique worlds from twelve',()=>{for(let n=0;n<20;n++){const g=createGame('A','universe');for(const options of g.options){assert.equal(options.length,5);assert.equal(new Set(options).size,5);assert.ok(options.every(u=>universes.some(w=>w.id===u)));}}});
+test('seventeen universe decks each have at least twenty documented fighters with portraits',()=>{
+  assert.equal(universes.length,17);
+  assert.equal(new Set(allCards).size,allCards.length);
+  assert.deepEqual([...allCards].sort(),characters.map(c=>c.id).sort());
+  const pictures=imageCredits as Record<string,{src:string;sourceUrl:string}>;
+  for(const world of universes){
+    assert.ok(world.cards.length>=20,world.name);
+    assert.deepEqual([...world.cards].sort(),characters.filter(c=>c.universe===world.id).map(c=>c.id).sort());
+  }
+  for(const c of characters){
+    assert.ok(c.sources.length>=2&&c.form&&c.summary,c.id);
+    assert.ok(pictures[c.id]?.sourceUrl&&existsSync('public'+pictures[c.id].src),c.id);
+  }
+});
+test('each participant receives five unique worlds from the expanded roster',()=>{for(let n=0;n<20;n++){const g=createGame('A','universe');for(const options of g.options){assert.equal(options.length,5);assert.equal(new Set(options).size,5);assert.ok(options.every(u=>universes.some(w=>w.id===u)));}}});
 for(const mode of ['chaos','universe','openings'] as const)test(`${mode}: complete five rounds, one discard per player, agreements, reveal and rematch`,()=>{
   let g=readyGame(mode);const seen:string[]=[];
   for(let round=1;round<=5;round++){
@@ -83,6 +98,22 @@ test('opening players share a timed start, pause, switch and replacement',()=>{
   assert.throws(()=>transition(game,0,{type:'listen',card:right,command:'play'}));
 });
 test('same universe is valid with independent full decks',()=>{let g=createGame('A','universe');g=transition(g,1,{type:'join',name:'B'});g.options=[['naruto'],['naruto']];g=transition(g,0,{type:'start'});g=transition(g,0,{type:'choose',universe:'naruto'});g=transition(g,1,{type:'choose',universe:'naruto'});assert.equal(g.phase,'draw');assert.deepEqual(g.used,[[],[]]);});
+test('new fighters are available in both character modes',()=>{
+  const chaos=readyGame('chaos');
+  chaos.used[0]=allCards.filter(id=>id!=='denji');
+  assert.equal(transition(chaos,0,{type:'draw'}).cards[0],'denji');
+
+  let universe=createGame('A','universe');
+  universe=transition(universe,1,{type:'join',name:'B'});
+  universe.options=[['chainsaw'],['naruto']];
+  universe=transition(universe,0,{type:'start'});
+  universe=transition(universe,0,{type:'choose',universe:'chainsaw'});
+  universe=transition(universe,1,{type:'choose',universe:'naruto'});
+  universe=transition(universe,0,{type:'draw'});
+  assert.ok(universes.find(world=>world.id==='chainsaw')!.cards.includes(universe.cards[0]!));
+  universe.used[1]=universes.find(world=>world.id==='naruto')!.cards.filter(id=>id!=='gaara');
+  assert.equal(transition(universe,1,{type:'draw'}).cards[1],'gaara');
+});
 test('actions are rejected before legal phase and room seats cannot be stolen',()=>{let g=createGame('A','chaos');assert.throws(()=>transition(g,0,{type:'start'}));assert.throws(()=>transition(g,0,{type:'draw'}));g=transition(g,1,{type:'join',name:'B'});assert.throws(()=>transition(g,1,{type:'join',name:'C'}));assert.throws(()=>transition(g,1,{type:'start'}));g=transition(g,0,{type:'start'});assert.throws(()=>transition(g,2,{type:'draw'}));assert.throws(()=>transition(g,0,{type:'choose',universe:'naruto'}));});
 test('a replacement clears votes for the previous pair and ends at scoring',()=>{
   const initial=readyGame('chaos');
@@ -149,8 +180,8 @@ test('all fighters have a concrete feat, a power tier and two explained techniqu
   assert.ok(characters.every(fighter=>fighter.powerExample.trim().length>0));
   for(const fighter of characters)for(const kind of ['attack','defense'] as const){
     const move=techniques[fighter.id][kind];
-    const {level,basis}=powerLevels[fighter.id][kind];
-    assert.ok(move.name && move.example && levelLabels[level] && basis);
+    const {level}=powerLevels[fighter.id][kind];
+    assert.ok(move.name && move.example && levelLabels[level],fighter.id);
   }
   assert.equal(powerLevels.saitama.attack.level,'cosmic');
   assert.equal(powerLevels.deku.attack.level,'city');

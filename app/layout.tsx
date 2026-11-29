@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { allCards, universes } from '../data/universes';
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "SHŌNEN CLASH — Твой персонаж. Твои аргументы.",
-  description: "Карточная арена для двоих. 12 аниме-вселенных, 72 бойца, пять раундов и один победитель. Решаете вы.",
+  description: `Карточная арена для двоих. ${universes.length} аниме-вселенных, ${allCards.length} бойцов и пять раундов.`,
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

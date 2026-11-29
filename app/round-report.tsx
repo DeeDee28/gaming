@@ -25,7 +25,11 @@ function FighterPowerRank({rank}:{rank:PowerRank}) {
   return <div className={`power-rank fighter-power-rank rank-${rank.toLowerCase()}`}><span>Общая сила</span><strong>{rank}</strong></div>;
 }
 
-export function FighterProfile({card,showRank=false}:{card:Card;showRank?:boolean}) {
+export function FighterProfile({card,showRank=false,techniquesAreVisible=false}:{card:Card;showRank?:boolean;techniquesAreVisible?:boolean}) {
+  const moves=techniques[card.id];
+  const feats=techniquesAreVisible
+    ? card.feats.filter(feat=>feat!==moves.attack.example&&feat!==moves.defense.example)
+    : card.feats;
   return <div className="fighter-profile">
     <div className="fighter-power-heading">
       <p className="dossier-form">{card.form}</p>
@@ -33,8 +37,7 @@ export function FighterProfile({card,showRank=false}:{card:Card;showRank?:boolea
     </div>
     <p>{card.intro}</p>
     <p className="fighter-scale"><strong>На что способен</strong>{card.powerExample}</p>
-    <h4>Что показал в бою</h4>
-    <ul>{card.feats.map(feat=><li key={feat}>{feat}</li>)}</ul>
+    {feats.length>0&&<><h4>Что показал в бою</h4><ul>{feats.map(feat=><li key={feat}>{feat}</li>)}</ul></>}
     {card.caveat&&<p className="profile-mechanics"><strong>Как работает форма.</strong> {card.caveat}</p>}
   </div>;
 }
@@ -106,7 +109,7 @@ export function RoundReport({code,token,round,cards,verdict,enabled}:{
     </div>}
     <div className="report-fighters">{(mirror?[cards[0]]:cards).map(card=><article key={card.id}>
       <header className="fighter-power-heading"><h3>{card.name}</h3><FighterPowerRank rank={card.powerRank}/></header>
-      <FighterProfile card={card}/><FighterTechniques id={card.id}/>
+      <FighterProfile card={card} techniquesAreVisible/><FighterTechniques id={card.id}/>
     </article>)}</div>
     <details><summary>Как читать уровни и ранги <ChevronDown size={15}/></summary>
       <p className="verdict-note">Тиры {powerRanks.join(', ')} идут от базового к высшему. Тир показывает общую боевую силу прайм-формы среди бойцов арены. В описаниях приёмов указаны показанные возможности и приблизительный масштаб, где его можно оценить.</p>
