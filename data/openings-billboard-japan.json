@@ -25,5 +25,13 @@
   "odd-future": {"weekly":{"rank":11,"date":"2018-05-21"}},
   "hana-ni-natte": {"weekly":{"rank":7,"date":"2024-01-22"},"annual":{"rank":20,"year":2024}},
   "souvenir": {"weekly":{"rank":14,"date":"2022-10-17"}},
-  "vivid-vice": {"weekly":{"rank":74,"date":"2021-02-01"}}
+  "vivid-vice": {"weekly":{"rank":74,"date":"2021-02-01"}},
+  "watch-me": {"weekly":{"rank":30,"date":"2025-06-02"}},
+  "run-sakamoto-run": {"weekly":{"rank":31,"date":"2025-02-03"}},
+  "kaiju-orb": {"weekly":{"rank":2,"date":"2025-03-10"},"annual":{"rank":12,"year":2025}},
+  "same-blue": {"weekly":{"rank":4,"date":"2024-10-21"},"annual":{"rank":69,"year":2025}},
+  "bow-and-arrow": {"weekly":{"rank":7,"date":"2025-02-10"},"annual":{"rank":36,"year":2025}},
+  "absolute-zero": {"weekly":{"rank":50,"date":"2024-07-08"}},
+  "hyakka-ryouran": {"weekly":{"rank":33,"date":"2025-04-07"}},
+  "shukufuku": {"weekly":{"rank":6,"date":"2022-10-17"},"annual":{"rank":13,"year":2023}}
 }

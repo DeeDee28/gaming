@@ -5,8 +5,8 @@ import billboardSnapshot from './openings-billboard-japan.json';
 import type { Source } from './types';
 
 export type OpeningRank = 'S' | 'A' | 'B' | 'C' | 'D' | 'F';
-type MusicRelease = { videoId:string; channel:string; kind:'mv'|'audio'|'lyrics'; views:number|null };
-type LastFmStats = { url:string; listeners:number; scrobbles:number };
+type MusicRelease = { videoId:string; channel:string; kind:'mv'|'audio'|'lyrics'; views:number|null; checkedOn?:string };
+type LastFmStats = { url:string; listeners:number; scrobbles:number; checkedOn?:string };
 type BillboardJapan = { weekly?: {rank:number;date:string}; annual?: {rank:number;year:number} };
 export type Opening = {
   id: string;

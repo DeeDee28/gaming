@@ -141,14 +141,14 @@ export function OpeningReport({cards}:{cards:[string,string]}) {
                 <strong>{opening.musicRelease.views===null?'Счётчик недоступен':formatCount.format(opening.musicRelease.views)}</strong>
                 <span className="opening-music-source">
                   <a href={watchUrl(opening.musicRelease.videoId)} target="_blank" rel="noreferrer">{musicReleaseLabels[opening.musicRelease.kind]} · {opening.musicRelease.channel}</a>
-                  {opening.musicRelease.views!==null&&<span>{viewSnapshotDate}</span>}
+                  {opening.musicRelease.views!==null&&<span>{opening.musicRelease.checkedOn??viewSnapshotDate}</span>}
                 </span>
               </li>
               {opening.lastFm ? <li>
                 <div className="opening-audience-label">Слушатели на Last.fm</div>
                 <strong>{formatCount.format(opening.lastFm.listeners)}</strong>
                 <div className="opening-audience-label">Записанные прослушивания · {formatCount.format(opening.lastFm.scrobbles)}</div>
-                <span className="opening-music-source"><a href={opening.lastFm.url} target="_blank" rel="noreferrer">Страница песни на Last.fm</a><span>{listenerSnapshotDate}</span></span>
+                <span className="opening-music-source"><a href={opening.lastFm.url} target="_blank" rel="noreferrer">Страница песни на Last.fm</a><span>{opening.lastFm.checkedOn??listenerSnapshotDate}</span></span>
               </li> : <li><div className="opening-audience-label">Last.fm · статистика записи недоступна</div></li>}
             </ul>
           </dd></div>
