@@ -33,5 +33,10 @@
   "bow-and-arrow": {"weekly":{"rank":7,"date":"2025-02-10"},"annual":{"rank":36,"year":2025}},
   "absolute-zero": {"weekly":{"rank":50,"date":"2024-07-08"}},
   "hyakka-ryouran": {"weekly":{"rank":33,"date":"2025-04-07"}},
-  "shukufuku": {"weekly":{"rank":6,"date":"2022-10-17"},"annual":{"rank":13,"year":2023}}
+  "shukufuku": {"weekly":{"rank":6,"date":"2022-10-17"},"annual":{"rank":13,"year":2023}},
+  "cold-night": {"weekly":{"rank":8,"date":"2026-02-16"},"annual":{"rank":59,"year":2026}},
+  "protect-the-light": {"weekly":{"rank":83,"date":"2025-10-27"}},
+  "saikai-hikaru": {"weekly":{"rank":31,"date":"2025-08-04"}},
+  "opening-extra-jjk": {"weekly":{"rank":2,"date":"2026-04-13"},"annual":{"rank":10,"year":2026}},
+  "ambivalent": {"weekly":{"rank":74,"date":"2024-04-08"}}
 }
