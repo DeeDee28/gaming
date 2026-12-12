@@ -12,6 +12,7 @@ import {powerExamples} from '../data/power-examples';
 import imageCredits from '../data/images.json';
 import {billboardStreamingUrl,compareOpenings,openingById,openings,openingIds} from '../data/openings';
 import {playbackPosition} from '../lib/opening-playback';
+import './vocal.test';
 function readyGame(mode:'chaos'|'universe'|'openings') {let g=createGame('Хост',mode);g=transition(g,1,{type:'join',name:'Гость'});g=transition(g,0,{type:'start'});if(mode==='universe'){g=transition(g,0,{type:'choose',universe:g.options[0][0]});g=transition(g,1,{type:'choose',universe:g.options[1][0]});}return g;}
 test('seventeen universe decks each have at least twenty documented fighters with portraits',()=>{
   assert.equal(universes.length,17);

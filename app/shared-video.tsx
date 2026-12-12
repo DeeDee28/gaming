@@ -5,7 +5,7 @@ import { ExternalLink, Volume2, VolumeX } from 'lucide-react';
 import { watchUrl, type Opening } from '../data/openings';
 import { playbackPosition, type Playback } from '../lib/opening-playback';
 
-type YouTubePlayer = {
+export type YouTubePlayer = {
   playVideo():void;
   pauseVideo():void;
   seekTo(seconds:number,allowSeekAhead:boolean):void;
@@ -26,7 +26,7 @@ type YouTubeApi = {
 type VideoWindow = Window & { YT?:YouTubeApi; onYouTubeIframeAPIReady?:()=>void };
 
 let apiRequest:Promise<YouTubeApi>|null=null;
-function loadYouTube() {
+export function loadYouTube() {
   const browser=window as VideoWindow;
   if(browser.YT?.Player) return Promise.resolve(browser.YT);
   if(apiRequest) return apiRequest;

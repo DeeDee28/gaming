@@ -23,7 +23,7 @@ export async function readBody(req:Request) {
 }
 function view(row:Row, actor:number) {
   const g=JSON.parse(row.state) as Game;
-  const { used, openingRotation, ...visible }=g;
+  const { used, openingRotation, duelScores, ...visible }=g;
   const latest=g.history.at(-1);
   const fights=g.mode!=='openings';
   return {code:row.code,version:row.version,actor,expiresAt:row.expires_at,serverNow:Date.now(),game:visible,verdict: (fights && g.phase==='reveal' && latest) ? communityVerdict(...latest.cards):null,

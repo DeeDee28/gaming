@@ -68,7 +68,7 @@ export function OpeningBoard({game,actor,clockOffset,disabled,act,onDiscard}:{
   const mayDiscard=['draw','debate'].includes(game.phase);
 
   const heading=game.phase==='draw'?'Вытяните опенинги':game.phase==='debate'?'Какой опенинг сильнее?':'Раунд решён';
-  const hint=game.phase==='draw'?`Опенинг тянет ${game.players[game.turn]!.name}.`:game.phase==='debate'?'Послушайте оба клипа. Чтобы засчитать очко, проголосуйте за одного победителя.':'Можно переслушать клипы и прочитать разбор ниже.';
+  const hint=game.phase==='draw'?`Опенинг тянет ${game.players[game.turn]!.name}.`:game.phase==='debate'?'Послушайте оба клипа. Проголосуйте за победителя или вызовите друг друга на вокальную дуэль.':'Можно переслушать клипы и прочитать разбор ниже.';
   return <section className="opening-stage" aria-label="Клипы текущего раунда">
     <div className="arena-heading"><h1>{heading}</h1><p>{hint}</p></div>
     {active&&<div className="opening-sync"><Radio size={18}/><span>{playing?'Смотрим вместе':completed?'Клип закончился':'Общая пауза'}</span><strong>{active.title}</strong></div>}

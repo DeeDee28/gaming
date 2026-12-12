@@ -3,14 +3,22 @@ import { compareOpenings, openingById, openingComparisonReasons } from '../data/
 import { drawOpening, type OpeningRotation } from './opening-draw';
 import { playbackPosition, type ListenCommand, type Playback } from './opening-playback';
 import { communityVerdict } from './verdict';
+import { scoreVocalTake, type VocalTake } from './vocal-score';
 export type Mode = 'chaos' | 'universe' | 'openings';
 export type Phase = 'waiting' | 'choose' | 'draw' | 'debate' | 'reveal' | 'finished';
 export type Player = { name: string; universe: UniverseId | null; discarded: boolean };
 type Vote = 0 | 1 | 'both';
-export type Round = { cards: [string, string]; winner: 0|1; decision?:'analysis'|'draw'; decisionNote?:string };
-export type Game = { mode: Mode; phase: Phase; players: [Player, Player | null]; round: number; turn: number; cards: [string | null, string | null]; scores: [number,number]; votes: [Vote | null,Vote | null]; ready: [boolean,boolean]; history: Round[]; used: [string[],string[]]; options: [UniverseId[],UniverseId[]]; playback?:Playback|null; nextMode?:[Mode|null,Mode|null]; openingRotation?: OpeningRotation };
-export type PublicGame = Omit<Game, 'used' | 'openingRotation'>;
-export type Action = { type: 'join' | 'start' | 'choose' | 'draw' | 'discard' | 'vote' | 'ready' | 'rematch' | 'change-mode' | 'listen'; name?: string; universe?: UniverseId; winner?: number | 'both'; card?:string; command?:ListenCommand; position?:number; mode?:Mode };
+export type Round = { cards: [string, string]; winner: 0|1; decision?:'analysis'|'draw'|'vocals'; decisionNote?:string; similarity?:[number,number] };
+export type VocalDuel = {
+  id: string;
+  challenger: 0 | 1;
+  status: 'offered' | 'singing';
+  submitted: [boolean, boolean];
+  tie?: number;
+};
+export type Game = { mode: Mode; phase: Phase; players: [Player, Player | null]; round: number; turn: number; cards: [string | null, string | null]; scores: [number,number]; votes: [Vote | null,Vote | null]; ready: [boolean,boolean]; history: Round[]; used: [string[],string[]]; options: [UniverseId[],UniverseId[]]; playback?:Playback|null; nextMode?:[Mode|null,Mode|null]; openingRotation?: OpeningRotation; duel?: VocalDuel; duelScores?: [number|null,number|null] };
+export type PublicGame = Omit<Game, 'used' | 'openingRotation' | 'duelScores'>;
+export type Action = { type: 'join' | 'start' | 'choose' | 'draw' | 'discard' | 'vote' | 'ready' | 'rematch' | 'change-mode' | 'listen' | 'challenge' | 'accept-duel' | 'cancel-duel' | 'sing'; name?: string; universe?: UniverseId; winner?: number | 'both'; card?:string; command?:ListenCommand; position?:number; mode?:Mode; duelId?:string; take?:VocalTake };
 
 function isMode(mode: unknown): mode is Mode {
   return mode==='chaos' || mode==='universe' || mode==='openings';
@@ -58,6 +66,59 @@ function decideFromAnalysis(mode:Mode,cards:[string,string]):Round {
   return {cards,winner,decision:'draw',decisionNote:'Разбор не выделил фаворита. Очко определил жребий.'};
 }
 
+function awardRound(game: Game, round: Round) {
+  game.scores[round.winner]++;
+  game.history.push(round);
+  game.phase = 'reveal';
+  game.ready = [false, false];
+  delete game.duel;
+  delete game.duelScores;
+  return game;
+}
+
+function vocalAction(game: Game, actor: 0 | 1, action: Action) {
+  if (game.mode !== 'openings' || game.phase !== 'debate' || !game.cards.every(Boolean)) {
+    throw new Error('Для дуэли нужны оба опенинга текущего раунда.');
+  }
+  const duel = game.duel;
+  if (action.type === 'challenge') {
+    if (duel) throw new Error('Вызов уже отправлен.');
+    game.duel = { id: crypto.randomUUID(), challenger: actor, status: 'offered', submitted: [false, false] };
+    return game;
+  }
+  if (!duel || action.duelId !== duel.id) throw new Error('Эта дуэль уже завершена.');
+  if (action.type === 'cancel-duel') {
+    delete game.duel;
+    delete game.duelScores;
+    return game;
+  }
+  if (action.type === 'accept-duel') {
+    if (duel.status !== 'offered' || actor === duel.challenger) throw new Error('Принять вызов может только соперник.');
+    duel.status = 'singing';
+    game.votes = [null, null];
+    game.playback = null;
+    game.duelScores = [null, null];
+    return game;
+  }
+  if (duel.status !== 'singing' || !game.duelScores || duel.submitted[actor] ||
+      action.card !== game.cards[actor] || !action.take) {
+    throw new Error('Эта попытка недоступна. Проверь свой опенинг.');
+  }
+  game.duelScores[actor] = scoreVocalTake(action.take);
+  duel.submitted[actor] = true;
+  const [left, right] = game.duelScores;
+  if (left === null || right === null) return game;
+  if (left === right) {
+    game.duel = { ...duel, id: crypto.randomUUID(), submitted: [false, false], tie: left };
+    game.duelScores = [null, null];
+    return game;
+  }
+  return awardRound(game, {
+    cards: game.cards as [string,string], winner: left > right ? 0 : 1,
+    decision: 'vocals', similarity: [left, right], decisionNote: 'Точнее повторил мелодию и ритм своего припева.',
+  });
+}
+
 export function transition(state: Game, actor: number, action: Action, now = Date.now()): Game {
   if (actor !== 0 && actor !== 1) throw new Error('Это действие доступно только игрокам.');
   const g = structuredClone(state);
@@ -66,6 +127,10 @@ export function transition(state: Game, actor: number, action: Action, now = Dat
     g.players[1]={name:cleanName(action.name),universe:null,discarded:false}; return g;
   }
   if(!g.players[actor]) throw new Error('Сначала присоединитесь к игре.');
+  if (action.type === 'challenge' || action.type === 'accept-duel' || action.type === 'cancel-duel' || action.type === 'sing') {
+    return vocalAction(g, actor, action);
+  }
+  if (g.duel?.status === 'singing') throw new Error('Сначала завершите дуэль или вернитесь к голосованию.');
   if(action.type==='listen') {
     const opening = action.card && openingById.get(action.card);
     if(g.mode!=='openings' || !['draw','debate','reveal'].includes(g.phase) || !opening || !g.cards.includes(opening.id)) throw new Error('Выберите опенинг из текущего раунда.');
@@ -103,6 +168,7 @@ export function transition(state: Game, actor: number, action: Action, now = Dat
   if(action.type==='discard') {
     if(!['draw','debate'].includes(g.phase) || !g.cards[actor] || g.players[actor]!.discarded) throw new Error('Заменить карту можно один раз за матч, до присуждения очка.');
     if(g.playback?.card===g.cards[actor]) g.playback=null;
+    delete g.duel;
     g.cards[actor]=draw(g,actor); g.players[actor]!.discarded=true; g.votes=[null,null]; return g;
   }
   if(action.type==='vote') {
@@ -111,8 +177,7 @@ export function transition(state: Game, actor: number, action: Action, now = Dat
     if(g.votes[0]!==null && g.votes[0]===g.votes[1]) {
       const cards=g.cards as [string,string];
       const round:Round=action.winner==='both'?decideFromAnalysis(g.mode,cards):{cards,winner:action.winner};
-      g.scores[round.winner]++; g.history.push(round);
-      g.phase='reveal'; g.ready=[false,false];
+      return awardRound(g, round);
     } return g;
   }
   if(action.type==='ready') {

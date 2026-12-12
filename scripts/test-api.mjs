@@ -37,8 +37,36 @@ for(const mode of ['chaos','universe','openings']){
       await act(0,{type:'discard'},400);await act(1,{type:'discard'});
       if(mode==='openings')assert.equal(state.game.playback,null);
     }
-    const agreed=round%2;await act(0,{type:'vote',winner:agreed});assert.equal(state.game.phase,'debate');assert.equal(state.verdict,null);
-    await act(1,{type:'vote',winner:agreed});assert.equal(state.game.phase,'reveal');if(mode==='openings')assert.equal(state.verdict,null);else assert.ok(state.verdict.title);assert.equal(state.game.scores.reduce((a,b)=>a+b),round);
+    if(mode==='openings' && round===2){
+      await act(1,{type:'challenge'});
+      const duelId=state.game.duel.id;
+      await act(0,{type:'accept-duel',duelId});
+      const notes=Array.from({length:80},(_,i)=>60+Math.floor(i/5)%7);
+      const music=notes.map(n=>'0'.repeat(n%12)+'f'+'0'.repeat(11-n%12)).join('');
+      const take={music,voice:notes.map(n=>4*n)};
+      const submit={type:'sing',duelId,card:state.game.cards[0],take};
+      await act(0,submit);
+      assert.equal(state.game.phase,'debate');
+      const other=(await request(path,undefined,tokens[1])).data.game;
+      for(const game of [state.game,other]){
+        assert.deepEqual(game.duel.submitted,[true,false]);
+        assert.ok(!('duelScores' in game));
+        assert.ok(!JSON.stringify(game).includes(music));
+        assert.equal(game.history.length,1);
+      }
+      await act(0,submit,400);
+      await act(1,{...submit,card:state.game.cards[1],take:{music,voice:notes.map(()=>240)}});
+      const result=state.game.history.at(-1);
+      assert.equal(result.decision,'vocals');
+      assert.equal(result.similarity[0],100);
+      assert.ok(result.similarity[1]<35);
+      assert.equal(result.winner,0);
+      assert.equal(state.game.duel,undefined);
+    }else{
+      const agreed=round%2;await act(0,{type:'vote',winner:agreed});assert.equal(state.game.phase,'debate');assert.equal(state.verdict,null);
+      await act(1,{type:'vote',winner:agreed});
+    }
+    assert.equal(state.game.phase,'reveal');if(mode==='openings')assert.equal(state.verdict,null);else assert.ok(state.verdict.title);assert.equal(state.game.scores.reduce((a,b)=>a+b),round);
     if(!state.analysisEnabled){
       const analysis=await request(path+'/analysis',{round},tokens[1]);
       assert.equal(analysis.status,200);

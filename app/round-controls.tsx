@@ -71,7 +71,7 @@ export function RoundVotes({game,actor,disabled,act}:{
 
 export function RoundResult({round,winnerName}:{round:Round;winnerName:string}) {
   return <div className="your-verdict"><Trophy size={25}/><div>
-    <small>{round.decision?'РЕШЕНИЕ АРЕНЫ':'ВАШЕ РЕШЕНИЕ'}</small>
+    <small>{round.decision==='vocals'?'ВОКАЛЬНАЯ ДУЭЛЬ':round.decision?'РЕШЕНИЕ АРЕНЫ':'ВАШЕ РЕШЕНИЕ'}</small>
     <h2>{winnerName} <span>+1</span></h2>
     <p>{round.decisionNote??'Вы согласовали победителя.'}</p>
   </div></div>;
