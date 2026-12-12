@@ -97,6 +97,67 @@ test('opening players share a timed start, pause, switch and replacement',()=>{
   assert.equal(game.playback,null);
   assert.throws(()=>transition(game,0,{type:'listen',card:right,command:'play'}));
 });
+
+test('opening draws favor a different franchise, artist and release period',()=>{
+  function against(first:string, candidates:string[]) {
+    const game=readyGame('openings');
+    game.cards=[first,null];
+    game.used=[[first],[]];
+    game.turn=1;
+    game.openingRotation={seen:openingIds.filter(id=>!candidates.includes(id)),recent:[first]};
+    return transition(game,1,{type:'draw'}).cards[1];
+  }
+  assert.equal(against('scar',['ranbu-no-melody','closer-naruto']),'closer-naruto');
+  assert.equal(against('manazashi',['kasukana-hana','closer-naruto']),'closer-naruto');
+  assert.equal(against('idol',['skirt-hotel','closer-naruto']),'closer-naruto');
+  assert.equal(against('scar',['ranbu-no-melody']),'ranbu-no-melody');
+});
+
+test('the room rotates through every opening across rematches and keeps replacements out of circulation',()=>{
+  let game=readyGame('openings');
+  const dealt:string[]=[];
+  function deal(actor:number,type:'draw'|'discard') {
+    game=transition(game,actor,{type});
+    const id=game.cards[actor]!;
+    assert.ok(!dealt.slice(-12).includes(id),id);
+    dealt.push(id);
+  }
+  while(dealt.length<openingIds.length+12) {
+    for(let round=1;round<=5;round++) {
+      const first=(round-1)%2;
+      deal(first,'draw');
+      deal(1-first,'draw');
+      if(round===1) {
+        deal(0,'discard');
+        deal(1,'discard');
+      }
+      game=transition(game,0,{type:'vote',winner:0});
+      game=transition(game,1,{type:'vote',winner:0});
+      game=transition(game,0,{type:'ready'});
+      game=transition(game,1,{type:'ready'});
+    }
+    game=transition(JSON.parse(JSON.stringify(game)),0,{type:'rematch'});
+    game=transition(game,1,{type:'rematch'});
+  }
+  assert.deepEqual(new Set(dealt.slice(0,openingIds.length)),new Set(openingIds));
+  assert.ok(dealt.length>openingIds.length);
+});
+
+test('older rooms keep previously dealt openings when leaving and returning to the mode',()=>{
+  let game=readyGame('openings');
+  game.used=[['idol','battlecry'],['scar']];
+  game.phase='finished';
+  game=transition(game,0,{type:'change-mode',mode:'chaos'});
+  game=transition(game,1,{type:'change-mode',mode:'chaos'});
+  assert.deepEqual(game.openingRotation?.seen,['idol','battlecry','scar']);
+  game.phase='finished';
+  game=transition(game,0,{type:'change-mode',mode:'openings'});
+  game=transition(game,1,{type:'change-mode',mode:'openings'});
+  game=transition(game,0,{type:'draw'});
+  assert.deepEqual(game.openingRotation?.seen,['idol','battlecry','scar',game.cards[0]]);
+  assert.equal(new Set(game.openingRotation?.seen).size,4);
+});
+
 test('same universe is valid with independent full decks',()=>{let g=createGame('A','universe');g=transition(g,1,{type:'join',name:'B'});g.options=[['naruto'],['naruto']];g=transition(g,0,{type:'start'});g=transition(g,0,{type:'choose',universe:'naruto'});g=transition(g,1,{type:'choose',universe:'naruto'});assert.equal(g.phase,'draw');assert.deepEqual(g.used,[[],[]]);});
 test('new fighters are available in both character modes',()=>{
   const chaos=readyGame('chaos');

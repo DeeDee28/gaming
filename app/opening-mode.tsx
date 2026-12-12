@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Clapperboard, ExternalLink, Headphones, Music2, Pause, Play, Radio, RotateCcw, Sparkles } from 'lucide-react';
 import { billboardStreamingUrl, compareOpenings, listenerSnapshotDate, musicReleaseLabels, openingById, openingComparisonReasons, thumbnailUrl, viewSnapshotDate, watchUrl } from '../data/openings';
-import type { Action, Game } from '../lib/game';
+import type { Action, PublicGame } from '../lib/game';
 import { playbackPosition } from '../lib/opening-playback';
 import { SourceLinks } from './round-report';
 import { SharedVideo } from './shared-video';
@@ -48,7 +48,7 @@ function SharedSeek({position,duration,disabled,onSeek}:{position:number;duratio
 }
 
 export function OpeningBoard({game,actor,clockOffset,disabled,act,onDiscard}:{
-  game:Omit<Game,'used'>;actor:number;clockOffset:number;disabled:boolean;act:(action:Action)=>void;onDiscard:()=>void;
+  game:PublicGame;actor:number;clockOffset:number;disabled:boolean;act:(action:Action)=>void;onDiscard:()=>void;
 }) {
   const [tick,setTick]=useState(()=>Date.now());
   const [volume,setVolume]=useState(0);

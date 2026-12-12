@@ -1,5 +1,6 @@
 import { allCards, universes, type UniverseId } from '../data/universes';
-import { compareOpenings, openingById, openingComparisonReasons, openingIds } from '../data/openings';
+import { compareOpenings, openingById, openingComparisonReasons } from '../data/openings';
+import { drawOpening, type OpeningRotation } from './opening-draw';
 import { playbackPosition, type ListenCommand, type Playback } from './opening-playback';
 import { communityVerdict } from './verdict';
 export type Mode = 'chaos' | 'universe' | 'openings';
@@ -7,7 +8,8 @@ export type Phase = 'waiting' | 'choose' | 'draw' | 'debate' | 'reveal' | 'finis
 export type Player = { name: string; universe: UniverseId | null; discarded: boolean };
 type Vote = 0 | 1 | 'both';
 export type Round = { cards: [string, string]; winner: 0|1; decision?:'analysis'|'draw'; decisionNote?:string };
-export type Game = { mode: Mode; phase: Phase; players: [Player, Player | null]; round: number; turn: number; cards: [string | null, string | null]; scores: [number,number]; votes: [Vote | null,Vote | null]; ready: [boolean,boolean]; history: Round[]; used: [string[],string[]]; options: [UniverseId[],UniverseId[]]; playback?:Playback|null; nextMode?:[Mode|null,Mode|null] };
+export type Game = { mode: Mode; phase: Phase; players: [Player, Player | null]; round: number; turn: number; cards: [string | null, string | null]; scores: [number,number]; votes: [Vote | null,Vote | null]; ready: [boolean,boolean]; history: Round[]; used: [string[],string[]]; options: [UniverseId[],UniverseId[]]; playback?:Playback|null; nextMode?:[Mode|null,Mode|null]; openingRotation?: OpeningRotation };
+export type PublicGame = Omit<Game, 'used' | 'openingRotation'>;
 export type Action = { type: 'join' | 'start' | 'choose' | 'draw' | 'discard' | 'vote' | 'ready' | 'rematch' | 'change-mode' | 'listen'; name?: string; universe?: UniverseId; winner?: number | 'both'; card?:string; command?:ListenCommand; position?:number; mode?:Mode };
 
 function isMode(mode: unknown): mode is Mode {
@@ -29,8 +31,14 @@ export function createGame(name: string, mode: Mode): Game {
   return { mode, phase: 'waiting', players: [{name:cleanName(name),universe:null,discarded:false},null], round:1,turn:0,cards:[null,null],scores:[0,0],votes:[null,null],ready:[false,false],history:[],used:[[],[]],options:[shuffle(universes.map(u=>u.id)).slice(0,5),shuffle(universes.map(u=>u.id)).slice(0,5)] };
 }
 function draw(g: Game, actor: number): string {
+  if(g.mode==='openings') {
+    const { id, rotation } = drawOpening(g.openingRotation, g.used.flat(), g.cards[1-actor]);
+    g.openingRotation = rotation;
+    g.used[actor].push(id);
+    return id;
+  }
   const universe = g.players[actor]?.universe;
-  const pool = g.mode==='openings' ? openingIds : g.mode==='chaos' ? allCards : universes.find(u=>u.id===universe)?.cards ?? [];
+  const pool = g.mode==='chaos' ? allCards : universes.find(u=>u.id===universe)?.cards ?? [];
   const used = g.mode==='universe' ? g.used[actor] : g.used.flat();
   const available = pool.filter(id=>!used.includes(id));
   if (!available.length) throw new Error('В колоде закончились карты.');
@@ -128,6 +136,11 @@ export function transition(state: Game, actor: number, action: Action, now = Dat
     const fresh=createGame(g.players[0].name,mode);
     fresh.players[1]={name:g.players[1]!.name,universe:null,discarded:false};
     fresh.phase=mode==='universe'?'choose':'draw';
+    if(g.openingRotation) fresh.openingRotation=g.openingRotation;
+    else if(g.mode==='openings') {
+      const played=g.used.flat();
+      fresh.openingRotation={seen:played,recent:played};
+    }
     return fresh;
   }
   throw new Error('Неизвестное действие.');

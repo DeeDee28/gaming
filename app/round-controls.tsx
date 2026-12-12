@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Check, Layers3, Music2, RotateCcw, Scale, Shuffle, Trophy } from 'lucide-react';
-import type { Action, Game, Mode, Round } from '../lib/game';
+import type { Action, PublicGame, Mode, Round } from '../lib/game';
 
 const matchModes={
   chaos:{label:'Мультивселенная',icon:Shuffle},
@@ -11,7 +11,7 @@ const matchModes={
 } satisfies Record<Mode,{label:string;icon:typeof Shuffle}>;
 
 export function NextMatchControls({game,actor,disabled,act}:{
-  game:Omit<Game,'used'>;actor:number;disabled:boolean;act:(action:Action)=>void;
+  game:PublicGame;actor:number;disabled:boolean;act:(action:Action)=>void;
 }) {
   const [expanded,setExpanded]=useState(false);
   const choices=game.nextMode??game.ready.map(ready=>ready?game.mode:null);
@@ -44,7 +44,7 @@ export function NextMatchControls({game,actor,disabled,act}:{
 }
 
 export function RoundVotes({game,actor,disabled,act}:{
-  game:Omit<Game,'used'>;actor:number;disabled:boolean;act:(action:Action)=>void;
+  game:PublicGame;actor:number;disabled:boolean;act:(action:Action)=>void;
 }) {
   const myVote=game.votes[actor];
   const theirVote=game.votes[1-actor];

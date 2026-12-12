@@ -44,7 +44,7 @@ for(const mode of ['chaos','universe','openings']){
       assert.equal(analysis.status,200);
       assert.equal(analysis.data.status,state.game.cards[0]===state.game.cards[1]?'mirror':'disabled');
     }
-    const reconnected=await request(path,undefined,tokens[1]);assert.deepEqual(reconnected.data.game,state.game);assert.equal(reconnected.data.actor,1);assert.ok(!('used' in state.game));assert.ok(!('host_token' in state));
+    const reconnected=await request(path,undefined,tokens[1]);assert.deepEqual(reconnected.data.game,state.game);assert.equal(reconnected.data.actor,1);assert.ok(!('used' in state.game));assert.ok(!('openingRotation' in state.game));assert.ok(!('host_token' in state));
     // Both participants submit the same known version: one must retry, never double count.
     const version=state.version;
     const simultaneous=await Promise.all(tokens.map(secret=>request(path,{type:'ready',version},secret)));

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Swords, Layers3, Shuffle, Plus, Copy, Check, X, RotateCcw, Trophy, BookOpen, Users, Link2, Search, Shield, Sparkles, CircleHelp, LogOut, Music2 } from 'lucide-react';
 import { smallestUniverseDeck, universes } from '../data/universes';
 import type { Character } from '../data/types';
-import type { Game, Mode, Action } from '../lib/game';
+import type { PublicGame, Mode, Action } from '../lib/game';
 import type { Verdict } from '../lib/verdict';
 import { battleRules } from '../lib/battle-rules';
 import { FighterProfile, RoundReport, SourceLinks } from './round-report';
@@ -14,7 +14,7 @@ import images from '../data/images.json';
 import portraitFocus from '../data/portrait-focus.json';
 import './round-report.css';
 type Card = Omit<Character,'rating'>;
-type Room = {code:string;version:number;actor:number;expiresAt:number;serverNow:number;clockOffset?:number;game:Omit<Game,'used'>;verdict:Verdict|null;historyVerdicts:Verdict[];analysisEnabled:boolean};
+type Room = {code:string;version:number;actor:number;expiresAt:number;serverNow:number;clockOffset?:number;game:PublicGame;verdict:Verdict|null;historyVerdicts:Verdict[];analysisEnabled:boolean};
 const picture=(id:string)=>(images as Record<string,{src:string}>)[id]?.src || `/characters/${id}.jpg`;
 function Portrait({card,framed=false}:{card:Card;framed?:boolean}) {
   const [failedId,setFailedId]=useState<string>();
