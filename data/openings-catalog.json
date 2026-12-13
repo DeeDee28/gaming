@@ -4838,5 +4838,1305 @@
         "url": "https://www.youtube.com/watch?v=g9MbO7FIJ6o"
       }
     ]
+  },
+  {
+    "id": "tank-op",
+    "title": "Tank!",
+    "artist": "SEATBELTS",
+    "anime": "Cowboy Bebop",
+    "season": "Опенинг",
+    "year": 1998,
+    "videoId": "mitYwJ83TaE",
+    "channel": "Netflix Japan",
+    "durationSeconds": 106,
+    "rank": "S",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Цветные поля, силуэты и крупная типографика соединяют оформление джазовой пластинки с монтажом погони.",
+    "series": "Спайк и команда «Бибопа» ловят преступников в космосе и постоянно живут на грани банкротства.",
+    "aura": {
+      "label": "Джаз с ордером на арест",
+      "explanation": "Духовые и ударные сами объявляют погоню. Достаточно первых нот, чтобы захотелось проверить, нет ли за тобой охотника за головами.",
+      "score": 10
+    },
+    "sources": [
+      {
+        "title": "Заставка · Netflix Japan",
+        "url": "https://www.youtube.com/watch?v=mitYwJ83TaE"
+      },
+      {
+        "title": "Полный музыкальный релиз · SEATBELTS - Topic",
+        "url": "https://www.youtube.com/watch?v=UFFa0QoHWvE"
+      }
+    ]
+  },
+  {
+    "id": "hello-world",
+    "title": "Hello,world!",
+    "artist": "BUMP OF CHICKEN",
+    "anime": "Blood Blockade Battlefront",
+    "season": "Сезон 1 · опенинг",
+    "year": 2015,
+    "videoId": "0nkJ8wPseSM",
+    "channel": "TOHO animation チャンネル",
+    "durationSeconds": 90,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Заставка бьёт по темпу гитарного рока, показывая Лео и бойцов «Либры» среди жителей и чудовищ города.",
+    "series": "Фотограф Леонардо получает сверхъестественное зрение и попадает в город, где люди соседствуют с существами из другого мира.",
+    "aura": {
+      "label": "Кофе посреди портала",
+      "explanation": "Гитарный ритм несётся вперёд, а вокал сохраняет теплоту. Даже если вокруг открылся портал, это всё ещё твой район.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · TOHO animation チャンネル",
+        "url": "https://www.youtube.com/watch?v=0nkJ8wPseSM"
+      },
+      {
+        "title": "Полный музыкальный релиз · BUMP OF CHICKEN",
+        "url": "https://www.youtube.com/watch?v=rOU4YiuaxAM"
+      },
+      {
+        "title": "Тема на сайте сериала",
+        "url": "https://kekkaisensen.com/1st/products/music/index.html"
+      }
+    ]
+  },
+  {
+    "id": "fake-town",
+    "title": "fake town baby",
+    "artist": "UNISON SQUARE GARDEN",
+    "anime": "Blood Blockade Battlefront & Beyond",
+    "season": "Сезон 2 · опенинг",
+    "year": 2017,
+    "videoId": "_16vOCt-sYk",
+    "channel": "Crunchyroll",
+    "durationSeconds": 89,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Рваные гитарные акценты подхватывают монтаж встреч, улиц и сцен с командой «Либра».",
+    "series": "Леонардо и «Либра» продолжают разбираться с происшествиями Хеллсалемс-Лота.",
+    "aura": {
+      "label": "Город танцует на бегу",
+      "explanation": "Синкопы, скороговорка и яркий припев дают ровно столько времени, чтобы перепрыгнуть такси и попасть в такт.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · Crunchyroll",
+        "url": "https://www.youtube.com/watch?v=_16vOCt-sYk"
+      },
+      {
+        "title": "Полный музыкальный релиз · unisonsgofficial",
+        "url": "https://www.youtube.com/watch?v=9AGMvhn__XU"
+      }
+    ]
+  },
+  {
+    "id": "spice-destination",
+    "title": "Tabi no Yukue",
+    "artist": "Hana Hope",
+    "anime": "Spice and Wolf: Merchant Meets the Wise Wolf",
+    "season": "Опенинг 1",
+    "year": 2024,
+    "videoId": "IRL1jSmfIKU",
+    "channel": "TOHO animation チャンネル",
+    "durationSeconds": 90,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Дорожные планы и широкие пейзажи сменяются в темпе спокойной поп-мелодии Hana Hope.",
+    "series": "Купец Лоуренс везёт волчицу Холо на север. На жизнь им приходится зарабатывать сделками и переговорами.",
+    "aura": {
+      "label": "Торговый маршрут с хорошим прогнозом",
+      "explanation": "Мягкое вступление и раскрывающийся вокал превращают простую поездку в обещание хорошей истории.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · TOHO animation チャンネル",
+        "url": "https://www.youtube.com/watch?v=IRL1jSmfIKU"
+      },
+      {
+        "title": "Полный музыкальный релиз · Hana Hope",
+        "url": "https://www.youtube.com/watch?v=dnBMG2PgHNE"
+      },
+      {
+        "title": "Тема на сайте сериала",
+        "url": "https://spice-and-wolf.com/music/opening.html"
+      }
+    ]
+  },
+  {
+    "id": "spice-sign",
+    "title": "Sign",
+    "artist": "Aimer",
+    "anime": "Spice and Wolf: Merchant Meets the Wise Wolf",
+    "season": "Опенинг 2",
+    "year": 2024,
+    "videoId": "w2v9imRQeaI",
+    "channel": "TOHO animation チャンネル",
+    "durationSeconds": 90,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Крупные планы Холо и Лоуренса чередуются с видами дороги. Голос Aimer связывает монтаж без быстрой смены кадров.",
+    "series": "Во второй части путешествия герои сталкиваются с новыми торговыми правилами и решают, чего ждут друг от друга.",
+    "aura": {
+      "label": "Место рядом в повозке",
+      "explanation": "Тихий куплет и широкий припев Aimer дают дороге ощущение дома. Вы бы ещё за одной деревней остановились.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · TOHO animation チャンネル",
+        "url": "https://www.youtube.com/watch?v=w2v9imRQeaI"
+      },
+      {
+        "title": "Полный музыкальный релиз · Aimer Official YouTube Channel",
+        "url": "https://www.youtube.com/watch?v=OnEKOt2RtR8"
+      }
+    ]
+  },
+  {
+    "id": "hell-baki",
+    "title": "Treasure Pleasure",
+    "artist": "GRANRODEO",
+    "anime": "Baki Hanma",
+    "season": "Сезон 1 · опенинг",
+    "year": 2021,
+    "videoId": "J-jfcYtG9b8",
+    "channel": "TMSアニメ公式チャンネル",
+    "durationSeconds": 90,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Тяжёлый рифф подчёркивает позы и удары, а крупные планы мышц работают почти как отдельный монтажный инструмент.",
+    "series": "Баки ищет соперников мирового класса, чтобы однажды превзойти отца.",
+    "aura": {
+      "label": "Разминка уже выглядит нелегально",
+      "explanation": "Плотные гитары и резкие вокальные акценты звучат так, будто турнир начался ещё в коридоре.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · TMSアニメ公式チャンネル",
+        "url": "https://www.youtube.com/watch?v=J-jfcYtG9b8"
+      },
+      {
+        "title": "Полный музыкальный релиз · GRANRODEO",
+        "url": "https://www.youtube.com/watch?v=aul9RWoyJY0"
+      },
+      {
+        "title": "Анонс заставки",
+        "url": "https://baki-30th.com/news/hanmabaki-anime-op/"
+      }
+    ]
+  },
+  {
+    "id": "boyz-wind",
+    "title": "BOYZ",
+    "artist": "SixTONES",
+    "anime": "WIND BREAKER",
+    "season": "Сезон 2 · опенинг",
+    "year": 2025,
+    "videoId": "AWlUVr7Du04",
+    "channel": "アニプレックス チャンネル",
+    "durationSeconds": 90,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Монтаж переключается между бойцами, когда SixTONES передают друг другу партии, и собирает их в общих планах.",
+    "series": "Харука Сакура и ученики Фурин защищают район. Во втором сезоне у их команды появляются новые противники.",
+    "aura": {
+      "label": "Улица встала в строй",
+      "explanation": "Плотный бит и смена вокалов дают ощущение выхода всей команды на один площадной ритм.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · アニプレックス チャンネル",
+        "url": "https://www.youtube.com/watch?v=AWlUVr7Du04"
+      },
+      {
+        "title": "Полный музыкальный релиз · SixTONES",
+        "url": "https://www.youtube.com/watch?v=jUUmJCXtFl0"
+      }
+    ]
+  },
+  {
+    "id": "spark-again",
+    "title": "SPARK-AGAIN",
+    "artist": "Aimer",
+    "anime": "Fire Force",
+    "season": "Сезон 2 · опенинг 1",
+    "year": 2020,
+    "videoId": "5cAXZQgiw_k",
+    "channel": "炎炎ノ消防隊",
+    "durationSeconds": 98,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Рок-гитара и тёмный вокал сопровождают вспышки огня и быстрые смены персонажей.",
+    "series": "Отряд Синры расследует причины самовозгорания людей, пока евангелисты расширяют свою сеть.",
+    "aura": {
+      "label": "Искра бегает быстрее пожарных",
+      "explanation": "Упругий ритм и подъём голоса Aimer делают даже перебивки на крупные планы похожими на разбег перед ударом.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · 炎炎ノ消防隊",
+        "url": "https://www.youtube.com/watch?v=5cAXZQgiw_k"
+      },
+      {
+        "title": "Полный музыкальный релиз · Aimer Official YouTube Channel",
+        "url": "https://www.youtube.com/watch?v=dZ0Jt1zYj7g"
+      },
+      {
+        "title": "Сингл на сайте Sony Music",
+        "url": "https://www.sonymusic.co.jp/artist/aimer/info/520537"
+      }
+    ]
+  },
+  {
+    "id": "torch-libera",
+    "title": "Torch of Liberty",
+    "artist": "KANA-BOON",
+    "anime": "Fire Force",
+    "season": "Сезон 2 · опенинг 2",
+    "year": 2020,
+    "videoId": "ZfFmJVHeQkY",
+    "channel": "炎炎ノ消防隊",
+    "durationSeconds": 94,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Партии KANA-BOON задают ритм смене боевых сцен и портретов участников расследования.",
+    "series": "Во второй половине сезона команда узнаёт больше о связи Адоллы с катастрофами прошлого.",
+    "aura": {
+      "label": "Эстафета с огнетушителем",
+      "explanation": "Быстрый гитарный ход и ясный припев дают зрителю простой сигнал. Пора бежать вместе с отрядом.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · 炎炎ノ消防隊",
+        "url": "https://www.youtube.com/watch?v=ZfFmJVHeQkY"
+      },
+      {
+        "title": "Полный музыкальный релиз · KANA-BOON Official YouTube Channel",
+        "url": "https://www.youtube.com/watch?v=oaPstRhoYLE"
+      }
+    ]
+  },
+  {
+    "id": "period-fma",
+    "title": "Period",
+    "artist": "CHEMISTRY",
+    "anime": "Fullmetal Alchemist: Brotherhood",
+    "season": "Опенинг 4",
+    "year": 2010,
+    "videoId": "4Up_PorgwYU",
+    "channel": "KSM Anime",
+    "durationSeconds": 91,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Вокальный дуэт CHEMISTRY задаёт длинные фразы, поверх которых заставка быстро распределяет внимание между героями.",
+    "series": "Эд и Ал узнают, как планы гомункулов связаны с Амэстрисом, и ищут союзников к Обещанному дню.",
+    "aura": {
+      "label": "Отсчёт до обещанного дня",
+      "explanation": "Два голоса сходятся на припеве так, как участники коалиции собираются в одной точке перед финальным боем.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · KSM Anime",
+        "url": "https://www.youtube.com/watch?v=4Up_PorgwYU"
+      },
+      {
+        "title": "Полный музыкальный релиз · CHEMISTRY Official YouTube Channel",
+        "url": "https://www.youtube.com/watch?v=xslAjvvlJkE"
+      }
+    ]
+  },
+  {
+    "id": "golden-time-fma",
+    "title": "Golden Time Lover",
+    "artist": "Sukima Switch",
+    "anime": "Fullmetal Alchemist: Brotherhood",
+    "season": "Опенинг 3",
+    "year": 2009,
+    "videoId": "UYfa1Iwt0UA",
+    "channel": "KSM Anime",
+    "durationSeconds": 90,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Дробный ритм партии Sukima Switch хорошо держит плотную смену взглядов и боевых кадров.",
+    "series": "Братьям приходится выбирать, кому доверять, когда конфликт с гомункулами затрагивает военных и новые фракции.",
+    "aura": {
+      "label": "Ва-банк до завтрака",
+      "explanation": "Плотное фортепиано и речитативная подача держат ощущение риска. Припев уходит в размах, как ставка на всё.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · KSM Anime",
+        "url": "https://www.youtube.com/watch?v=UYfa1Iwt0UA"
+      },
+      {
+        "title": "Полный музыкальный релиз · SukimaSwitchVEVO",
+        "url": "https://www.youtube.com/watch?v=0iAF8TJAqp4"
+      }
+    ]
+  },
+  {
+    "id": "hologram-fma",
+    "title": "Hologram",
+    "artist": "NICO Touches the Walls",
+    "anime": "Fullmetal Alchemist: Brotherhood",
+    "season": "Опенинг 2",
+    "year": 2009,
+    "videoId": "8CpQkOXm2q0",
+    "channel": "KSM Anime",
+    "durationSeconds": 92,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Чистый гитарный вход оставляет место для пейзажей, затем монтаж переключается на движение героев.",
+    "series": "Элрики продолжают искать философский камень и всё лучше понимают цену, которую пришлось бы за него заплатить.",
+    "aura": {
+      "label": "Карта с незаполненными краями",
+      "explanation": "Светлый гитарный рисунок и быстрый припев дают чувство, что двое братьев могут исправить больше, чем рассчитывали.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · KSM Anime",
+        "url": "https://www.youtube.com/watch?v=8CpQkOXm2q0"
+      },
+      {
+        "title": "Полный музыкальный релиз · NICO Touches the Walls - Topic",
+        "url": "https://www.youtube.com/watch?v=o71vyLnNtBo"
+      }
+    ]
+  },
+  {
+    "id": "connect-madoka",
+    "title": "Connect",
+    "artist": "ClariS",
+    "anime": "Puella Magi Madoka Magica",
+    "season": "Опенинг · TV Edition",
+    "year": 2025,
+    "videoId": "UmxpKC6F53A",
+    "channel": "アニプレックス チャンネル",
+    "durationSeconds": 90,
+    "rank": "S",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Голоса дуэта и светлый припев соединены с образами школьниц и превращений. В колоде монтаж версии TV Edition.",
+    "series": "Мадока получает предложение стать волшебницей и узнаёт, что желание связано с опасной обязанностью.",
+    "aura": {
+      "label": "Очень яркое предупреждение",
+      "explanation": "Поп-припев ClariS обещает лёгкий взлёт, хотя символы и смена образов подсказывают, что цена сделки ещё всплывёт.",
+      "score": 10
+    },
+    "sources": [
+      {
+        "title": "Заставка · アニプレックス チャンネル",
+        "url": "https://www.youtube.com/watch?v=UmxpKC6F53A"
+      },
+      {
+        "title": "Полный музыкальный релиз · ClariS Official YouTube Channel",
+        "url": "https://www.youtube.com/watch?v=eNvD-D6Gw6c"
+      }
+    ]
+  },
+  {
+    "id": "only-railgun",
+    "title": "only my railgun",
+    "artist": "fripSide",
+    "anime": "A Certain Scientific Railgun",
+    "season": "Сезон 1 · опенинг 1",
+    "year": 2009,
+    "videoId": "NOt2qxWtBv0",
+    "channel": "NBCUniversal Anime/Music",
+    "durationSeconds": 90,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Электронный рисунок fripSide сопровождает городские планы и смену спокойных сцен на действия Микото.",
+    "series": "Микото Мисака и её друзья разбираются с происшествиями в Академгородке, где учёные развивают способности школьников.",
+    "aura": {
+      "label": "Короткое замыкание города",
+      "explanation": "Ударный синтезатор и резкий подъём к припеву подходят героине, которая умеет разогнать монету сильнее пушки.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · NBCUniversal Anime/Music",
+        "url": "https://www.youtube.com/watch?v=NOt2qxWtBv0"
+      },
+      {
+        "title": "Полный музыкальный релиз · fripSide Official YouTube Channel",
+        "url": "https://www.youtube.com/watch?v=cFqaN3vgxLc"
+      }
+    ]
+  },
+  {
+    "id": "railgun-final",
+    "title": "final phase",
+    "artist": "fripSide",
+    "anime": "A Certain Scientific Railgun T",
+    "season": "Сезон 3 · опенинг 1",
+    "year": 2020,
+    "videoId": "jPq5elJBwmo",
+    "channel": "NBCUniversal Anime/Music",
+    "durationSeconds": 90,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Синтезаторы fripSide удерживают единый ритм между школьным ансамблем героев и вспышками способностей.",
+    "series": "В начале третьего сезона спортивный фестиваль Академгородка становится прикрытием для опытов над учениками.",
+    "aura": {
+      "label": "Наука сорвалась с цепи",
+      "explanation": "Короткие электронные такты держат темп, пока голос растёт к припеву. Даже школьный фестиваль здесь легко превращается в спецоперацию.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · NBCUniversal Anime/Music",
+        "url": "https://www.youtube.com/watch?v=jPq5elJBwmo"
+      },
+      {
+        "title": "Полный музыкальный релиз · fripSide Official YouTube Channel",
+        "url": "https://www.youtube.com/watch?v=gQ91NaeO2To"
+      }
+    ]
+  },
+  {
+    "id": "go-ghost",
+    "title": "GO GHOST",
+    "artist": "King Gnu",
+    "anime": "The Ghost in the Shell",
+    "season": "Опенинг",
+    "year": 2026,
+    "videoId": "FhzaLI_Npg8",
+    "channel": "Ghost in the Shell Official Channel",
+    "durationSeconds": 90,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Вступление с напряжённым ритмом вводит оперативников Девятого отдела, короткие склейки передают их движение и погоню.",
+    "series": "Новая экранизация возвращает Мотоко Кусанаги и Девятый отдел к расследованиям в мире кибернетики.",
+    "aura": {
+      "label": "Слежка с хорошим басом",
+      "explanation": "Движение баса и многослойный вокал King Gnu держат чувство, что камера знает о тебе чуть больше, чем ты о ней.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · Ghost in the Shell Official Channel",
+        "url": "https://www.youtube.com/watch?v=FhzaLI_Npg8"
+      },
+      {
+        "title": "Полный музыкальный релиз · King Gnu official YouTube channel",
+        "url": "https://www.youtube.com/watch?v=PmkN1iH4Ci4"
+      },
+      {
+        "title": "Анонс заставки",
+        "url": "https://www.theghostintheshell-anime.jp/en/news/article/?id=23863"
+      }
+    ]
+  },
+  {
+    "id": "inner-universe",
+    "title": "Inner Universe",
+    "artist": "Origa",
+    "anime": "Ghost in the Shell: Stand Alone Complex",
+    "season": "Сезон 1 · опенинг",
+    "year": 2002,
+    "videoId": "xNkmz_sF-tE",
+    "channel": "Ghost in the Shell Official Channel",
+    "durationSeconds": 90,
+    "rank": "S",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Компьютерная графика заставки подчёркивает дистанцию между телом и сетью. Электроника Ёко Канно и голос Origa работают на тот же контраст.",
+    "series": "Первый сезон Stand Alone Complex следит за Девятым отделом и расследованием дела Смеющегося человека.",
+    "aura": {
+      "label": "Потерянный сигнал в сети",
+      "explanation": "Длинные вокальные фразы Origa и механический ритм одновременно звучат человечески и чуждо. Начинаешь подозревать собственное отражение.",
+      "score": 10
+    },
+    "sources": [
+      {
+        "title": "Заставка · Ghost in the Shell Official Channel",
+        "url": "https://www.youtube.com/watch?v=xNkmz_sF-tE"
+      },
+      {
+        "title": "Полный музыкальный релиз · FlyingDog",
+        "url": "https://www.youtube.com/watch?v=fQonz5TXtPo"
+      }
+    ]
+  },
+  {
+    "id": "rise-sac",
+    "title": "rise",
+    "artist": "Origa",
+    "anime": "Ghost in the Shell: S.A.C. 2nd GIG",
+    "season": "Сезон 2 · опенинг",
+    "year": 2004,
+    "videoId": "WjLZvsRwqDQ",
+    "channel": "Ghost in the Shell Official Channel",
+    "durationSeconds": 90,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Монтаж показывает состав Девятого отдела и его технику. Сильные удары и протяжный вокал дают смене кадров масштаб.",
+    "series": "Во втором сезоне Мотоко и команда выходят на дело «Индивидуальных одиннадцати» и политический конфликт вокруг беженцев.",
+    "aura": {
+      "label": "Оперативный режим",
+      "explanation": "Ритм идёт вперёд почти строем. Когда поверх него входит голос Origa, заставка звучит как выход на большую операцию.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · Ghost in the Shell Official Channel",
+        "url": "https://www.youtube.com/watch?v=WjLZvsRwqDQ"
+      },
+      {
+        "title": "Полный музыкальный релиз · FlyingDog",
+        "url": "https://www.youtube.com/watch?v=HlYk680Jt00"
+      }
+    ]
+  },
+  {
+    "id": "song-callofnight",
+    "title": "Mirage",
+    "artist": "Creepy Nuts",
+    "anime": "Call of the Night",
+    "season": "Сезон 2 · опенинг",
+    "year": 2025,
+    "videoId": "l5S0JhqULAU",
+    "channel": "【フジテレビ】アニメ公式チャンネル",
+    "durationSeconds": 90,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Жёсткий бит и повторяющийся вокальный рисунок удерживают ритм ночного города и встреч Кō с вампирами.",
+    "series": "Во втором сезоне Кō узнаёт больше о прошлом Надзуны, пока детектив Анко приближается к вампирам.",
+    "aura": {
+      "label": "Ночной рейс без остановок",
+      "explanation": "Пружинящий речитатив Creepy Nuts превращает ночь в прогулку, с которой трудно уйти до рассвета.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · 【フジテレビ】アニメ公式チャンネル",
+        "url": "https://www.youtube.com/watch?v=l5S0JhqULAU"
+      },
+      {
+        "title": "Полный музыкальный релиз · Creepy Nuts",
+        "url": "https://www.youtube.com/watch?v=ce6yxES9oLA"
+      }
+    ]
+  },
+  {
+    "id": "re-cry-eighty",
+    "title": "3-pun 29-byō",
+    "artist": "hitorie",
+    "anime": "86 EIGHTY-SIX",
+    "season": "Часть 1 · опенинг",
+    "year": 2021,
+    "videoId": "plUBYKEeloI",
+    "channel": "アニプレックス チャンネル",
+    "durationSeconds": 90,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Напор гитар hitorie поддерживает резкие смены между боем, разговором по связи и паузами без действия.",
+    "series": "Лена командует отрядом «Восемьдесят шесть» издалека и постепенно узнаёт, почему о них предпочитают молчать.",
+    "aura": {
+      "label": "Гитара поверх радиосвязи",
+      "explanation": "Неровный разгон гитар и чистый вокал дают чувство, что пилоты успевают шутить между двумя опасными вылетами.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · アニプレックス チャンネル",
+        "url": "https://www.youtube.com/watch?v=plUBYKEeloI"
+      },
+      {
+        "title": "Полный музыкальный релиз · ヒトリエ / wowaka",
+        "url": "https://www.youtube.com/watch?v=8lgTi7tqX3k"
+      },
+      {
+        "title": "Релиз сингла hitorie",
+        "url": "https://www.hitorie.jp/musics/19892"
+      }
+    ]
+  },
+  {
+    "id": "litm-lycoris",
+    "title": "ALIVE",
+    "artist": "ClariS",
+    "anime": "Lycoris Recoil",
+    "season": "Опенинг",
+    "year": 2022,
+    "videoId": "VxR_BYPG7v4",
+    "channel": "アニプレックス チャンネル",
+    "durationSeconds": 90,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Заставка соединяет бытовые сцены Чисато и Такины с быстрыми эпизодами их работы. Динамика поп-припева скрепляет оба тона.",
+    "series": "Две напарницы работают в кафе, которое служит прикрытием для заданий, и спорят о том, как эти задания выполнять.",
+    "aura": {
+      "label": "Чайная с запасным выходом",
+      "explanation": "Два светлых голоса выдерживают темп выстрелов и погони. Работа под прикрытием выглядит почти как школьный клуб.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · アニプレックス チャンネル",
+        "url": "https://www.youtube.com/watch?v=VxR_BYPG7v4"
+      },
+      {
+        "title": "Полный музыкальный релиз · ClariS Official YouTube Channel",
+        "url": "https://www.youtube.com/watch?v=Vi-1402wYtI"
+      },
+      {
+        "title": "Сингл на сайте Sony Music",
+        "url": "https://www.sonymusic.co.jp/artist/claris/info/542804"
+      }
+    ]
+  },
+  {
+    "id": "wu-chi-dungeon",
+    "title": "Sleep Walking Orchestra",
+    "artist": "BUMP OF CHICKEN",
+    "anime": "Delicious in Dungeon",
+    "season": "Опенинг 1",
+    "year": 2024,
+    "videoId": "60_2zt9l3Yk",
+    "channel": "KADOKAWAanime",
+    "durationSeconds": 90,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Мягкое начало и рост гитарного звука ведут группу через подземелье. Монтаж показывает монстров и готовку на равных.",
+    "series": "Лайос и друзья идут за Фалин и экономят на провизии, готовя то, что встречается в подземелье.",
+    "aura": {
+      "label": "Компот на квесте",
+      "explanation": "Широкий припев обещает хорошее приключение, а в кадре кто-то уже оценивает, можно ли поджарить его на сковороде.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · KADOKAWAanime",
+        "url": "https://www.youtube.com/watch?v=60_2zt9l3Yk"
+      },
+      {
+        "title": "Полный музыкальный релиз · BUMP OF CHICKEN",
+        "url": "https://www.youtube.com/watch?v=RqooLet7B2Q"
+      }
+    ]
+  },
+  {
+    "id": "kirakira-dungeon",
+    "title": "Unmei",
+    "artist": "sumika",
+    "anime": "Delicious in Dungeon",
+    "season": "Опенинг 2",
+    "year": 2024,
+    "videoId": "asyT-N1Ip70",
+    "channel": "KADOKAWAanime",
+    "durationSeconds": 90,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Упругий поп-рок помогает чередовать еду, персонажей и боевые перебивки во второй заставке.",
+    "series": "Во второй части путешествия группа узнаёт больше о правилах подземелья и получает новую спутницу.",
+    "aura": {
+      "label": "Добро пожаловать на кухню с драконами",
+      "explanation": "Ритм sumika даёт комедии легкость, пока новые этажи и опасности сдвигают команду в более тёмные места.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · KADOKAWAanime",
+        "url": "https://www.youtube.com/watch?v=asyT-N1Ip70"
+      },
+      {
+        "title": "Полный музыкальный релиз · sumika official",
+        "url": "https://www.youtube.com/watch?v=qabqhNQS-S0"
+      },
+      {
+        "title": "Сингл на сайте Sony Music",
+        "url": "https://www.sonymusic.co.jp/artist/sumika/info/577966"
+      }
+    ]
+  },
+  {
+    "id": "hana-kimi-yuru",
+    "title": "SHINY DAYS",
+    "artist": "Asaka",
+    "anime": "Laid-Back Camp",
+    "season": "Сезон 1 · опенинг",
+    "year": 2018,
+    "videoId": "7-EwChG1WTA",
+    "channel": "Crunchyroll",
+    "durationSeconds": 105,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Фанк-поповая партия подводит к раскрытию пейзажей. Домашние сборы и вид на Фудзи монтируются с тем же лёгким ритмом.",
+    "series": "Надэсико и Рин знакомятся у горы Фудзи и постепенно открывают разные способы проводить время в походах.",
+    "aura": {
+      "label": "Собрали рюкзак за один припев",
+      "explanation": "Пружинящий бас и радостный вокальный заход позволяют почувствовать выходные даже посреди будней.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · Crunchyroll",
+        "url": "https://www.youtube.com/watch?v=7-EwChG1WTA"
+      },
+      {
+        "title": "Полный музыкальный релиз · Asaka - Topic",
+        "url": "https://www.youtube.com/watch?v=rFMo9PULMtk"
+      }
+    ]
+  },
+  {
+    "id": "seize-yuru",
+    "title": "Seize The Day",
+    "artist": "Asaka",
+    "anime": "Laid-Back Camp",
+    "season": "Сезон 2 · опенинг",
+    "year": 2021,
+    "videoId": "SvTb43SY460",
+    "channel": "FURYU Pictures Channel",
+    "durationSeconds": 90,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Яркие инструменты и плавные переходы связывают сборы, пейзажи и прогулки. Заставка оставляет кадрам время подышать.",
+    "series": "Рин продолжает ездить в одиночку, а её подруги готовят совместные зимние выезды.",
+    "aura": {
+      "label": "Сегодня ночуем с видом",
+      "explanation": "Духовые, лёгкий грув и голос Асаки дают ощущение раннего выезда, когда кофе ещё горячий, а дорога пустая.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · FURYU Pictures Channel",
+        "url": "https://www.youtube.com/watch?v=SvTb43SY460"
+      },
+      {
+        "title": "Полный музыкальный релиз · Asaka - Topic",
+        "url": "https://www.youtube.com/watch?v=I_TXIVXkOzc"
+      }
+    ]
+  },
+  {
+    "id": "snow-drop-buta",
+    "title": "Snow Drop",
+    "artist": "Conton Candy",
+    "anime": "Rascal Does Not Dream of Santa Claus",
+    "season": "Опенинг",
+    "year": 2025,
+    "videoId": "T2dF1HIVEZs",
+    "channel": "アニプレックス チャンネル",
+    "durationSeconds": 90,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Живая группа Conton Candy ведёт заставку через университетские планы и портреты знакомых героев.",
+    "series": "Сакута учится в университете. Новые случаи синдрома взросления снова пересекаются с его отношениями с Май.",
+    "aura": {
+      "label": "Зимний воздух с вопросом",
+      "explanation": "Гитарный разгон и мягкая мелодия звучат так, будто самый странный разговор этого дня начался на обычной улице.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · アニプレックス チャンネル",
+        "url": "https://www.youtube.com/watch?v=T2dF1HIVEZs"
+      },
+      {
+        "title": "Полный музыкальный релиз · Conton Candy",
+        "url": "https://www.youtube.com/watch?v=4cBCgc5Gb88"
+      },
+      {
+        "title": "Релиз клипа · Billboard Japan",
+        "url": "https://www.billboard-japan.com/d_news/detail/151716/2"
+      }
+    ]
+  },
+  {
+    "id": "gundam-plazma",
+    "title": "Plazma",
+    "artist": "Kenshi Yonezu",
+    "anime": "Mobile Suit Gundam GQuuuuuuX",
+    "season": "Опенинг",
+    "year": 2025,
+    "videoId": "dcxhZTb_6zs",
+    "channel": "ガンダムチャンネル",
+    "durationSeconds": 90,
+    "rank": "A",
+    "reach": "Годовой рейтинг стриминга в Японии и счётчик полного релиза.",
+    "culture": "В годовом чарте стриминга Billboard Japan песня заняла № 25 за 2025 год.",
+    "production": "Музыка держит прыжки между мехами, городом и лицами подростков. Ритм делает смену масштабов быстрой.",
+    "series": "В альтернативной истории войны школьница Аматэ попадает в подпольные бои мобильных доспехов.",
+    "aura": {
+      "label": "Старт с нештатной траектории",
+      "explanation": "Электронные удары и песенная лёгкость Ёндзу дают кабине робота ощущение гоночной машины на подвеске.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · ガンダムチャンネル",
+        "url": "https://www.youtube.com/watch?v=dcxhZTb_6zs"
+      },
+      {
+        "title": "Полный музыкальный релиз · Kenshi Yonezu  米津玄師",
+        "url": "https://www.youtube.com/watch?v=fp3F6TqBsAU"
+      }
+    ]
+  },
+  {
+    "id": "trigun-tombi",
+    "title": "TOMBI",
+    "artist": "Kvi Baba",
+    "anime": "TRIGUN STAMPEDE",
+    "season": "Опенинг",
+    "year": 2023,
+    "videoId": "mxYqXOL5uLk",
+    "channel": "TOHO animation チャンネル",
+    "durationSeconds": 90,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Тягучий темп Kvi Baba оставляет время для пустынных планов и силуэтов, а монтаж подчёркивает одиночество Вэша.",
+    "series": "Два репортёра следуют за знаменитым стрелком, который отчаянно старается обходиться без убийств.",
+    "aura": {
+      "label": "Чужая песня на чужой планете",
+      "explanation": "Полупрозрачный вокал и бас дают тихому вступлению собственный вес. До выстрела уже ясно, что Вэш опять уйдёт с дороги.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · TOHO animation チャンネル",
+        "url": "https://www.youtube.com/watch?v=mxYqXOL5uLk"
+      },
+      {
+        "title": "Полный музыкальный релиз · Kvi Baba",
+        "url": "https://www.youtube.com/watch?v=CwgRFf7_qMc"
+      },
+      {
+        "title": "Анонс заставки · Billboard Japan",
+        "url": "https://www.billboard-japan.com/d_news/detail/120599/2"
+      }
+    ]
+  },
+  {
+    "id": "rise-tower",
+    "title": "RISE UP",
+    "artist": "NiziU",
+    "anime": "Tower of God",
+    "season": "Сезон 2 · опенинг 1",
+    "year": 2024,
+    "videoId": "iQyJ2jePJFQ",
+    "channel": "バンダイナムコフィルムワークス チャンネル",
+    "durationSeconds": 90,
+    "rank": "B",
+    "reach": "Недельный рейтинг стриминга в Японии и счётчик полного релиза.",
+    "culture": "В недельном чарте стриминга Billboard Japan песня доходила до № 61.",
+    "production": "Поп-продакшен с быстрым ритмом подчёркивает смену персонажей и новые испытания второго сезона.",
+    "series": "В башне появляется Ваннан, а загадочный Виоле связан с группой FUG.",
+    "aura": {
+      "label": "Выше табло не видно",
+      "explanation": "Подъём голосов NiziU даёт припеву энергию рывка, словно этаж уже почти взят и осталось перестать сомневаться.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · バンダイナムコフィルムワークス チャンネル",
+        "url": "https://www.youtube.com/watch?v=iQyJ2jePJFQ"
+      },
+      {
+        "title": "Полный музыкальный релиз · JYP Entertainment",
+        "url": "https://www.youtube.com/watch?v=t9GqF-oeIl0"
+      }
+    ]
+  },
+  {
+    "id": "top-tower",
+    "title": "TOP -Japanese ver.-",
+    "artist": "Stray Kids",
+    "anime": "Tower of God",
+    "season": "Сезон 1 · опенинг",
+    "year": 2020,
+    "videoId": "apII5VFTce0",
+    "channel": "Crunchyroll",
+    "durationSeconds": 100,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Современный поп-ритм Stray Kids удерживает напряжение между закрытым пространством Башни и быстрыми испытаниями.",
+    "series": "Баам заходит в Башню за Рахиль и встречает людей, которые поднимаются по собственным причинам.",
+    "aura": {
+      "label": "Лестница длиннее плана",
+      "explanation": "Синтезаторный разгон и чередование рэпа с вокалом дают чувство испытания, где следующий этаж всегда дальше, чем кажется.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · Crunchyroll",
+        "url": "https://www.youtube.com/watch?v=apII5VFTce0"
+      },
+      {
+        "title": "Полный музыкальный релиз · Stray Kids Japan Official YouTube",
+        "url": "https://www.youtube.com/watch?v=o7lqCcE4Lho"
+      }
+    ]
+  },
+  {
+    "id": "soran-bangdream",
+    "title": "Hitoshizuku",
+    "artist": "MyGO!!!!!",
+    "anime": "BanG Dream! It’s MyGO!!!!!",
+    "season": "Опенинг",
+    "year": 2023,
+    "videoId": "_CraJ8654Bg",
+    "channel": "バンドリちゃんねる☆",
+    "durationSeconds": 91,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Заставка строится вокруг будущего состава MyGO!!!!! и их отношений. Рок-партии превращают смену портретов в ансамбль.",
+    "series": "Девушки собирают группу после распада CRYCHIC и пытаются понять, почему предыдущий состав разошёлся.",
+    "aura": {
+      "label": "Группа собралась вопреки переписке",
+      "explanation": "Нервная гитарная атака и растущий голос держат в припеве ощущение, что каждая участница всё ещё может сорвать репетицию.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · バンドリちゃんねる☆",
+        "url": "https://www.youtube.com/watch?v=_CraJ8654Bg"
+      },
+      {
+        "title": "Полный музыкальный релиз · MyGO!!!!! - Topic",
+        "url": "https://www.youtube.com/watch?v=bqDL0mTUiLs"
+      },
+      {
+        "title": "Анонс заставки",
+        "url": "https://anime.bang-dream.com/mygo/news/post-5"
+      }
+    ]
+  },
+  {
+    "id": "lilac",
+    "title": "Lilac",
+    "artist": "Mrs. GREEN APPLE",
+    "anime": "Oblivion Battery",
+    "season": "Опенинг",
+    "year": 2024,
+    "videoId": "Bcy8yp6iYGI",
+    "channel": "KADOKAWAanime",
+    "durationSeconds": 90,
+    "rank": "A",
+    "reach": "Годовой рейтинг стриминга в Японии и счётчик полного релиза.",
+    "culture": "В годовом чарте стриминга Billboard Japan песня заняла № 1 за 2025 год.",
+    "production": "Гитарная партия с быстрыми пассажами ведёт монтаж бейсбольных движений и школьных сцен.",
+    "series": "Кэй потерял память о бейсболе. Вместе с бывшим напарником ему приходится заново понять, зачем он выходит играть.",
+    "aura": {
+      "label": "Первая подача после перерыва",
+      "explanation": "Прыгучая гитарная фраза узнаваема сама по себе. Припев звучит так, будто команда наконец поймала нужный ритм.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · KADOKAWAanime",
+        "url": "https://www.youtube.com/watch?v=Bcy8yp6iYGI"
+      },
+      {
+        "title": "Полный музыкальный релиз · Mrs. GREEN APPLE",
+        "url": "https://www.youtube.com/watch?v=QjrkrVmC-8M"
+      }
+    ]
+  },
+  {
+    "id": "toge-toge",
+    "title": "Wrong World",
+    "artist": "TOGENASHI TOGEARI",
+    "anime": "Girls Band Cry",
+    "season": "Опенинг",
+    "year": 2024,
+    "videoId": "YDLafQ-Rg-k",
+    "channel": "ガールズバンドクライ",
+    "durationSeconds": 90,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Компьютерная анимация даёт выразительные движения лиц и рук. Напор группы держит быстрые перестановки персонажей.",
+    "series": "Нина переезжает в Токио и постепенно оказывается в группе девушек, которым проще сыграть конфликт, чем спокойно его обсудить.",
+    "aura": {
+      "label": "Репетиция на весь квартал",
+      "explanation": "Вокал Нины и напряжённая группа звучат так, будто ей пришлось сначала поспорить с городом, чтобы начать песню.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · ガールズバンドクライ",
+        "url": "https://www.youtube.com/watch?v=YDLafQ-Rg-k"
+      },
+      {
+        "title": "Полный музыкальный релиз · TOGENASHI TOGEARI - Topic",
+        "url": "https://www.youtube.com/watch?v=MSmfAa_oSqE"
+      }
+    ]
+  },
+  {
+    "id": "aoi-shiori",
+    "title": "Aoi Shiori",
+    "artist": "Galileo Galilei",
+    "anime": "Anohana: The Flower We Saw That Day",
+    "season": "Опенинг",
+    "year": 2011,
+    "videoId": "kpeCOzKvK-0",
+    "channel": "アニプレックス チャンネル",
+    "durationSeconds": 90,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Мягкие гитары и образы летнего города соединяют сцены из детства и разошедшиеся дороги героев.",
+    "series": "Дзинта видит Менму спустя годы после её смерти. Чтобы помочь ей, он должен вновь собрать старых друзей.",
+    "aura": {
+      "label": "Прогулка по старой дороге",
+      "explanation": "Гитарный голос и неторопливый припев похожи на звонок другу, с которым теперь видишься только летом.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · アニプレックス チャンネル",
+        "url": "https://www.youtube.com/watch?v=kpeCOzKvK-0"
+      },
+      {
+        "title": "Полный музыкальный релиз · GalileoGalileiVEVO",
+        "url": "https://www.youtube.com/watch?v=T3bxbVGWy5k"
+      }
+    ]
+  },
+  {
+    "id": "gr-baki-blood",
+    "title": "The Gong of Knockout",
+    "artist": "Fear, and Loathing in Las Vegas",
+    "anime": "BAKI",
+    "season": "Сезон 1 · опенинг 2",
+    "year": 2018,
+    "videoId": "9O_ic4DNdOE",
+    "channel": "TMSアニメ公式チャンネル",
+    "durationSeconds": 100,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Тяжёлые барабаны и быстрые склейки усиливают бои подпольного турнира и дорожку к выходу участников.",
+    "series": "Во второй части сезона борьба с беглыми смертниками набирает обороты, и бойцам приходится решать, как далеко они готовы зайти.",
+    "aura": {
+      "label": "Гонг позвонил раньше судьи",
+      "explanation": "Переход от электронного рисунка к резкой вокальной атаке звучит как удар до того, как камера успела навестись.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · TMSアニメ公式チャンネル",
+        "url": "https://www.youtube.com/watch?v=9O_ic4DNdOE"
+      },
+      {
+        "title": "Полный музыкальный релиз · Warner Music Japan",
+        "url": "https://www.youtube.com/watch?v=GXRAY_Nb2Fo"
+      }
+    ]
+  },
+  {
+    "id": "spiral-mushoku",
+    "title": "spiral",
+    "artist": "LONGMAN",
+    "anime": "Mushoku Tensei: Jobless Reincarnation",
+    "season": "Сезон 2 · опенинг 1",
+    "year": 2023,
+    "videoId": "_NIp8wvNXmM",
+    "channel": "TOHO animation チャンネル",
+    "durationSeconds": 95,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Гитарный рок держит дорожный ритм заставки и акцентирует перемены в окружении Рудеуса.",
+    "series": "Во втором сезоне Рудеус переживает расставание, путешествует в поисках семьи и получает повод вернуться к учёбе.",
+    "aura": {
+      "label": "Дорога после плохой зимы",
+      "explanation": "Бодрая гитара и более уязвимый голос дают одновременно движение и сомнение. Это начало пути, пока герой ещё сам в него не поверил.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · TOHO animation チャンネル",
+        "url": "https://www.youtube.com/watch?v=_NIp8wvNXmM"
+      },
+      {
+        "title": "Полный музыкальный релиз · LONGMAN official YouTube channel",
+        "url": "https://www.youtube.com/watch?v=fE9trKOuT3Q"
+      },
+      {
+        "title": "Анонс заставки",
+        "url": "https://mushokutensei.jp/news/230806_1/"
+      }
+    ]
+  },
+  {
+    "id": "on-the-frontline",
+    "title": "On the Frontline",
+    "artist": "hitorie",
+    "anime": "Mushoku Tensei: Jobless Reincarnation",
+    "season": "Сезон 2 · опенинг 2",
+    "year": 2024,
+    "videoId": "kQ5Zfgpirwc",
+    "channel": "TOHO animation チャンネル",
+    "durationSeconds": 95,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Рок hitorie соединяет планы друзей, семьи, новых мест и всплески действий в одной заставке.",
+    "series": "Рудеус привыкает к жизни с Сильфи, пока поиски его матери требуют новых решений.",
+    "aura": {
+      "label": "Дом до следующей тревоги",
+      "explanation": "Гитара давит вперёд, а припев даёт короткую передышку. Так звучит попытка обустроиться до очередного долгого путешествия.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · TOHO animation チャンネル",
+        "url": "https://www.youtube.com/watch?v=kQ5Zfgpirwc"
+      },
+      {
+        "title": "Полный музыкальный релиз · ヒトリエ / wowaka",
+        "url": "https://www.youtube.com/watch?v=xBwmPob9flU"
+      },
+      {
+        "title": "Анонс заставки",
+        "url": "https://mushokutensei.jp/news/240414_1/"
+      }
+    ]
+  },
+  {
+    "id": "water-carrier",
+    "title": "Water Carrier",
+    "artist": "Kroi",
+    "anime": "SAND LAND: The Series",
+    "season": "Опенинг",
+    "year": 2024,
+    "videoId": "1NKPJWSOLu0",
+    "channel": "サンライズ  SUNRISE Official",
+    "durationSeconds": 90,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Фанк и рок смешиваются поверх кадров дороги и техники. Плотный бас задаёт монтажу собственную инерцию.",
+    "series": "Вельзевул, Рао и Вор ищут источник воды в мире, где почти вся вода под контролем короля.",
+    "aura": {
+      "label": "Заправка посреди пустыни",
+      "explanation": "Грув Kroi звучит так, будто ржавая машина неожиданно получила отличную стереосистему.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · サンライズ  SUNRISE Official",
+        "url": "https://www.youtube.com/watch?v=1NKPJWSOLu0"
+      },
+      {
+        "title": "Полный музыкальный релиз · Kroi",
+        "url": "https://www.youtube.com/watch?v=2KcWcd3wAzQ"
+      }
+    ]
+  },
+  {
+    "id": "after-dark-bleach",
+    "title": "After Dark",
+    "artist": "ASIAN KUNG-FU GENERATION",
+    "anime": "Bleach",
+    "season": "Опенинг 7",
+    "year": 2007,
+    "videoId": "jyPKus_6i1Q",
+    "channel": "『BLEACH』アニメ公式チャンネル",
+    "durationSeconds": 96,
+    "rank": "A",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Быстрая гитара соединяет виды пустынного мира и выходы героев. Припев задаёт направление всему монтажу.",
+    "series": "Ичиго с друзьями отправляется в Уэко Мундо, чтобы найти Орихимэ и вытащить её из крепости Айдзэна.",
+    "aura": {
+      "label": "Ночной прорыв",
+      "explanation": "Гитара с первого такта подтягивает темп так, будто Ичиго уже убежал, пока команда пыталась договориться.",
+      "score": 8
+    },
+    "sources": [
+      {
+        "title": "Заставка · 『BLEACH』アニメ公式チャンネル",
+        "url": "https://www.youtube.com/watch?v=jyPKus_6i1Q"
+      },
+      {
+        "title": "Полный музыкальный релиз · Asian Kung-Fu Generation - Topic",
+        "url": "https://www.youtube.com/watch?v=RWwrk9PMB28"
+      },
+      {
+        "title": "История релиза · Sony Music",
+        "url": "https://www.sonymusic.co.jp/artist/ASIANKUNG-FU/info/584210"
+      }
+    ]
+  },
+  {
+    "id": "fairy-story",
+    "title": "Story",
+    "artist": "Da-iCE",
+    "anime": "Fairy Tail: 100 Years Quest",
+    "season": "Опенинг 1",
+    "year": 2024,
+    "videoId": "NhGC9GDzmxQ",
+    "channel": "TVアニメ FAIRY TAIL 100年クエスト 公式",
+    "durationSeconds": 90,
+    "rank": "B",
+    "reach": "Счётчик полного релиза и аудитория на Last.fm.",
+    "culture": "Last.fm даёт отдельный показатель аудитории песни и число прослушиваний у пользователей сервиса.",
+    "production": "Смены вокальных партий Da-iCE держат темп представления команды, магии и новых противников.",
+    "series": "Нацу и друзья берутся за Задание столетия и отправляются на другой континент разбираться с драконьими богами.",
+    "aura": {
+      "label": "Задание на следующие сто лет",
+      "explanation": "Плотный поп-ритм и высокий вокальный разгон делают поиск драконов похожим на первую строчку списка покупок.",
+      "score": 7
+    },
+    "sources": [
+      {
+        "title": "Заставка · TVアニメ FAIRY TAIL 100年クエスト 公式",
+        "url": "https://www.youtube.com/watch?v=NhGC9GDzmxQ"
+      },
+      {
+        "title": "Полный музыкальный релиз · Da-iCE",
+        "url": "https://www.youtube.com/watch?v=FsUYmOyiDCs"
+      },
+      {
+        "title": "Релиз на сайте Da-iCE",
+        "url": "https://da-ice.jp/en/discography/detail.php?id=1020424"
+      }
+    ]
   }
 ]

@@ -40,5 +40,8 @@
   "opening-extra-jjk": {"weekly":{"rank":2,"date":"2026-04-13"},"annual":{"rank":10,"year":2026}},
   "ambivalent": {"weekly":{"rank":74,"date":"2024-04-08"}},
   "oshi-test-me": {"weekly":{"rank":29,"date":"2026-02-09"}},
-  "bocchi-complex": {"weekly":{"rank":67,"date":"2023-01-23"}}
+  "bocchi-complex": {"weekly":{"rank":67,"date":"2023-01-23"}},
+  "gundam-plazma": {"weekly":{"rank":3,"date":"2025-02-03"},"annual":{"rank":25,"year":2025}},
+  "rise-tower": {"weekly":{"rank":61,"date":"2024-07-29"}},
+  "lilac": {"weekly":{"rank":1,"date":"2024-07-22"},"annual":{"rank":1,"year":2025}}
 }
