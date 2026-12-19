@@ -91,11 +91,10 @@ export function DraftBoard({game,actor,disabled,act,find,inspect,portrait,leave}
       </button>;
     }
     if (mine && seat===actor && card) {
-      const score = slotScore(card.id,slot);
       return <button className={style+' available'} disabled={disabled}
-        aria-label={`Выбрать: ${slotLabels[slot]} · ${score} из 100`}
+        aria-label={`Выбрать: ${slotLabels[slot]}`}
         onClick={()=>act({type:'assign',slot,card:card.id})}>
-        <Plus size={18}/><span>Выбрать</span><b>{score}</b>
+        <Plus size={18}/><span>Выбрать</span>
       </button>;
     }
     return <div className={style+' vacant'}>—</div>;
@@ -125,7 +124,9 @@ export function DraftBoard({game,actor,disabled,act,find,inspect,portrait,leave}
         {cell(actor,slot)}<div className="draft-label"><Icon size={16}/>{slotLabels[slot]}</div>{cell(opponent,slot)}
       </div>;
     })}
-    <p className="draft-note">Оценки из 100 — подсказки для спора. Нажми на бойца, чтобы открыть досье.</p>
+    <p className="draft-note">Оценка свойства открывается после выбора слота.</p>
+    {game.draftAdvice ? <section className="decision-panel" aria-live="polite"><div><h2>Прогноз ИИ</h2><p>{game.draftAdvice}</p></div></section>
+      : game.phase==='debate' && <button className="button secondary" disabled={disabled} onClick={()=>act({type:'draft-advice'})}><Brain size={18}/>Спросить ИИ</button>}
     {game.phase==='debate' && <RoundVotes game={game} actor={actor} disabled={disabled} act={act}/>}
     {game.phase==='finished' && <><NextMatchControls game={game} actor={actor} disabled={disabled} act={act}/>
       <button className="text-button" onClick={leave}>Вернуться на главную</button></>}

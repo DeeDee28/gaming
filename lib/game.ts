@@ -4,6 +4,7 @@ import { drawOpening, type OpeningRotation } from './opening-draw';
 import { playbackPosition, type ListenCommand, type Playback } from './opening-playback';
 import { communityVerdict } from './verdict';
 import { scoreVocalTake, type VocalTake } from './vocal-score';
+import { draftAdvice } from './draft-advice';
 import { slots, type Build, type Slot } from '../data/slots';
 export type Mode = 'draft' | 'chaos' | 'universe' | 'openings';
 export type Phase = 'waiting' | 'choose' | 'draw' | 'debate' | 'reveal' | 'finished';
@@ -17,9 +18,9 @@ export type VocalDuel = {
   submitted: [boolean, boolean];
   tie?: number;
 };
-export type Game = { builds?: [Build, Build]; mode: Mode; phase: Phase; players: [Player, Player | null]; round: number; turn: number; cards: [string | null, string | null]; scores: [number,number]; votes: [Vote | null,Vote | null]; ready: [boolean,boolean]; history: Round[]; used: [string[],string[]]; options: [UniverseId[],UniverseId[]]; playback?:Playback|null; nextMode?:[Mode|null,Mode|null]; openingRotation?: OpeningRotation; duel?: VocalDuel; duelScores?: [number|null,number|null] };
+export type Game = { draftAdvice?: string; builds?: [Build, Build]; mode: Mode; phase: Phase; players: [Player, Player | null]; round: number; turn: number; cards: [string | null, string | null]; scores: [number,number]; votes: [Vote | null,Vote | null]; ready: [boolean,boolean]; history: Round[]; used: [string[],string[]]; options: [UniverseId[],UniverseId[]]; playback?:Playback|null; nextMode?:[Mode|null,Mode|null]; openingRotation?: OpeningRotation; duel?: VocalDuel; duelScores?: [number|null,number|null] };
 export type PublicGame = Omit<Game, 'used' | 'openingRotation' | 'duelScores'>;
-export type Action = { slot?: Slot; type: 'assign' | 'join' | 'start' | 'choose' | 'draw' | 'discard' | 'vote' | 'ready' | 'rematch' | 'change-mode' | 'listen' | 'challenge' | 'accept-duel' | 'cancel-duel' | 'sing'; name?: string; universe?: UniverseId; winner?: number | 'both'; card?:string; command?:ListenCommand; position?:number; mode?:Mode; duelId?:string; take?:VocalTake };
+export type Action = { slot?: Slot; type: 'draft-advice' | 'assign' | 'join' | 'start' | 'choose' | 'draw' | 'discard' | 'vote' | 'ready' | 'rematch' | 'change-mode' | 'listen' | 'challenge' | 'accept-duel' | 'cancel-duel' | 'sing'; name?: string; universe?: UniverseId; winner?: number | 'both'; card?:string; command?:ListenCommand; position?:number; mode?:Mode; duelId?:string; take?:VocalTake };
 
 function isMode(mode: unknown): mode is Mode {
   return mode==='draft' || mode==='chaos' || mode==='universe' || mode==='openings';
@@ -122,6 +123,13 @@ function vocalAction(game: Game, actor: 0 | 1, action: Action) {
 
 function draftAction(game: Game, actor: 0 | 1, action: Action): Game {
   const builds = game.builds!;
+  if (action.type === 'draft-advice') {
+    if (game.phase !== 'debate' || !builds.every(build => slots.every(slot => build[slot]))) {
+      throw new Error('Сначала соберите обоих бойцов.');
+    }
+    game.draftAdvice ??= draftAdvice(builds, [game.players[0].name, game.players[1]!.name]);
+    return game;
+  }
   if (game.phase === 'debate' && action.type === 'vote') {
     const winner = action.winner;
     if (winner !== 0 && winner !== 1) throw new Error('Выберите одного из двух игроков.');

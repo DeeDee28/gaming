@@ -290,6 +290,7 @@ test('draft uses one deck, locks each slot and requires consensus after 14 picks
   game=transition(game,0,{type:'start'});
   assert.deepEqual(game.builds,[{},{}]);
   for (const slot of slots) for (const actor of [0,1]) {
+    assert.throws(()=>transition(game,actor,{type:'draft-advice'}));
     assert.equal(game.turn,actor);
     assert.throws(()=>transition(game,actor,{type:'vote',winner:actor}));
     game=transition(game,actor,{type:'draw'});
@@ -312,6 +313,15 @@ test('draft uses one deck, locks each slot and requires consensus after 14 picks
   assert.throws(()=>transition(game,0,{type:'vote',winner:'both'}));
   game=transition(game,0,{type:'vote',winner:0});
   game=transition(game,1,{type:'vote',winner:1});
+  game=transition(game,1,{type:'draft-advice'});
+  assert.deepEqual(game.votes,[0,1]);
+  assert.deepEqual(game.scores,[0,0]);
+  assert.ok(game.draftAdvice);
+  assert.equal(transition(game,0,{type:'draft-advice'}).draftAdvice,game.draftAdvice);
+  const equal=structuredClone(game);
+  equal.builds![1]={...equal.builds![0]};
+  delete equal.draftAdvice;
+  assert.match(transition(equal,0,{type:'draft-advice'}).draftAdvice!,/равны/);
   assert.equal(game.phase,'debate');
   game=transition(game,0,{type:'vote',winner:1});
   assert.equal(game.phase,'finished');
@@ -320,6 +330,7 @@ test('draft uses one deck, locks each slot and requires consensus after 14 picks
   for(const actor of [0,1]) game=transition(game,actor,{type:'rematch'});
   assert.deepEqual(game.builds,[{},{}]);
   assert.deepEqual(game.scores,[0,0]);
+  assert.equal(game.draftAdvice,undefined);
   assert.ok(game.players.every(p=>p&&!p.discarded));
   assert.deepEqual(game.used,[[],[]]);
 });
