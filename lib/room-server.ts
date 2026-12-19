@@ -25,7 +25,7 @@ function view(row:Row, actor:number) {
   const g=JSON.parse(row.state) as Game;
   const { used, openingRotation, duelScores, ...visible }=g;
   const latest=g.history.at(-1);
-  const fights=g.mode!=='openings';
+  const fights=g.mode==='chaos'||g.mode==='universe';
   return {code:row.code,version:row.version,actor,expiresAt:row.expires_at,serverNow:Date.now(),game:visible,verdict: (fights && g.phase==='reveal' && latest) ? communityVerdict(...latest.cards):null,
     analysisEnabled: fights && Boolean(analysisKey()),historyVerdicts: fights && g.phase==='finished' ? g.history.map(r=>communityVerdict(...r.cards)):[]};
 }
@@ -74,6 +74,7 @@ export async function analysisRequest(req:Request,code:string) {
     const actor = await seat(req,room);
     if (actor===null || actor<0) return reply({error:'Нужно войти в комнату.'},actor===null?401:403);
     const game = JSON.parse(room.state) as Game;
+    if (game.mode === 'draft') return reply({status:'disabled'});
     const match = game.history[body.round-1];
     if (!match) return reply({error:'Сначала согласуйте победителя раунда.'},409);
     if(game.mode==='openings') return reply({status:'disabled'});

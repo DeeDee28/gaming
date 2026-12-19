@@ -103,3 +103,45 @@ for(const mode of ['chaos','universe','openings']){
   console.log(`PASS ${mode}: full match, persistence, rematch and agreement to play ${nextMode} in the same room`);
 }
 const cross=await fetch(origin+'/api/rooms',{method:'POST',headers:{Origin:'https://another.example','Content-Type':'application/json'},body:JSON.stringify({name:'Test',mode:'chaos'})});assert.ok([400,403].includes(cross.status));console.log('PASS cross-origin mutation rejected');
+
+{
+  const host = await request('/api/rooms',{name:'Host',mode:'draft'});
+  assert.equal(host.status,201);
+  const path='/api/rooms/'+host.data.code;
+  const guest=await request(path,{type:'join',name:'Guest'});
+  const tokens=[host.data.token,guest.data.token];
+  let room=guest.data;
+  async function act(seat,action,status=200){
+    const result=await request(path,{...action,version:room.version},tokens[seat]);
+    assert.equal(result.status,status,result.data.error);
+    if(status===200)room=result.data;
+  }
+  await act(0,{type:'start'});
+  assert.equal(room.analysisEnabled,false);
+  for(const slot of ['strength','combat','intellect','body','abilities','sensei','speed']){
+    for(const seat of [0,1]){
+      await act(1-seat,{type:'draw'},400);
+      await act(seat,{type:'draw'});
+      const first=room.game.cards[seat];
+      if(slot==='strength'){
+        await act(seat,{type:'discard',card:first});
+        await act(seat,{type:'assign',card:first,slot},400);
+      }
+      const card=room.game.cards[seat];
+      await act(seat,{type:'discard',card},400);
+      await act(seat,{type:'assign',slot:'unknown',card},400);
+      if(slot!=='strength')await act(seat,{type:'assign',slot:'strength',card},400);
+      await act(seat,{type:'assign',slot,card});
+      const reloaded=await request(path,undefined,tokens[1-seat]);
+      assert.equal(reloaded.data.game.builds[seat][slot],card);
+    }
+  }
+  await act(0,{type:'vote',winner:'both'},400);
+  for(const seat of [0,1])await act(seat,{type:'vote',winner:0});
+  assert.equal(room.game.phase,'finished');
+  assert.deepEqual(room.game.scores,[1,0]);
+  for(const seat of [0,1])await act(seat,{type:'change-mode',mode:'chaos'});
+  assert.equal(room.game.mode,'chaos');
+  assert.equal(room.game.builds,undefined);
+  console.log('PASS draft: rerolls, assignments, persistence, voting and mode change');
+}

@@ -1,13 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Layers3, Music2, RotateCcw, Scale, Shuffle, Trophy } from 'lucide-react';
+import { Check, Blocks, Layers3, Music2, RotateCcw, Scale, Shuffle, Trophy } from 'lucide-react';
 import type { Action, PublicGame, Mode, Round } from '../lib/game';
 
-const matchModes={
+export const matchModes={
   chaos:{label:'Мультивселенная',icon:Shuffle},
   universe:{label:'Битва вселенных',icon:Layers3},
   openings:{label:'Битва опенингов',icon:Music2},
+  draft:{label:'Собери бойца',icon:Blocks},
 } satisfies Record<Mode,{label:string;icon:typeof Shuffle}>;
 
 export function NextMatchControls({game,actor,disabled,act}:{
@@ -46,6 +47,7 @@ export function NextMatchControls({game,actor,disabled,act}:{
 export function RoundVotes({game,actor,disabled,act}:{
   game:PublicGame;actor:number;disabled:boolean;act:(action:Action)=>void;
 }) {
+  const draft = game.mode === 'draft';
   const myVote=game.votes[actor];
   const theirVote=game.votes[1-actor];
   const status=theirVote!==null
@@ -53,18 +55,18 @@ export function RoundVotes({game,actor,disabled,act}:{
     : myVote!==null?'Твой выбор принят. Ждём соперника.':'Очко засчитается, когда ваши решения совпадут.';
 
   return <section className="decision-panel round-votes">
-    <div><span className="eyebrow">ДОГОВОРИЛИСЬ?</span><h2>Кому достаётся этот раунд?</h2><p role="status">{status}</p></div>
+    <div><span className="eyebrow">ДОГОВОРИЛИСЬ?</span><h2>{draft ? 'Чей боец победит?' : 'Кому достаётся этот раунд?'}</h2><p role="status">{status}</p></div>
     <div className="vote-actions">
       {([0,1] as const).map(seat=><button key={seat}
         className={`button ${myVote===seat?'voted':'secondary'} vote-${seat}`} disabled={disabled} aria-pressed={myVote===seat}
         onClick={()=>act({type:'vote',winner:seat})}>
         {myVote===seat?<Check size={18}/>:<Trophy size={18}/>} Победил {game.players[seat]!.name}
       </button>)}
-      <button className={`button arena-vote ${myVote==='both'?'voted':'secondary'}`} disabled={disabled} aria-pressed={myVote==='both'}
+      {!draft && <><button className={`button arena-vote ${myVote==='both'?'voted':'secondary'}`} disabled={disabled} aria-pressed={myVote==='both'}
         onClick={()=>act({type:'vote',winner:'both'})}>
         {myVote==='both'?<Check size={18}/>:<Scale size={18}/>} Оба хороши — решает арена
       </button>
-      <small>Выберите этот вариант вдвоём, чтобы применить разбор.</small>
+      <small>Выберите этот вариант вдвоём, чтобы применить разбор.</small></>}
     </div>
   </section>;
 }

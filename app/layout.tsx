@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "SHŌNEN CLASH — Твой персонаж. Твои аргументы.",
-  description: `Карточная арена для двоих. ${universes.length} аниме-вселенных, ${allCards.length} бойцов и пять раундов.`,
+  description: `Карточная арена для двоих. ${universes.length} аниме-вселенных, ${allCards.length} бойцов и четыре режима.`,
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

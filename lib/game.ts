@@ -4,7 +4,8 @@ import { drawOpening, type OpeningRotation } from './opening-draw';
 import { playbackPosition, type ListenCommand, type Playback } from './opening-playback';
 import { communityVerdict } from './verdict';
 import { scoreVocalTake, type VocalTake } from './vocal-score';
-export type Mode = 'chaos' | 'universe' | 'openings';
+import { slots, type Build, type Slot } from '../data/slots';
+export type Mode = 'draft' | 'chaos' | 'universe' | 'openings';
 export type Phase = 'waiting' | 'choose' | 'draw' | 'debate' | 'reveal' | 'finished';
 export type Player = { name: string; universe: UniverseId | null; discarded: boolean };
 type Vote = 0 | 1 | 'both';
@@ -16,12 +17,12 @@ export type VocalDuel = {
   submitted: [boolean, boolean];
   tie?: number;
 };
-export type Game = { mode: Mode; phase: Phase; players: [Player, Player | null]; round: number; turn: number; cards: [string | null, string | null]; scores: [number,number]; votes: [Vote | null,Vote | null]; ready: [boolean,boolean]; history: Round[]; used: [string[],string[]]; options: [UniverseId[],UniverseId[]]; playback?:Playback|null; nextMode?:[Mode|null,Mode|null]; openingRotation?: OpeningRotation; duel?: VocalDuel; duelScores?: [number|null,number|null] };
+export type Game = { builds?: [Build, Build]; mode: Mode; phase: Phase; players: [Player, Player | null]; round: number; turn: number; cards: [string | null, string | null]; scores: [number,number]; votes: [Vote | null,Vote | null]; ready: [boolean,boolean]; history: Round[]; used: [string[],string[]]; options: [UniverseId[],UniverseId[]]; playback?:Playback|null; nextMode?:[Mode|null,Mode|null]; openingRotation?: OpeningRotation; duel?: VocalDuel; duelScores?: [number|null,number|null] };
 export type PublicGame = Omit<Game, 'used' | 'openingRotation' | 'duelScores'>;
-export type Action = { type: 'join' | 'start' | 'choose' | 'draw' | 'discard' | 'vote' | 'ready' | 'rematch' | 'change-mode' | 'listen' | 'challenge' | 'accept-duel' | 'cancel-duel' | 'sing'; name?: string; universe?: UniverseId; winner?: number | 'both'; card?:string; command?:ListenCommand; position?:number; mode?:Mode; duelId?:string; take?:VocalTake };
+export type Action = { slot?: Slot; type: 'assign' | 'join' | 'start' | 'choose' | 'draw' | 'discard' | 'vote' | 'ready' | 'rematch' | 'change-mode' | 'listen' | 'challenge' | 'accept-duel' | 'cancel-duel' | 'sing'; name?: string; universe?: UniverseId; winner?: number | 'both'; card?:string; command?:ListenCommand; position?:number; mode?:Mode; duelId?:string; take?:VocalTake };
 
 function isMode(mode: unknown): mode is Mode {
-  return mode==='chaos' || mode==='universe' || mode==='openings';
+  return mode==='draft' || mode==='chaos' || mode==='universe' || mode==='openings';
 }
 export function shuffle<T>(input: readonly T[]): T[] {
   const a = [...input];
@@ -36,7 +37,7 @@ export function cleanName(name: unknown): string {
 }
 export function createGame(name: string, mode: Mode): Game {
   if (!isMode(mode)) throw new Error('Неизвестный режим.');
-  return { mode, phase: 'waiting', players: [{name:cleanName(name),universe:null,discarded:false},null], round:1,turn:0,cards:[null,null],scores:[0,0],votes:[null,null],ready:[false,false],history:[],used:[[],[]],options:[shuffle(universes.map(u=>u.id)).slice(0,5),shuffle(universes.map(u=>u.id)).slice(0,5)] };
+  return { mode, ...(mode==='draft' ? { builds: [{}, {}] as [Build, Build] } : {}), phase: 'waiting', players: [{name:cleanName(name),universe:null,discarded:false},null], round:1,turn:0,cards:[null,null],scores:[0,0],votes:[null,null],ready:[false,false],history:[],used:[[],[]],options:[shuffle(universes.map(u=>u.id)).slice(0,5),shuffle(universes.map(u=>u.id)).slice(0,5)] };
 }
 function draw(g: Game, actor: number): string {
   if(g.mode==='openings') {
@@ -46,7 +47,7 @@ function draw(g: Game, actor: number): string {
     return id;
   }
   const universe = g.players[actor]?.universe;
-  const pool = g.mode==='chaos' ? allCards : universes.find(u=>u.id===universe)?.cards ?? [];
+  const pool = (g.mode==='chaos' || g.mode==='draft') ? allCards : universes.find(u=>u.id===universe)?.cards ?? [];
   const used = g.mode==='universe' ? g.used[actor] : g.used.flat();
   const available = pool.filter(id=>!used.includes(id));
   if (!available.length) throw new Error('В колоде закончились карты.');
@@ -119,6 +120,41 @@ function vocalAction(game: Game, actor: 0 | 1, action: Action) {
   });
 }
 
+function draftAction(game: Game, actor: 0 | 1, action: Action): Game {
+  const builds = game.builds!;
+  if (game.phase === 'debate' && action.type === 'vote') {
+    const winner = action.winner;
+    if (winner !== 0 && winner !== 1) throw new Error('Выберите одного из двух игроков.');
+    game.votes[actor] = winner;
+    if (game.votes[1 - actor] === winner) {
+      game.scores[winner] = 1;
+      game.phase = 'finished';
+    }
+    return game;
+  }
+  if (game.phase !== 'draw' || game.turn !== actor) throw new Error('Сейчас нельзя сделать этот ход.');
+  const card = game.cards[actor];
+  if (action.type === 'draw' && !card) {
+    game.cards[actor] = draw(game, actor);
+    return game;
+  }
+  if (!card || action.card !== card) throw new Error('Проверьте текущую карту.');
+  if (action.type === 'discard' && !game.players[actor]!.discarded) {
+    game.cards[actor] = draw(game, actor);
+    game.players[actor]!.discarded = true;
+    return game;
+  }
+  const slot = action.slot;
+  if (action.type !== 'assign' || !slot || !slots.includes(slot) || builds[actor][slot]) {
+    throw new Error('Выберите свободный слот.');
+  }
+  builds[actor][slot] = card;
+  game.cards[actor] = null;
+  game.turn = 1 - actor;
+  if (builds.every(build => slots.every(key => build[key]))) game.phase = 'debate';
+  return game;
+}
+
 export function transition(state: Game, actor: number, action: Action, now = Date.now()): Game {
   if (actor !== 0 && actor !== 1) throw new Error('Это действие доступно только игрокам.');
   const g = structuredClone(state);
@@ -153,6 +189,9 @@ export function transition(state: Game, actor: number, action: Action, now = Dat
   if(action.type==='start') {
     if(actor!==0 || g.phase!=='waiting' || !g.players[1]) throw new Error('Начать может создатель комнаты, когда оба игрока присоединятся.');
     g.phase=g.mode==='universe'?'choose':'draw'; return g;
+  }
+  if (g.mode === 'draft' && action.type !== 'rematch' && action.type !== 'change-mode') {
+    return draftAction(g, actor, action);
   }
   if(action.type==='choose') {
     if(g.phase!=='choose' || !action.universe || !g.options[actor].includes(action.universe)) throw new Error('Выберите доступную вселенную.');

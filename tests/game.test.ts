@@ -13,6 +13,8 @@ import imageCredits from '../data/images.json';
 import {billboardStreamingUrl,compareOpenings,openingById,openings,openingIds} from '../data/openings';
 import {playbackPosition} from '../lib/opening-playback';
 import './vocal.test';
+import ratings from '../data/fighter-stats.json';
+import {slots,slotScore} from '../data/slots';
 function readyGame(mode:'chaos'|'universe'|'openings') {let g=createGame('Хост',mode);g=transition(g,1,{type:'join',name:'Гость'});g=transition(g,0,{type:'start'});if(mode==='universe'){g=transition(g,0,{type:'choose',universe:g.options[0][0]});g=transition(g,1,{type:'choose',universe:g.options[1][0]});}return g;}
 test('seventeen universe decks each have at least twenty documented fighters with portraits',()=>{
   assert.equal(universes.length,17);
@@ -269,4 +271,55 @@ test('AI comparisons accept only the fighters and retrieved discussion sources',
   assert.equal(parseAnalysis(envelope('luffy',false),ids,0).community,null);
   assert.throws(()=>parseAnalysis(envelope('gojo'),ids,0));
   assert.throws(()=>parseAnalysis({...envelope('luffy'),status:'incomplete'},ids,0));
+});
+
+test('every fighter has all seven integer scores on a 100 point scale',()=>{
+  assert.deepEqual(Object.keys(ratings).sort(), [...allCards].sort());
+  assert.equal(slots.length,7);
+  for (const [id,row] of Object.entries(ratings)) {
+    assert.equal(row.length,slots.length,id);
+    assert.ok(slots.every(slot=>{
+      const score=slotScore(id,slot);
+      return Number.isInteger(score)&&score>=1&&score<=100;
+    }),id);
+  }
+});
+
+test('draft uses one deck, locks each slot and requires consensus after 14 picks',()=>{
+  let game=transition(createGame('Host','draft'),1,{type:'join',name:'Guest'});
+  game=transition(game,0,{type:'start'});
+  assert.deepEqual(game.builds,[{},{}]);
+  for (const slot of slots) for (const actor of [0,1]) {
+    assert.equal(game.turn,actor);
+    assert.throws(()=>transition(game,actor,{type:'vote',winner:actor}));
+    game=transition(game,actor,{type:'draw'});
+    const original=game.cards[actor]!;
+    assert.throws(()=>transition(game,actor,{type:'draw'}));
+    if (slot==='strength') {
+      game=transition(game,actor,{type:'discard',card:original});
+      assert.throws(()=>transition(game,actor,{type:'assign',card:original,slot}));
+    }
+    const card=game.cards[actor]!;
+    assert.throws(()=>transition(game,actor,{type:'discard',card}));
+    assert.throws(()=>transition(game,1-actor,{type:'assign',slot,card}));
+    if (slot!=='strength') assert.throws(()=>transition(game,actor,{type:'assign',slot:'strength',card}));
+    game=transition(game,actor,{type:'assign',slot,card});
+    assert.equal(game.builds![actor][slot],card);
+    assert.deepEqual(game.cards,[null,null]);
+  }
+  assert.equal(new Set(game.used.flat()).size,16);
+  assert.equal(game.phase,'debate');
+  assert.throws(()=>transition(game,0,{type:'vote',winner:'both'}));
+  game=transition(game,0,{type:'vote',winner:0});
+  game=transition(game,1,{type:'vote',winner:1});
+  assert.equal(game.phase,'debate');
+  game=transition(game,0,{type:'vote',winner:1});
+  assert.equal(game.phase,'finished');
+  assert.deepEqual(game.scores,[0,1]);
+  assert.throws(()=>transition(game,0,{type:'vote',winner:0}));
+  for(const actor of [0,1]) game=transition(game,actor,{type:'rematch'});
+  assert.deepEqual(game.builds,[{},{}]);
+  assert.deepEqual(game.scores,[0,0]);
+  assert.ok(game.players.every(p=>p&&!p.discarded));
+  assert.deepEqual(game.used,[[],[]]);
 });
